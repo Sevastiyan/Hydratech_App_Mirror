@@ -1,5 +1,5 @@
 import 'package:flex_sense/presentation/navigation/app_routes.dart';
-import 'package:flex_sense/presentation/pages/splash/splash_page.dart';
+import 'package:flex_sense/presentation/screens/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
 
 class AppNavigation {
@@ -18,10 +18,10 @@ class AppNavigation {
   static Route<dynamic> getRoutes(RouteSettings routeSettings) {
     switch (routeSettings.name) {
       case AppRoutes.splash:
-        return MaterialPageRoute(builder: (_) => const SplashPage(), settings: routeSettings);
+        return MaterialPageRoute(builder: (_) => const SplashScreen(), settings: routeSettings);
 
       default:
-        return MaterialPageRoute(builder: (_) => const SplashPage(), settings: routeSettings);
+        return MaterialPageRoute(builder: (_) => const SplashScreen(), settings: routeSettings);
     }
   }
 
@@ -29,8 +29,9 @@ class AppNavigation {
     return Navigator.of(context).pushNamed(name, arguments: args);
   }
 
-  static Future<T?> replace<T extends Object?>(BuildContext context, String name, {Object? args}) {
-    return Navigator.of(context).pushReplacementNamed(name, arguments: args);
+  static Future<T?> replaceWith<T extends Object?>(BuildContext context, String name,
+      {Object? agrs}) {
+    return Navigator.of(context).pushReplacementNamed(name, arguments: agrs);
   }
 
   /*
@@ -39,6 +40,14 @@ class AppNavigation {
   static Future<bool> back<T extends Object>(BuildContext context, [T? result]) {
     return Navigator.of(context).maybePop(result);
   }
+
+    /// route to screen and remove all the routes from navigator
+  static Future<T?> popAllAndRouteTo<T extends Object?>(BuildContext context, String name,
+      {Object? agrs}) {
+    return Navigator.of(context)
+        .pushNamedAndRemoveUntil(name, (Route<dynamic> route) => false, arguments: agrs);
+  }
+
 
   /*
   * pop will ignore the "WillPopScope" widget and force to go back to previous page

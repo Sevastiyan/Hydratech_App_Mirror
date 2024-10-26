@@ -30,7 +30,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
+  flutter_localizations:
+    sdk: flutter
+  intl: any
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -40,6 +42,12 @@ dependencies:
   #  BLOC 
   flutter_bloc: 8.1.6
 
+  # DI
+  get_it: 8.0.1
+
+  #***** IMAGE *****
+  flutter_svg: 2.0.10+1
+
   #  PERMISSION 
   device_info_plus: 11.1.0
   permission_handler: 11.3.1
@@ -47,10 +55,10 @@ dependencies:
   #  Logger 
   logger: 2.4.0
 
-  # Resources
-  google_fonts: 6.2.1
 
   # ************************** Other pubs ************************
+  # Resources
+  flutter_screenutil: 5.9.3
 
 dev_dependencies:
   flutter_test:
@@ -73,12 +81,12 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  generate: true
 
   # To add assets to your application, add an assets section, like this:
-  assets:
+  # assets:
     # - assets/images/jpgs/
     # - assets/images/pngs/
-    - assets/fonts/
     # - lib/presenter/languages/translations/
 
   # An image asset can refer to one or more resolution-specific "variants", see
@@ -92,11 +100,14 @@ flutter:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
-  #       - asset: fonts/Schyler-Italic.ttf
+  fonts:
+    - family: OpenSans
+      fonts:
+        - asset: assets/fonts/OpenSans-Bold.ttf
+        - asset: assets/fonts/OpenSans-Light.ttf
+        - asset: assets/fonts/OpenSans-Medium.ttf
+        - asset: assets/fonts/OpenSans-Regular.ttf
+        - asset: assets/fonts/OpenSans-SemiBold.ttf
   #         style: italic
   #   - family: Trajan Pro
   #     fonts:

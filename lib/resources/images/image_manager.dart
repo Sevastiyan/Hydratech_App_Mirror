@@ -1,0 +1,48 @@
+/// Store all images path of the app, include SVG, PNG, JSON
+class AppImages {
+
+  //****************************  SVG ****************************//
+  static String oneBlackShoe = ImagesPath.getPath('one_black_shoe.svg');
+
+  //****************************  PNG ****************************//
+  static String appLogo = ImagesPath.getPath('app_logo.png');
+
+  //****************************  JSON ****************************//
+  static String appLoading = ImagesPath.getPath('app_loading.json');
+}
+
+extension ImagesPath on AppImages {
+  static String getPath(String name) {
+    if (name.contains('.svg')) {
+      return 'assets/svg/$name';
+    }
+    if (name.contains('.png')) {
+      return 'assets/png/$name';
+    }
+    if (name.contains('.json')) {
+      return 'assets/json/$name';
+    }
+    return 'assets/svg/$name';
+  }
+}
+
+// extension StringImagePathExt on String {
+//   String withLocale({LocaleEnum? languageEnum}) {
+//     LocaleEnum currentLocale;
+//     if (languageEnum != null) {
+//       currentLocale = languageEnum;
+//     } else {
+//       currentLocale = GlobalBloc.currentLocaleStatic;
+//     }
+
+//     if (currentLocale == LocaleEnum.en) {
+//       return this;
+//     }
+
+//     if (contains('assets/${currentLocale.getLocale.languageCode}/')) {
+//       return this;
+//     }
+//     return replaceFirst(
+//         RegExp(r'/'), '/${currentLocale.getLocale.languageCode}/');
+//   }
+// }
