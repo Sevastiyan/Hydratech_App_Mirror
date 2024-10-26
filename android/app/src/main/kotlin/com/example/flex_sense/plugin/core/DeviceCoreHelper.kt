@@ -9,8 +9,8 @@ import com.example.flex_sense.utils.SingletonHolder
 import io.flutter.plugin.common.MethodChannel
 
 
-class TempSenseCoreHelper private constructor(private val context: Context) {
-    companion object : SingletonHolder<TempSenseCoreHelper, Context>(::TempSenseCoreHelper)
+class DeviceCoreHelper private constructor(private val context: Context) {
+    companion object : SingletonHolder<DeviceCoreHelper, Context>(::DeviceCoreHelper)
 
     fun getDevice(args: ArrayList<*>?, result: MethodChannel.Result) {
         try {

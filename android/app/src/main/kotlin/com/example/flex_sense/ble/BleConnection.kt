@@ -1,7 +1,6 @@
 package com.example.flex_sense.ble
 
 import android.annotation.SuppressLint
-import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothGatt
 import android.bluetooth.BluetoothGattCallback
@@ -11,7 +10,6 @@ import android.bluetooth.BluetoothProfile
 import android.content.Context
 import android.os.*
 import android.util.Log
-import androidx.annotation.RequiresApi
 import com.example.flex_sense.utils.toHexString
 import java.io.*
 import java.util.UUID
@@ -80,11 +78,11 @@ class BleConnection(
                                 "characteristics: ${characteristic.uuid.toString().lowercase()}"
                             )
                             when (characteristic.uuid.toString().lowercase()) {
-                                BleConstant.TX_CHARACTERISTIC_UUID -> {
+                                BleConstant.CENTRAL_TX_CHARACTERISTIC_UUID -> {
                                     txCharacteristic = characteristic
                                 }
 
-                                BleConstant.RX_CHARACTERISTIC_UUID -> {
+                                BleConstant.CENTRAL_RX_CHARACTERISTIC_UUID -> {
                                     rxCharacteristic = characteristic
                                 }
                             }
@@ -149,7 +147,7 @@ class BleConnection(
                 }, data: ${characteristic.value.toHexString()}"
             )
             when (characteristic.uuid.toString().lowercase()) {
-                BleConstant.TX_CHARACTERISTIC_UUID -> {
+                BleConstant.CENTRAL_TX_CHARACTERISTIC_UUID -> {
                     callback.onDataReceived(gatt.device, characteristic.value)
                 }
             }
@@ -168,7 +166,7 @@ class BleConnection(
                 }, data: ${value.toHexString()}"
             )
             when (characteristic.uuid.toString().lowercase()) {
-                BleConstant.TX_CHARACTERISTIC_UUID -> {
+                BleConstant.CENTRAL_TX_CHARACTERISTIC_UUID -> {
                     callback.onDataReceived(gatt.device, value)
                 }
             }

@@ -47,6 +47,9 @@ dependencies:
   #  Logger 
   logger: 2.4.0
 
+  # Resources
+  google_fonts: 6.2.1
+
   # ************************** Other pubs ************************
 
 dev_dependencies:
@@ -72,9 +75,11 @@ flutter:
   uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
-  #   - images/a_dot_ham.jpeg
+  assets:
+    # - assets/images/jpgs/
+    # - assets/images/pngs/
+    - assets/fonts/
+    # - lib/presenter/languages/translations/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware

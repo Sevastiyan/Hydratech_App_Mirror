@@ -6,10 +6,10 @@ import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 
-class TempSenseCorePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
+class DeviceCorePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     private var mContext: Context? = null
 
-    private val methodChannel = "com.tempsense.plugin.core.plugin.core/temp_sense_core_plugin/method"
+    private val methodChannel = "com.hydratech.flexsense.plugin.core/device_core_plugin/method"
 
     enum class Method(val value: String) {
         GET_DEVICE_INFO("getDeviceInfo"),
@@ -42,59 +42,59 @@ class TempSenseCorePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
         Log.e("TAG", "onMethodCall: ${call.method}")
         when (call.method) {
             Method.GET_DEVICE_INFO.value -> {
-                TempSenseCoreHelper.getInstance(ctx).getDevice(args, result)
+                DeviceCoreHelper.getInstance(ctx).getDevice(args, result)
 
             }
             Method.TEST.value -> {
-                TempSenseCoreHelper.getInstance(ctx).test(args, result)
+                DeviceCoreHelper.getInstance(ctx).test(args, result)
             }
 
             Method.IS_ENABLE_BLUETOOTH.value -> {
-                TempSenseCoreHelper.getInstance(ctx).isEnableBle(args, result)
+                DeviceCoreHelper.getInstance(ctx).isEnableBle(args, result)
             }
 
             Method.RECONNECT.value -> {
-                TempSenseCoreHelper.getInstance(ctx).reconnect(args, result)
+                DeviceCoreHelper.getInstance(ctx).reconnect(args, result)
             }
 
             Method.START_SCAN.value -> {
-                TempSenseCoreHelper.getInstance(ctx).startScan(args, result)
+                DeviceCoreHelper.getInstance(ctx).startScan(args, result)
             }
 
             Method.STOP_SCAN.value -> {
-                TempSenseCoreHelper.getInstance(ctx).stopScan(args, result)
+                DeviceCoreHelper.getInstance(ctx).stopScan(args, result)
             }
 
             Method.CONNECT.value -> {
-                TempSenseCoreHelper.getInstance(ctx).connect(args, result)
+                DeviceCoreHelper.getInstance(ctx).connect(args, result)
             }
 
             Method.DISCONNECT.value -> {
-                TempSenseCoreHelper.getInstance(ctx).requestToDisconnect(args, result)
+                DeviceCoreHelper.getInstance(ctx).requestToDisconnect(args, result)
             }
 
             Method.SET_EPOCH_TIME.value -> {
-                TempSenseCoreHelper.getInstance(ctx).setEpochTime(args, result)
+                DeviceCoreHelper.getInstance(ctx).setEpochTime(args, result)
             }
 
             Method.SET_THERM_THRES.value -> {
-                TempSenseCoreHelper.getInstance(ctx).setThermThreshold(args, result)
+                DeviceCoreHelper.getInstance(ctx).setThermThreshold(args, result)
             }
 
             Method.SET_MEASURE_INTERVAL.value -> {
-                TempSenseCoreHelper.getInstance(ctx).setMeasurementInterval(args, result)
+                DeviceCoreHelper.getInstance(ctx).setMeasurementInterval(args, result)
             }
 
             Method.GET_THERM_LOG.value -> {
-               TempSenseCoreHelper.getInstance(ctx).getThermLog(args, result)
+               DeviceCoreHelper.getInstance(ctx).getThermLog(args, result)
             }
 
             Method.GET_BAT_LEVEL.value -> {
-               TempSenseCoreHelper.getInstance(ctx).getBatteryLevel(args, result)
+               DeviceCoreHelper.getInstance(ctx).getBatteryLevel(args, result)
             }
 
             Method.GET_CUR_TEMP.value -> {
-               TempSenseCoreHelper.getInstance(ctx).getCurrentTemp(args, result)
+               DeviceCoreHelper.getInstance(ctx).getCurrentTemp(args, result)
             }
             
             else -> result.notImplemented()
