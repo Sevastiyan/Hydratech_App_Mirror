@@ -2,27 +2,10 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:flex_sense/plugin/constants/channel_names.dart';
+import 'package:flex_sense/plugin/ble_state/constant/ble_state_method.dart';
+import 'package:flex_sense/plugin/channel_names.dart';
 import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
-
-/// Make sure the event value matches the BleStateEvent on Android/iOS native side
-enum BleStateEvent {
-  bluetoothState('bluetoothState');
-
-  final String value;
-  const BleStateEvent(this.value);
-}
-
-/// Make sure the method value matches the BleStateMethod on Android/iOS native side
-enum BleStateMethod {
-  isBleEnabled('isBleEnabled'),
-  enableBle('enableBle');
-
-  final String value;
-  const BleStateMethod(this.value);
-}
-
 
 /// BleStatePlugin is a plugin to check the Bluetooth state and request permission
 class BleStatePlugin {

@@ -14,7 +14,6 @@ import android.util.Log
 /**
  * Responsible for scanning device
  */
-
 class BleScanner(
     private val scanner: BluetoothLeScanner,
     private val onDevicesFound: (BluetoothDevice) -> Unit
@@ -23,6 +22,7 @@ class BleScanner(
         override fun onScanResult(callBackType: Int, result: ScanResult) {
             super.onScanResult(callBackType, result)
             if(result.device.name == null) return
+            // TODO: Change to scan by UUID of Flexo sensor
             val isThermal = result.device.name.split("_")[0] == BleConstant.PREFIX_FLEX
 //            Log.d("BleScannerTAG", "onScanResult: ${result.device.name}, first: ${result.device.name.split("_")[0]}, isThermal: $isThermal")
             if(!isThermal) return

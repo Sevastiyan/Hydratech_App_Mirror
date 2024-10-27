@@ -1,4 +1,4 @@
-package com.example.flex_sense.plugin.core
+package com.example.flex_sense.plugin.device_core
 
 import android.content.Context
 import android.util.Log

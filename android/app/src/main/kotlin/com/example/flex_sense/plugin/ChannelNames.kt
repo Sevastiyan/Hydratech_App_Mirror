@@ -1,4 +1,4 @@
-package com.example.flex_sense.plugin.constants
+package com.example.flex_sense.plugin
 
 /** Make sure this class matches the ChannelNames on the Flutter side */
 object ChannelNames {
@@ -8,8 +8,8 @@ object ChannelNames {
     private const val METHOD = "method"
     private const val EVENT = "event"
 
-    val DEVICE_METHOD_CHANNEL = "$CHANNEL_PREFIX/$METHOD/device"
-    val DEVICE_EVENT_CHANNEL = "$CHANNEL_PREFIX/$EVENT/device"
+    const val DEVICE_CORE_METHOD_CHANNEL = "$CHANNEL_PREFIX/$METHOD/device"
+    const val DEVICE_CORE_EVENT_CHANNEL = "$CHANNEL_PREFIX/$EVENT/device"
 
     const val BLE_STATE_METHOD_CHANNEL   = "$CHANNEL_PREFIX/$METHOD/bluetooth_state"
     const val BLE_STATE_EVENT_CHANNEL = "$CHANNEL_PREFIX/$EVENT/bluetooth_state"

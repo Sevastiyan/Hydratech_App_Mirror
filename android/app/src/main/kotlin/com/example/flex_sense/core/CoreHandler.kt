@@ -17,29 +17,22 @@ import kotlin.concurrent.timerTask
 
 class CoreHandler private constructor(private val context: Context) : DeviceHandlerCallBack,
     BleStateController.BluetoothStateListener {
-    companion object : SingletonHolder<CoreHandler, Context>(::CoreHandler)
     private val tag = CoreHandler::class.java.simpleName
+    companion object : SingletonHolder<CoreHandler, Context>(::CoreHandler)
 
+    // Device properties
+    private var scannedDeviceList : MutableList<BluetoothDevice> = mutableListOf()
     private var connectedDevices: MutableList<DeviceHandler> = mutableListOf()
-
     private var callBack: CoreHandlerCallBack? = null
 
+    // Bluetooth properties
+    private var isBleAvailable = true
     private var bleStateController = BleStateController.getInstance(context)
-
     private val bluetoothAdapter: BluetoothAdapter by lazy {
         val bluetoothManager =
             context.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager
         return@lazy bluetoothManager.adapter
     }
-
-    private var bluetoothAvailable = true
-
-    /**
-     * Contain list of device found
-     * */
-    private var scanDeviceList = ArrayList<BluetoothDevice>()
-
-    /// BLE Scanner use to scan/stop device
     private var bleScanner: BleScanner? = null
 
     init {
@@ -56,7 +49,7 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
     }
 
     fun startScan() {
-        scanDeviceList.clear()
+        scannedDeviceList.clear()
         bleScanner = createBleScanner()
         bleScanner?.startScan()
     }
@@ -66,7 +59,7 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
             if(isExistInScanList(it)) return@BleScanner
 
             // add device to list
-            scanDeviceList.add(it)
+            scannedDeviceList.add(it)
             callBack?.onFoundDevice(it)
         }
     }
@@ -82,13 +75,13 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
      */
     fun requestToConnect(address: String) {
         Log.e(tag, "connect: $address")
-        if(!bluetoothAvailable) {
+        if(!isBleAvailable) {
             Log.e(tag,"Ignore when bluetooth is off!!!")
             return
         }
 
         // find BluetoothDevice in list scanned
-        val findDevice = scanDeviceList.firstOrNull {it.address == address}
+        val findDevice = scannedDeviceList.firstOrNull {it.address == address}
 
         if(findDevice == null) return
 
@@ -111,7 +104,7 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
 
     fun reconnect(address: String, autoConnect: Boolean = false) {
         Log.e(tag, "reconnect: $address")
-        if(!bluetoothAvailable) {
+        if(!isBleAvailable) {
             Log.e(tag,"Ignore when bluetooth is off!!!")
             return
         }
@@ -153,8 +146,8 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
     }
 
     private fun isExistInScanList( device: BluetoothDevice): Boolean {
-        if(scanDeviceList.isEmpty()) return false
-        val device = scanDeviceList.firstOrNull {it.address == device.address}
+        if(scannedDeviceList.isEmpty()) return false
+        val device = scannedDeviceList.firstOrNull {it.address == device.address}
         return device != null
     }
 
@@ -167,7 +160,7 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
             connectedDevices.add(handler)
         }
 
-        scanDeviceList.clear()
+        scannedDeviceList.clear()
         callBack?.onConnected(handler)
 
         //GET DEVICE INFO
@@ -216,7 +209,7 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
      * BLUETOOTH STATE CHANGED LISTENER
      *********************************************************************************************/
     override fun onBluetoothOn() {
-        bluetoothAvailable = true
+        isBleAvailable = true
         reconnectAll()
     }
 
@@ -231,7 +224,7 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
     }
 
     override fun onBluetoothOff() {
-        bluetoothAvailable = false
+        isBleAvailable = false
 //        for (device in connectedDevices) {
 //            device.requestToDisconnect()
 //        }
@@ -249,7 +242,7 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
      * LIFECYCLE LISTENER
      *********************************************************************************************/
     fun onCreate() {
-        bluetoothAvailable = bluetoothAdapter.isEnabled
+        isBleAvailable = bluetoothAdapter.isEnabled
     }
 
     fun onStart() {}

@@ -3,18 +3,18 @@ import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flex_sense/application/utils/logger.dart';
-import 'package:flex_sense/plugin/constants/channel_names.dart';
+import 'package:flex_sense/plugin/channel_names.dart';
 import 'package:flex_sense/plugin/device_core/handler/device_event_handler.dart';
-import 'package:flex_sense/plugin/device_core/model/device_core_event.dart';
+import 'package:flex_sense/plugin/device_core/constant/device_core_event.dart';
 import 'package:flex_sense/plugin/device_core/model/device_wrapped_data.dart';
-import 'package:flex_sense/plugin/device_core/model/plugin_method_enum.dart';
+import 'package:flex_sense/plugin/device_core/constant/device_core_method.dart';
 import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class DeviceCorePlugin {
-  static const _methodChannel = MethodChannel(ChannelNames.deviceMethodChannel);
+  static const _methodChannel = MethodChannel(ChannelNames.deviceCoreMethodChannel);
 
-  static const _eventChannel = EventChannel(ChannelNames.deviceEventChannel);
+  static const _eventChannel = EventChannel(ChannelNames.deviceCoreEventChannel);
 
   static Stream<DeviceWrappedData> listenEvent() {
     return DeviceEventHandler.listeners.stream;
@@ -35,7 +35,7 @@ class DeviceCorePlugin {
 
   static Future<bool> isEnableBle() async {
     try {
-      final result = await _methodChannel.invokeMethod(PluginMethodEnum.isEnableBle.value);
+      final result = await _methodChannel.invokeMethod(DeviceCoreMethod.isBleEnabled.value);
       return Future.value(result);
     } catch (error) {
       return Future.value(false);
@@ -61,14 +61,14 @@ class DeviceCorePlugin {
       }
       return await Permission.location.isGranted;
     } else {
-      final result = await _methodChannel.invokeMethod(PluginMethodEnum.hasPermission.value);
+      final result = await _methodChannel.invokeMethod(DeviceCoreMethod.hasBlePermission.value);
       return result as bool;
     }
   }
 
   static Future<bool> startScan() async {
     try {
-      final result = await _methodChannel.invokeMethod(PluginMethodEnum.startScan.value);
+      final result = await _methodChannel.invokeMethod(DeviceCoreMethod.startScan.value);
       return Future.value(result);
     } catch (error) {
       return Future.value(false);
@@ -77,7 +77,7 @@ class DeviceCorePlugin {
 
   static Future<bool> stopScan() async {
     try {
-      final result = await _methodChannel.invokeMethod(PluginMethodEnum.stopScan.value);
+      final result = await _methodChannel.invokeMethod(DeviceCoreMethod.stopScan.value);
       return Future.value(result);
     } catch (error) {
       return Future.value(false);
@@ -86,7 +86,7 @@ class DeviceCorePlugin {
 
   static Future<bool> reConnect(String address) async {
     try {
-      final result = await _methodChannel.invokeMethod(PluginMethodEnum.reConnect.value, [address]);
+      final result = await _methodChannel.invokeMethod(DeviceCoreMethod.reconnect.value, [address]);
       return Future.value(result);
     } catch (error) {
       return Future.value(false);
@@ -96,7 +96,7 @@ class DeviceCorePlugin {
   static Future<bool> disconnect(String address) async {
     try {
       final result =
-          await _methodChannel.invokeMethod(PluginMethodEnum.disconnect.value, [address]);
+          await _methodChannel.invokeMethod(DeviceCoreMethod.disconnect.value, [address]);
       return Future.value(result);
     } catch (error) {
       Log.e(error);
