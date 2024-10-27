@@ -23,7 +23,7 @@ class BleScanner(
         override fun onScanResult(callBackType: Int, result: ScanResult) {
             super.onScanResult(callBackType, result)
             if(result.device.name == null) return
-            val isThermal = result.device.name.split("_")[0] == BleConstant.PREFIX_THERM
+            val isThermal = result.device.name.split("_")[0] == BleConstant.PREFIX_FLEX
 //            Log.d("BleScannerTAG", "onScanResult: ${result.device.name}, first: ${result.device.name.split("_")[0]}, isThermal: $isThermal")
             if(!isThermal) return
             onDevicesFound(result.device)

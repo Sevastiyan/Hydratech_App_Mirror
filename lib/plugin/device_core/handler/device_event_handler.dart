@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flex_sense/plugin/model/device_wrapped_data.dart';
+import 'package:flex_sense/plugin/device_core/model/device_wrapped_data.dart';
 
 class DeviceEventHandler {
   static final listeners = StreamController<DeviceWrappedData>.broadcast();

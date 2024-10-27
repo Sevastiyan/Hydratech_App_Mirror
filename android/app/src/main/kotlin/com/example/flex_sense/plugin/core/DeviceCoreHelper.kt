@@ -58,7 +58,7 @@ class DeviceCoreHelper private constructor(private val context: Context) {
 
     fun isEnableBle(args: ArrayList<*>?, result: MethodChannel.Result) {
         try {
-            val enable = BleStateController.getDefaultBleController(context).isBluetoothEnabled
+            val enable = BleStateController.getInstance(context).isBluetoothEnabled
             result.success(enable)
         } catch (e: Exception) {
             e.printStackTrace()

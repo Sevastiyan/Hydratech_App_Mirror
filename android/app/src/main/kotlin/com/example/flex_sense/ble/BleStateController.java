@@ -8,15 +8,20 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.util.Log;
 
+import java.util.ArrayList;
+import java.util.List;
+
 
 public class BleStateController {
-    //TAG
-    private final String TAG = this.getClass().getName();
+    public interface BluetoothStateListener {
+        void onBluetoothOn();
+        void onBluetoothOff();
+    }
 
+    private final String TAG = this.getClass().getName();
     private static BleStateController mBleController = null;
     private BluetoothAdapter mBtAdapter;
-    private BluetoothStateListener mListener;
-
+    private final List<BluetoothStateListener> mListeners = new ArrayList<>();
 
     private BleStateController(Context context) {
         try {
@@ -27,32 +32,37 @@ public class BleStateController {
             BroadcastReceiver mReceiver = new BroadcastReceiver() {
                 public void onReceive(Context context, Intent intent) {
                     String action = intent.getAction();
+                    assert action != null;
+
                     if (action.equals(BluetoothAdapter.ACTION_STATE_CHANGED)) {
                         final int state = intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR);
-                        if (mListener == null) return;
-
+                        if (mListeners.isEmpty()) return;
 
                         switch (state) {
                             case BluetoothAdapter.STATE_OFF:
-                                Log.e(TAG, "bluetooth state change: " + BluetoothAdapter.STATE_OFF);
-                                mListener.onBluetoothOff();
+                                Log.e(TAG, "Bluetooth state change: " + BluetoothAdapter.STATE_OFF);
+                                for (BluetoothStateListener listener : mListeners) {
+                                    listener.onBluetoothOff();
+                                }
                                 break;
                             case BluetoothAdapter.STATE_ON:
-                                Log.e(TAG, "bluetooth state change: " + BluetoothAdapter.STATE_ON);
-                                mListener.onBluetoothOn();
+                                Log.e(TAG, "Bluetooth state change: " + BluetoothAdapter.STATE_ON);
+                                for (BluetoothStateListener listener : mListeners) {
+                                    listener.onBluetoothOn();
+                                }
                                 break;
                         }
                     }
                 }
             };
             context.registerReceiver(mReceiver, BTIntent);
-        }catch (Exception ex) {
+        } catch (Exception ex) {
             ex.printStackTrace();
         }
 
     }
 
-    public static BleStateController getDefaultBleController(Context context) {
+    public static BleStateController getInstance(Context context) {
         if (mBleController == null) {
             mBleController = new BleStateController(context);
         }
@@ -60,27 +70,25 @@ public class BleStateController {
     }
 
     public void setListener(BluetoothStateListener listener) {
-        this.mListener = listener;
+        this.mListeners.add(listener);
     }
 
     public boolean isBluetoothEnabled() {
-        if (mBtAdapter == null) {
-            return false;
-        }
         return mBtAdapter.isEnabled();
     }
 
+//    @SuppressLint("MissingPermission")
+//    public void enableBtAdapter() {
+//        if (!mBtAdapter.isEnabled()) {
+//            mBtAdapter.enable();
+//        }
+//    }
+
     @SuppressLint("MissingPermission")
-    public void enableBtAdapter() {
+    public void enableBtAdapter(Context context) {
         if (!mBtAdapter.isEnabled()) {
-            mBtAdapter.enable();
+            Intent enableBtIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE);
+            context.startActivity(enableBtIntent);
         }
-    }
-
-    public interface BluetoothStateListener {
-
-        void onBluetoothOn();
-
-        void onBluetoothOff();
     }
 }

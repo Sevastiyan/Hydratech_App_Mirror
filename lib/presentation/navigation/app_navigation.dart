@@ -1,4 +1,5 @@
 import 'package:flex_sense/presentation/navigation/app_routes.dart';
+import 'package:flex_sense/presentation/screens/home/home_screen.dart';
 import 'package:flex_sense/presentation/screens/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -19,6 +20,9 @@ class AppNavigation {
     switch (routeSettings.name) {
       case AppRoutes.splash:
         return MaterialPageRoute(builder: (_) => const SplashScreen(), settings: routeSettings);
+
+      case AppRoutes.home:
+        return MaterialPageRoute(builder: (_) => const HomeScreen(), settings: routeSettings);
 
       default:
         return MaterialPageRoute(builder: (_) => const SplashScreen(), settings: routeSettings);

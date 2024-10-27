@@ -1,23 +1,16 @@
 package com.example.flex_sense.core
 
-import android.Manifest
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
-import android.bluetooth.BluetoothGatt
-import android.bluetooth.BluetoothGattCallback
 import android.bluetooth.BluetoothManager
-import android.bluetooth.BluetoothProfile
 import android.content.Context
-import android.content.pm.PackageManager
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
-import androidx.core.app.ActivityCompat
 import com.example.flex_sense.ble.BleScanner
 import com.example.flex_sense.ble.BleStateController
 import com.example.flex_sense.core.handler.DeviceHandler
 import com.example.flex_sense.core.handler.DeviceHandlerCallBack
-import com.example.flex_sense.plugin.scanner.BleListenerCallBack
 import com.example.flex_sense.utils.SingletonHolder
 import java.util.Timer
 import kotlin.concurrent.timerTask
@@ -30,9 +23,8 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
     private var connectedDevices: MutableList<DeviceHandler> = mutableListOf()
 
     private var callBack: CoreHandlerCallBack? = null
-    private var bleCallback: BleListenerCallBack? = null
 
-    private var bleStateController = BleStateController.getDefaultBleController(context)
+    private var bleStateController = BleStateController.getInstance(context)
 
     private val bluetoothAdapter: BluetoothAdapter by lazy {
         val bluetoothManager =
@@ -61,10 +53,6 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
 
     fun setListener(callBack: CoreHandlerCallBack) {
         this.callBack = callBack
-    }
-
-    fun setBleListener(callBack: BleListenerCallBack) {
-        this.bleCallback = callBack
     }
 
     fun startScan() {
@@ -161,7 +149,7 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
     }
 
     fun enableBle() {
-        bleStateController.enableBtAdapter()
+        bleStateController.enableBtAdapter(context)
     }
 
     private fun isExistInScanList( device: BluetoothDevice): Boolean {
@@ -229,9 +217,7 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
      *********************************************************************************************/
     override fun onBluetoothOn() {
         bluetoothAvailable = true
-        bleCallback?.onBluetoothOn()
         reconnectAll()
-
     }
 
     private fun reconnectAll() {
@@ -250,7 +236,6 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
 //            device.requestToDisconnect()
 //        }
 
-        bleCallback?.onBluetoothOff()
     }
 
     /**********************************************************************************************

@@ -3,11 +3,11 @@ import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flex_sense/application/utils/logger.dart';
-import 'package:flex_sense/plugin/channel_names.dart';
-import 'package:flex_sense/plugin/handler/device_event_handler.dart';
-import 'package:flex_sense/plugin/model/device_core_event.dart';
-import 'package:flex_sense/plugin/model/device_wrapped_data.dart';
-import 'package:flex_sense/plugin/model/plugin_method_enum.dart';
+import 'package:flex_sense/plugin/constants/channel_names.dart';
+import 'package:flex_sense/plugin/device_core/handler/device_event_handler.dart';
+import 'package:flex_sense/plugin/device_core/model/device_core_event.dart';
+import 'package:flex_sense/plugin/device_core/model/device_wrapped_data.dart';
+import 'package:flex_sense/plugin/device_core/model/plugin_method_enum.dart';
 import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
 

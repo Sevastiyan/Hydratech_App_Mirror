@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flex_sense/application/enum/scan_state_enum.dart';
-import 'package:flex_sense/plugin/device_core_plugin.dart';
+import 'package:flex_sense/plugin/device_core/device_core_plugin.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class PermissionUtils {

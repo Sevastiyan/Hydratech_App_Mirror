@@ -3,7 +3,7 @@ import 'package:flex_sense/application/utils/logger.dart';
 import 'package:flex_sense/l10n/locale_enum.dart';
 import 'package:flex_sense/presentation/globals/global_states/system/system_bloc.dart';
 import 'package:flex_sense/presentation/navigation/app_state/app_state_helper.dart';
-import 'package:flex_sense/presentation/screens/splash/splash_screen_state.dart';
+import 'package:flex_sense/presentation/screens/splash/bloc/splash_screen_state.dart';
 import 'package:flex_sense/resources/value_manager.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

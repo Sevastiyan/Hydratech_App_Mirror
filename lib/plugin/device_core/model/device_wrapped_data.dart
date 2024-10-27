@@ -1,4 +1,4 @@
-import 'package:flex_sense/plugin/model/device_core_event.dart';
+import 'package:flex_sense/plugin/device_core/model/device_core_event.dart';
 
 class DeviceWrappedData {
   final DeviceCoreEvent? event;

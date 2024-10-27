@@ -24,7 +24,7 @@ class AppStateHelper {
       final context = AppNavigation.navigatorKey.currentContext!;
       switch (state) {
         case AppState.ready:
-          AppNavigation.popAllAndRouteTo(context, AppRoutes.dashboard);
+          AppNavigation.popAllAndRouteTo(context, AppRoutes.home);
           break;
         default:
           break;

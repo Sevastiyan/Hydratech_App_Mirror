@@ -2,23 +2,40 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:flex_sense/plugin/channel_names.dart';
+import 'package:flex_sense/plugin/constants/channel_names.dart';
 import 'package:flutter/services.dart';
-
 import 'package:permission_handler/permission_handler.dart';
 
-class BleScannerPlugin {
-  static const _methodChannel = MethodChannel(ChannelNames.scannerMethodChannel);
+/// Make sure the event value matches the BleStateEvent on Android/iOS native side
+enum BleStateEvent {
+  bluetoothState('bluetoothState');
 
-  static const _bluetoothStateEventChannel = EventChannel(ChannelNames.scannerEventChannel);
+  final String value;
+  const BleStateEvent(this.value);
+}
+
+/// Make sure the method value matches the BleStateMethod on Android/iOS native side
+enum BleStateMethod {
+  isBleEnabled('isBleEnabled'),
+  enableBle('enableBle');
+
+  final String value;
+  const BleStateMethod(this.value);
+}
+
+
+/// BleStatePlugin is a plugin to check the Bluetooth state and request permission
+class BleStatePlugin {
+  static const _methodChannel = MethodChannel(ChannelNames.bleStateMethodChannel);
+  static const _eventChannel = EventChannel(ChannelNames.bleStateEventChannel);
 
   static final _listeners = StreamController<BluetoothState?>.broadcast();
 
   static StreamSubscription subscribeBluetoothStateEvents() {
-    return _bluetoothStateEventChannel
-        .receiveBroadcastStream()
-        .map((event) => _toBluetoothState(event))
-        .listen((event) {
+    return _eventChannel.receiveBroadcastStream().map((event) {
+      print('subscribeBluetoothStateEvents event: $event');
+      return _toBluetoothState(event);
+    }).listen((event) {
       _listeners.add(event);
     });
   }
@@ -52,7 +69,7 @@ class BleScannerPlugin {
   }
 
   static Future<bool> requestBluetoothPermission() async {
-    final requests = await [
+    await [
       Permission.bluetoothAdvertise,
       Permission.bluetoothConnect,
       Permission.bluetoothScan,
@@ -62,26 +79,27 @@ class BleScannerPlugin {
   }
 
   static Future<bool> requestLocationPermission() async {
-    final requests = await [Permission.location].request();
+    await [Permission.location].request();
     return true;
   }
 
   static Future<bool> isBleEnable() async {
     try {
-      final result = await _methodChannel.invokeMethod('isBleEnable');
+      final result = await _methodChannel.invokeMethod(BleStateMethod.isBleEnabled.value);
       return Future.value(result as bool);
     } catch (error) {
       return Future.value(false);
     }
   }
 
-  ///Android support only
+  /// Android support only
   static Future<bool> enableBluetooth() async {
     if (Platform.isIOS) {
       return false;
     }
+
     try {
-      final result = await _methodChannel.invokeMethod('enableBle');
+      final result = await _methodChannel.invokeMethod(BleStateMethod.enableBle.value);
       return Future.value(result as bool);
     } catch (error) {
       return Future.value(false);
@@ -127,14 +145,4 @@ enum BluetoothState {
         return BluetoothState.off;
     }
   }
-}
-
-class ScanResult {
-  final String? address;
-  final String? name;
-
-  ScanResult({
-    this.address,
-    this.name,
-  });
 }

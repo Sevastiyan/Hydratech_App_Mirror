@@ -1,10 +1,10 @@
-import 'package:flex_sense/presentation/screens/splash/splash_screen_bloc.dart';
+import 'package:flex_sense/data/di/service_locator.dart';
+import 'package:flex_sense/presentation/screens/splash/bloc/splash_screen_bloc.dart';
 import 'package:flex_sense/presentation/widgets/app_bar/custom_app_bar.dart';
 import 'package:flex_sense/resources/images/image_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -14,6 +14,8 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  final _bloc = serviceLocator.get<SplashScreenBloc>();
+
   @override
   void initState() {
     SystemChrome.setEnabledSystemUIMode(
@@ -22,7 +24,7 @@ class _SplashScreenState extends State<SplashScreen> {
         SystemUiOverlay.top, // show Status Bar and hide Bottom Navigation Bar
       ],
     );
-    context.read<SplashScreenBloc>().setUpAppConfiguration(context);
+    _bloc.setUpAppConfiguration(context);
     super.initState();
   }
 
@@ -35,15 +37,19 @@ class _SplashScreenState extends State<SplashScreen> {
         SystemUiOverlay.bottom,
       ],
     );
+    _bloc.close();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: _renderAppBar(),
-      body: _renderBody(),
+    return BlocProvider.value(
+      value: _bloc,
+      child: Scaffold(
+        extendBodyBehindAppBar: true,
+        appBar: _renderAppBar(),
+        body: _renderBody(),
+      ),
     );
   }
 
@@ -58,7 +64,11 @@ class _SplashScreenState extends State<SplashScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: kToolbarHeight),
       child: Center(
-        child: SvgPicture.asset(AppImages.appLogo),
+        child: Image.asset(
+          AppImages.appLogo,
+          width: 200,
+          height: 200,
+        ),
       ),
     );
   }
