@@ -6,6 +6,7 @@ class AppImages {
 
   //****************************  PNG ****************************//
   static String appLogo = ImagesPath.getPath('app_logo.png');
+  static String emptyDevice = ImagesPath.getPath('empty_device.png');
 
   //****************************  JSON ****************************//
   static String appLoading = ImagesPath.getPath('app_loading.json');

@@ -1,4 +1,4 @@
-import 'package:flex_sense/resources/colors/color_manager.dart';
+import 'package:flex_sense/resources/colors/app_colors.dart';
 import 'package:flex_sense/resources/fonts/font_manager.dart';
 import 'package:flex_sense/resources/styles/text_style.dart';
 import 'package:flex_sense/resources/value_manager.dart';
@@ -10,16 +10,16 @@ class ThemeApp {
     return ThemeData(
         // main colors
         colorScheme: ColorScheme.fromSwatch(
-          errorColor: ColorsApp.systemErrorPrimary,
-          accentColor: ColorsApp.primaryBase,
-          backgroundColor: ColorsApp.white,
-          cardColor: ColorsApp.white,
+          errorColor: AppColors.systemErrorPrimary,
+          accentColor: AppColors.primaryBase,
+          backgroundColor: AppColors.white,
+          cardColor: AppColors.white,
         ),
-        primaryColorLight: ColorsApp.primaryBase,
-        canvasColor: ColorsApp.white,
-        disabledColor: ColorsApp.primaryLight,
+        primaryColorLight: AppColors.primaryBase,
+        canvasColor: AppColors.white,
+        disabledColor: AppColors.primaryLight,
         // ripple color
-        splashColor: ColorsApp.coalLighter,
+        splashColor: AppColors.coalLighter,
         //App bar
         appBarTheme: _appBarTheme(),
         pageTransitionsTheme: _pageTransitionsTheme(),
@@ -31,9 +31,9 @@ class ThemeApp {
         filledButtonTheme: _filledButtonTheme(),
         // Text theme
         textSelectionTheme: TextSelectionThemeData(
-            cursorColor: ColorsApp.primaryLight,
-            selectionColor: ColorsApp.primaryLight,
-            selectionHandleColor: ColorsApp.primaryLight),
+            cursorColor: AppColors.primaryLight,
+            selectionColor: AppColors.primaryLight,
+            selectionHandleColor: AppColors.primaryLight),
         // input decoration theme (text form field)
         inputDecorationTheme: _inputDecorationTheme());
   }
@@ -41,14 +41,14 @@ class ThemeApp {
   static AppBarTheme _appBarTheme() {
     return AppBarTheme(
         systemOverlayStyle: SystemUiOverlayStyle(
-            statusBarColor: ColorsApp.primaryBase,
+            statusBarColor: AppColors.primaryBase,
             statusBarBrightness: Brightness.dark, //For iOS
             statusBarIconBrightness: Brightness.light //For android
             ),
         centerTitle: true,
-        color: ColorsApp.white,
+        color: AppColors.white,
         elevation: ElevationApp.ev4,
-        titleTextStyle: TextStylesApp.bold(color: ColorsApp.coalDarker, fontSize: FontSizeApp.s26));
+        titleTextStyle: TextStylesApp.bold(color: AppColors.coalDarker, fontSize: FontSizeApp.s26));
   }
 
   static PageTransitionsTheme _pageTransitionsTheme() {
@@ -61,8 +61,8 @@ class ThemeApp {
   static TextButtonThemeData _textButtonThemeData() {
     return TextButtonThemeData(
       style: TextButton.styleFrom(
-        foregroundColor: ColorsApp.primaryBase,
-        textStyle: TextStylesApp.bold(color: ColorsApp.primaryBase, fontSize: FontSizeApp.s14),
+        foregroundColor: AppColors.primaryBase,
+        textStyle: TextStylesApp.bold(color: AppColors.primaryBase, fontSize: FontSizeApp.s14),
       ),
     );
   }
@@ -74,25 +74,25 @@ class ThemeApp {
             padding: const EdgeInsets.symmetric(horizontal: PaddingApp.p24),
             fixedSize: const Size(ButtonSizeApp.width, ButtonSizeApp.height),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(BorderRadiusApp.r8)),
-            backgroundColor: ColorsApp.blackSecondary4,
-            disabledBackgroundColor: ColorsApp.primaryLight,
-            textStyle: TextStylesApp.bold(color: ColorsApp.white, fontSize: FontSizeApp.s16)));
+            backgroundColor: AppColors.blackSecondary4,
+            disabledBackgroundColor: AppColors.primaryLight,
+            textStyle: TextStylesApp.bold(color: AppColors.white, fontSize: FontSizeApp.s16)));
   }
 
   static OutlinedButtonThemeData _outlinedButtonTheme() {
     return OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        backgroundColor: ColorsApp.fogBackground,
-        foregroundColor: ColorsApp.coalDarkest,
+        backgroundColor: AppColors.fogBackground,
+        foregroundColor: AppColors.coalDarkest,
         fixedSize: const Size.fromHeight(SizeApp.s44),
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(BorderRadiusApp.r8),
-            side: BorderSide(color: ColorsApp.coalDarkest, width: BorderWidthApp.w2)),
+            side: BorderSide(color: AppColors.coalDarkest, width: BorderWidthApp.w2)),
         side: BorderSide(
-          color: ColorsApp.coalDarkest,
+          color: AppColors.coalDarkest,
           width: BorderWidthApp.w2,
         ),
-        textStyle: TextStylesApp.bold(color: ColorsApp.coalDarkest),
+        textStyle: TextStylesApp.bold(color: AppColors.coalDarkest),
       ),
     );
   }
@@ -100,7 +100,7 @@ class ThemeApp {
   static FilledButtonThemeData _filledButtonTheme() {
     return FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: ColorsApp.blackSecondary4,
+        backgroundColor: AppColors.blackSecondary4,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(RadiusApp.r12),
         ),
@@ -111,26 +111,26 @@ class ThemeApp {
   static InputDecorationTheme _inputDecorationTheme() {
     return InputDecorationTheme(
       filled: true,
-      fillColor: ColorsApp.white,
+      fillColor: AppColors.white,
       contentPadding: const EdgeInsets.all(PaddingApp.p12),
-      hintStyle: TextStylesApp.regular(color: ColorsApp.blackSecondary1, fontSize: FontSizeApp.s16)
+      hintStyle: TextStylesApp.regular(color: AppColors.blackSecondary1, fontSize: FontSizeApp.s16)
           .copyWith(letterSpacing: 0),
-      labelStyle: TextStylesApp.medium(color: ColorsApp.greyScale, fontSize: FontSizeApp.s14),
+      labelStyle: TextStylesApp.medium(color: AppColors.greyScale, fontSize: FontSizeApp.s14),
       errorStyle: TextStylesApp.regular(color: Colors.transparent, fontSize: FontSizeApp.s14),
       disabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: ColorsApp.coalLighter, width: BorderWidthApp.w1),
+          borderSide: BorderSide(color: AppColors.coalLighter, width: BorderWidthApp.w1),
           borderRadius: const BorderRadius.all(Radius.circular(BorderRadiusApp.r8))),
       enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: ColorsApp.coalLight, width: BorderWidthApp.w1),
+          borderSide: BorderSide(color: AppColors.coalLight, width: BorderWidthApp.w1),
           borderRadius: const BorderRadius.all(Radius.circular(BorderRadiusApp.r8))),
       focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: ColorsApp.primaryBlue3, width: BorderWidthApp.w1),
+          borderSide: BorderSide(color: AppColors.primaryBlue3, width: BorderWidthApp.w1),
           borderRadius: const BorderRadius.all(Radius.circular(BorderRadiusApp.r8))),
       errorBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: ColorsApp.redBase, width: BorderWidthApp.w1),
+          borderSide: BorderSide(color: AppColors.redBase, width: BorderWidthApp.w1),
           borderRadius: const BorderRadius.all(Radius.circular(BorderRadiusApp.r8))),
       focusedErrorBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: ColorsApp.redLight, width: BorderWidthApp.w1),
+          borderSide: BorderSide(color: AppColors.redLight, width: BorderWidthApp.w1),
           borderRadius: const BorderRadius.all(Radius.circular(BorderRadiusApp.r8))),
     );
   }

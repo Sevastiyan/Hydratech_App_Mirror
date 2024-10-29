@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class ColorsApp {
+class AppColors {
   static Color white = HexColor.fromHex("#FFFFFF");
 
   static Color primaryBase = HexColor.fromHex("#2A56BD");

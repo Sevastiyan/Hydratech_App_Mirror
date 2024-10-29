@@ -1,7 +1,7 @@
 import 'package:flex_sense/data/di/service_locator.dart';
 import 'package:flex_sense/presentation/screens/splash/bloc/splash_screen_bloc.dart';
 import 'package:flex_sense/presentation/widgets/app_bar/custom_app_bar.dart';
-import 'package:flex_sense/resources/images/image_manager.dart';
+import 'package:flex_sense/resources/images/app_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

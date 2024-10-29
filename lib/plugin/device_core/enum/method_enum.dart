@@ -1,5 +1,5 @@
 /// Make sure the method value matches the DeviceCoreMethod on Android/iOS native side
-enum DeviceCoreMethod {
+enum MethodEnum {
   // Permission
   isBleEnabled('isBleEnabled'),
   hasBlePermission('hasBlePermission'),
@@ -22,5 +22,5 @@ enum DeviceCoreMethod {
   getBatteryInfo('getBatteryInfo');
 
   final String value;
-  const DeviceCoreMethod(this.value);
+  const MethodEnum(this.value);
 }

@@ -1,4 +1,4 @@
-import 'package:flex_sense/resources/colors/color_manager.dart';
+import 'package:flex_sense/resources/colors/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class SolidSeparator extends StatelessWidget {
@@ -18,7 +18,7 @@ class SolidSeparator extends StatelessWidget {
     return Container(
       height: height,
       width: width,
-      color: color ?? ColorsApp.primaryLightest,
+      color: color ?? AppColors.primaryLightest,
     );
   }
 }

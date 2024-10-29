@@ -68,7 +68,7 @@ class BleConnection(
          */
         private fun discoverService(gatt: BluetoothGatt) {
             gatt.services.forEach { service ->
-                Log.e(tag, "discover Service service.uuid: ${service.uuid.toString()}")
+                Log.e(tag, "discover Service service.uuid: ${service.uuid}")
                 when (service.uuid.toString()) {
                     BleConstant.SERVICE_UUID -> {
                         Log.e(tag, "SERVICE_UUID: ${service.characteristics}")

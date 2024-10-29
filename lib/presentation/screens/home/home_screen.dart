@@ -4,6 +4,10 @@ import 'package:flex_sense/data/di/service_locator.dart';
 import 'package:flex_sense/plugin/ble_state/ble_state_plugin.dart';
 import 'package:flex_sense/presentation/screens/home/home_screen_bloc.dart';
 import 'package:flex_sense/presentation/widgets/app_bar/custom_app_bar.dart';
+import 'package:flex_sense/resources/colors/app_colors.dart';
+import 'package:flex_sense/resources/images/app_images.dart';
+import 'package:flex_sense/resources/strings/app_strings.dart';
+import 'package:flex_sense/resources/styles/text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -16,13 +20,10 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final _bloc = serviceLocator.get<HomeScreenBloc>();
-  StreamSubscription? _bleStateSubscription;
 
   @override
   void initState() {
-    _bleStateSubscription = BleStatePlugin.listenEvent().listen((event) {
-      print('HomeScreen BleStatePlugin.listenEvent event: $event');
-    });
+
     super.initState();
   }
 
@@ -38,26 +39,46 @@ class _HomeScreenState extends State<HomeScreen> {
       value: _bloc,
       child: Scaffold(
         appBar: CustomAppBar(
-          titleWidget: Text('Home screen'),
+          titleWidget: Text(AppStrings.home),
         ),
-        body: Container(
-          child: Column(
+        body: _buildEmptyDevicesUI(context),
+      ),
+    );
+  }
+
+  Widget _buildEmptyDevicesUI(BuildContext context) {
+    return Column(
+      children: [
+        Container(
+          height: 32,
+        ),
+        Text(
+          AppStrings.noDevice,
+          style: TextStylesApp.bold(
+            color: AppColors.black1,
+            fontSize: 20,
+          ),
+        ),
+        Image.asset(
+          AppImages.emptyDevice,
+          width: MediaQuery.of(context).size.width * 0.65,
+        ),
+        FilledButton(
+          style: FilledButton.styleFrom(backgroundColor: AppColors.primaryBase),
+          onPressed: () async {
+            final isEnabled = await BleStatePlugin.isBleEnable();
+            print('isEnabled: $isEnabled');
+          },
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                height: 32,
-              ),
-              Text('Home Screen'),
-              FilledButton(
-                onPressed: () async {
-                  final isEnabled = await BleStatePlugin.isBleEnable();
-                  print('isEnabled: $isEnabled');
-                },
-                child: Text('Get BT State'),
-              ),
+              Text(AppStrings.addDevice),
+              const SizedBox(width: 8),
+              const Icon(Icons.add),
             ],
           ),
         ),
-      ),
+      ],
     );
   }
 }

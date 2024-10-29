@@ -1,5 +1,5 @@
 import 'package:flex_sense/presentation/widgets/separator/solid_separator.dart';
-import 'package:flex_sense/resources/colors/color_manager.dart';
+import 'package:flex_sense/resources/colors/app_colors.dart';
 import 'package:flex_sense/resources/value_manager.dart';
 import 'package:flutter/material.dart';
 import 'dart:io' show Platform;
@@ -68,7 +68,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         backgroundColor: backgroundColor,
         elevation: elevation,
         shadowColor: shadowColor,
-        surfaceTintColor: ColorsApp.white,
+        surfaceTintColor: AppColors.white,
         titleSpacing: 0,
         leadingWidth: 0,
         automaticallyImplyLeading: false,
@@ -135,7 +135,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
         displayBottomSeparator
             ? SolidSeparator(
-                color: bottomSeparatorColor ?? ColorsApp.primaryLightest,
+                color: bottomSeparatorColor ?? AppColors.primaryLightest,
               )
             : const SizedBox.shrink(),
       ],
@@ -194,7 +194,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
         displayBottomSeparator
             ? SolidSeparator(
-                color: bottomSeparatorColor ?? ColorsApp.primaryLightest,
+                color: bottomSeparatorColor ?? AppColors.primaryLightest,
               )
             : const SizedBox.shrink(),
       ],

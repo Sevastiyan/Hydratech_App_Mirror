@@ -4,7 +4,6 @@ package com.example.flex_sense.plugin.device_core.enum
 enum class MethodEnum(val value: String) {
     // Permissions
     IS_BLE_ENABLED("isBleEnabled"),
-    HAS_BLE_PERMISSION("hasBlePermission"),
 
     // Scanning
     START_SCAN("startScan"),

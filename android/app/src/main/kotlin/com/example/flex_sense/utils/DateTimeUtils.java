@@ -9,9 +9,6 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
 
-/**
- * Created by caoxuanphong on    4/29/16.
- */
 public class DateTimeUtils {
     private static final String TAG = "DateTimeUtils";
 

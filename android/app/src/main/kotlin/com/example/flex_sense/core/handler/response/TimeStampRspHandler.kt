@@ -14,7 +14,7 @@ object TimeStampRspHandler {
             // ex [0A, F3] -> 2803
             val intValue = BigInteger(data)
             val  temp = (intValue.toDouble() / 100)
-            val data = DeviceInfo(DateTimeUtils.getEpochTimeInSec(),temp)
+//            val data = DeviceInfo(DateTimeUtils.getEpochTimeInSec(),temp)
 
 //            handler.callBack.onCurrentTemp(data, handler)
         }catch (e:Exception){

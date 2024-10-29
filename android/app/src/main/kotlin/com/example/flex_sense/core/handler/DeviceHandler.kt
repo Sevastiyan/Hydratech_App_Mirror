@@ -12,7 +12,7 @@ class DeviceHandler(context: Context, device: BluetoothDevice, val callBack: Dev
    private val peripheral: BlePeripheral = BlePeripheral(context, device, this)
 
     private var parser: DataParser = DataParser(this) {
-        DataNotifiedHandler.handle(it,this)
+        ReceiveDataHandler.handle(it,this)
     }
 
     val executor = ThreadPoolCreater.create()

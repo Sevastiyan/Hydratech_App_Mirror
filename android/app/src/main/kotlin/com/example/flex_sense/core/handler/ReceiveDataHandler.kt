@@ -11,10 +11,11 @@ import com.example.flex_sense.core.handler.response.TimeStampRspHandler
 import com.example.flex_sense.core.model.Packet
 import com.example.flex_sense.utils.toHexString
 
-object DataNotifiedHandler {
+object ReceiveDataHandler {
     fun handle(packet: Packet, handler: DeviceHandler) {
         Log.e("ReceiveDataHandler", "packet: ${packet.type} handle: ${packet.data.toHexString()}")
         when (packet.type) {
+
             /** Responses */
 
             CommandCode.DEVICE_INFO_RSP -> {
@@ -46,6 +47,7 @@ object DataNotifiedHandler {
             CommandCode.PRESSURE_NOTIFY -> {
                  PressureNotifiedHandler.handle(packet.data, handler)
             }
+
             else -> {}
         }
     }

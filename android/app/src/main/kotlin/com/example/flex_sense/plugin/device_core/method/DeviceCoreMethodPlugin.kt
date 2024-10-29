@@ -30,10 +30,6 @@ class DeviceCoreMethodPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                 DeviceCoreMethodHelper.getInstance(mContext).isBleEnabled(args, result)
             }
 
-            MethodEnum.HAS_BLE_PERMISSION.value -> {
-                // TODO: Implement
-            }
-
             MethodEnum.START_SCAN.value -> {
                 DeviceCoreMethodHelper.getInstance(mContext).startScan(args, result)
             }

@@ -101,8 +101,8 @@ class DeviceCoreEventPlugin : FlutterPlugin,
 
     private fun createTempMap(temp: DeviceInfo): Map<String, Any> {
         return mapOf(
-            "time" to temp.time,
-            "value" to temp.value
+//            "time" to temp.time,
+//            "value" to temp.value
         )
     }
 

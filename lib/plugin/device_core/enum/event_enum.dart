@@ -1,5 +1,5 @@
 /// Make sure the event value matches the DeviceCoreEvent on Android/iOS native side
-enum DeviceCoreEvent {
+enum EventEnum {
   // Connection
   onDeviceFound,
   onDeviceConnected,
@@ -16,33 +16,33 @@ enum DeviceCoreEvent {
   onMagNotified,
   onPressureNotified;
 
-  static DeviceCoreEvent? from(String value) {
+  static EventEnum? from(String value) {
     switch (value) {
       // Connection
       case 'onDeviceFound':
-        return DeviceCoreEvent.onDeviceFound;
+        return EventEnum.onDeviceFound;
       case 'onDeviceConnected':
-        return DeviceCoreEvent.onDeviceConnected;
+        return EventEnum.onDeviceConnected;
       case 'onDeviceDisconnected':
-        return DeviceCoreEvent.onDeviceDisconnected;
+        return EventEnum.onDeviceDisconnected;
 
       // Data Response
       case 'onDeviceInfoRsp':
-        return DeviceCoreEvent.onDeviceInfoRsp;
+        return EventEnum.onDeviceInfoRsp;
       case 'onTimeStampRsp':
-        return DeviceCoreEvent.onTimeStampRsp;
+        return EventEnum.onTimeStampRsp;
       case 'onErrorCodeRsp':
-        return DeviceCoreEvent.onErrorCodeRsp;
+        return EventEnum.onErrorCodeRsp;
       case 'onBatteryInfoRsp':
-        return DeviceCoreEvent.onBatteryInfoRsp;
+        return EventEnum.onBatteryInfoRsp;
 
-      // Streaming data
+      // Notified data
       case 'onImuNotified':
-        return DeviceCoreEvent.onImuNotified;
+        return EventEnum.onImuNotified;
       case 'onMagNotified':
-        return DeviceCoreEvent.onMagNotified;
+        return EventEnum.onMagNotified;
       case 'onPressureNotified':
-        return DeviceCoreEvent.onPressureNotified;
+        return EventEnum.onPressureNotified;
       default:
         return null;
     }
