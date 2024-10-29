@@ -1,7 +1,7 @@
-package com.example.flex_sense.plugin.device_core.constant
+package com.example.flex_sense.plugin.device_core.enum
 
 /** Make sure the event value matches the DeviceCoreEvent on Flutter side */
-enum class DeviceCoreEvent(val value: String) {
+enum class EventEnum(val value: String) {
     // Connection
     ON_DEVICE_FOUND("onDeviceFound"),
     ON_DEVICE_CONNECTED("onDeviceConnected"),

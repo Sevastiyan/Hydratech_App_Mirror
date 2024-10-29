@@ -21,9 +21,9 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
     companion object : SingletonHolder<CoreHandler, Context>(::CoreHandler)
 
     // Device properties
-    private var scannedDeviceList : MutableList<BluetoothDevice> = mutableListOf()
+    private var scannedDeviceList: MutableList<BluetoothDevice> = mutableListOf()
     private var connectedDevices: MutableList<DeviceHandler> = mutableListOf()
-    private var callBack: CoreHandlerCallBack? = null
+    private var coreHandlerCallBack: CoreHandlerCallBack? = null
 
     // Bluetooth properties
     private var isBleAvailable = true
@@ -39,14 +39,13 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
         bleStateController.setListener(this)
     }
 
+    fun setListener(callBack: CoreHandlerCallBack) {
+        this.coreHandlerCallBack = callBack
+    }
 
     /**********************************************************************************************
-     *  SCAN DEVICE
+     *  DEVICE CONNECTION
      *********************************************************************************************/
-
-    fun setListener(callBack: CoreHandlerCallBack) {
-        this.callBack = callBack
-    }
 
     fun startScan() {
         scannedDeviceList.clear()
@@ -55,12 +54,10 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
     }
 
     private fun createBleScanner(): BleScanner {
-        return  BleScanner(bluetoothAdapter.bluetoothLeScanner) {
-            if(isExistInScanList(it)) return@BleScanner
-
-            // add device to list
+        return BleScanner(bluetoothAdapter.bluetoothLeScanner) {
+            if (isDeviceExistedInScanList(it)) return@BleScanner
             scannedDeviceList.add(it)
-            callBack?.onFoundDevice(it)
+            coreHandlerCallBack?.onFoundDevice(it)
         }
     }
 
@@ -70,42 +67,38 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
         bleScanner = null
     }
 
-    /**
-     * Call this function after scan device found
-     */
     fun requestToConnect(address: String) {
-        Log.e(tag, "connect: $address")
-        if(!isBleAvailable) {
-            Log.e(tag,"Ignore when bluetooth is off!!!")
+        Log.d(tag, "Connect to: $address")
+
+        if (!isBleAvailable) {
+            Log.e(tag, "Ignore when bluetooth is off!!!")
             return
         }
 
-        // find BluetoothDevice in list scanned
-        val findDevice = scannedDeviceList.firstOrNull {it.address == address}
-
-        if(findDevice == null) return
+        // Find BluetoothDevice in scanned list
+        val scannedDevice = scannedDeviceList.firstOrNull { it.address == address }
+        if (scannedDevice == null) return
 
         // find DeviceHandler in list connected
-        var deviceHandler = connectedDevices.firstOrNull {it.getDevice().getAddress() == address}
-
-        Log.e(tag, "deviceHandler isExist: ${deviceHandler}")
+        var deviceHandler = connectedDevices.firstOrNull { it.getDevice().getAddress() == address }
+        Log.e(tag, "Existed deviceHandler : $deviceHandler")
 
         // device exist -> calling connect
-        if(deviceHandler != null) {
+        if (deviceHandler != null) {
             deviceHandler.requestToConnect()
             return
         }
 
         // device not exist -> create new DeviceHandler
-        deviceHandler = DeviceHandler(context, findDevice, this)
+        deviceHandler = DeviceHandler(context, scannedDevice, this)
         deviceHandler.requestToConnect()
         connectedDevices.add(deviceHandler)
     }
 
     fun reconnect(address: String, autoConnect: Boolean = false) {
         Log.e(tag, "reconnect: $address")
-        if(!isBleAvailable) {
-            Log.e(tag,"Ignore when bluetooth is off!!!")
+        if (!isBleAvailable) {
+            Log.e(tag, "Ignore when bluetooth is off!!!")
             return
         }
 
@@ -115,9 +108,9 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
         val deviceHandler = DeviceHandler(context, bluetoothDevice, this)
         deviceHandler.requestToConnect(autoConnect)
 
-        val index = connectedDevices.indexOfFirst{it.getDevice().getAddress() == address}
+        val index = connectedDevices.indexOfFirst { it.getDevice().getAddress() == address }
 
-        if(index == -1) {
+        if (index == -1) {
             connectedDevices.add(deviceHandler)
         } else {
             connectedDevices[index] = deviceHandler
@@ -126,18 +119,16 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
 
     fun requestToDisconnect(address: String) {
         Log.e(tag, "requestToDisconnect: $address")
-        // find DeviceHandler in list connected
-        val device = connectedDevices.firstOrNull {it.getDevice().getAddress() == address}
-
-        if(device == null) return
+        // Find DeviceHandler in list connected
+        val device = connectedDevices.firstOrNull { it.getDevice().getAddress() == address }
+        if (device == null) return
 
         connectedDevices.remove(device)
-
         device.requestToDisconnect()
     }
 
     fun getDevice(address: String): DeviceHandler? {
-        val device = connectedDevices.firstOrNull{it.isEqual(address)}
+        val device = connectedDevices.firstOrNull { it.isEqual(address) }
         return device
     }
 
@@ -145,10 +136,10 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
         bleStateController.enableBtAdapter(context)
     }
 
-    private fun isExistInScanList( device: BluetoothDevice): Boolean {
-        if(scannedDeviceList.isEmpty()) return false
-        val device = scannedDeviceList.firstOrNull {it.address == device.address}
-        return device != null
+    private fun isDeviceExistedInScanList(device: BluetoothDevice): Boolean {
+        if (scannedDeviceList.isEmpty()) return false
+        val filterDevice = scannedDeviceList.firstOrNull { it.address == device.address }
+        return filterDevice != null
     }
 
     /**********************************************************************************************
@@ -156,12 +147,12 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
      *********************************************************************************************/
 
     override fun onConnected(handler: DeviceHandler) {
-        if(!connectedDevices.contains(handler)){
+        if (!connectedDevices.contains(handler)) {
             connectedDevices.add(handler)
         }
 
         scannedDeviceList.clear()
-        callBack?.onConnected(handler)
+        coreHandlerCallBack?.onConnected(handler)
 
         //GET DEVICE INFO
         Timer().schedule(timerTask {
@@ -183,12 +174,12 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
      */
     override fun onDisConnected(handler: DeviceHandler) {
         Log.e(tag, "onDisConnected: ")
-        callBack?.onDisConnected(handler)
+        coreHandlerCallBack?.onDisConnected(handler)
 
         // peripheral not exist in connectedDeviceList
         // -> that's mean that peripheral has been request to disconnect by user
         // -> There'll no need to try to reconnect
-        if(!connectedDevices.contains(handler)) {
+        if (!connectedDevices.contains(handler)) {
             return
         }
 
@@ -216,7 +207,7 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
     private fun reconnectAll() {
         Handler(Looper.getMainLooper()).postDelayed({
             for (device in connectedDevices) {
-                Log.e(tag,"reconnectAll: ${device.getDevice().getAddress()}")
+                Log.e(tag, "reconnectAll: ${device.getDevice().getAddress()}")
 //                device.connect()
                 reconnect(device.getDevice().getAddress(), true)
             }

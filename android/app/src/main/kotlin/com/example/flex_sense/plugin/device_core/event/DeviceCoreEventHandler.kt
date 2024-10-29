@@ -1,18 +1,19 @@
-package com.example.flex_sense.plugin.event
+package com.example.flex_sense.plugin.device_core.event
 
 import android.os.Handler
 import android.os.Looper
+import com.example.flex_sense.plugin.device_core.DeviceEventTask
 import io.flutter.plugin.common.EventChannel
 
 
-class EventHandler : EventChannel.StreamHandler {
+class DeviceCoreEventHandler : EventChannel.StreamHandler {
     private var eventSink: EventChannel.EventSink? = null
 
     override fun onListen(arguments: Any?, events: EventChannel.EventSink?) {
         eventSink = events
     }
 
-    fun send(task: PluginTask) {
+    fun send(task: DeviceEventTask) {
         Handler(Looper.getMainLooper()).post {
             eventSink?.success(mapOf(
                 "event" to task.method,

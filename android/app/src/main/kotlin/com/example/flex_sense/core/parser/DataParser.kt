@@ -1,6 +1,6 @@
 package com.example.flex_sense.core.parser
 
-import com.example.flex_sense.core.enum.RequestCode
+import com.example.flex_sense.core.enum.CommandCode
 import com.example.flex_sense.core.handler.DeviceHandler
 import com.example.flex_sense.core.model.Packet
 import com.example.flex_sense.utils.ByteUtils
@@ -37,10 +37,10 @@ class DataParser(private val handler: DeviceHandler, private  val callback: (Pac
        }
     }
 
-    private fun readCode(data: ByteArray) : RequestCode? {
+    private fun readCode(data: ByteArray) : CommandCode? {
         try {
             val type = data[1].toInt() and 0xFF
-            return RequestCode.fromValue(type)
+            return CommandCode.fromValue(type)
         }catch (e: Exception) {
             e.printStackTrace()
             return null

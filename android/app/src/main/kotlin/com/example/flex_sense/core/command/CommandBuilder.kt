@@ -2,13 +2,13 @@ package com.example.flex_sense.core.command
 
 import android.util.Log
 import com.example.flex_sense.core.enum.PackageCode
-import com.example.flex_sense.core.enum.RequestCode
+import com.example.flex_sense.core.enum.CommandCode
 import com.example.flex_sense.utils.toHexString
 
 
 // TODO: update to real sensor
 object CommandBuilder {
-    fun build(request: RequestCode, data: ByteArray? = null) : ByteArray {
+    fun build(request: CommandCode, data: ByteArray? = null) : ByteArray {
         var packet = byteArrayOf()
         //  add start
         packet += PackageCode.START.getValue()

@@ -1,8 +1,8 @@
-package com.example.flex_sense.core.handler.sub
+package com.example.flex_sense.core.handler.response
 
 import com.example.flex_sense.core.handler.DeviceHandler
 
-object ReceiveBatteryLevelHandler {
+object ErrorCodeRspHandler {
     fun handle(data: ByteArray, handler: DeviceHandler) {
         try {
             val battery = data[0].toUByte().toInt()

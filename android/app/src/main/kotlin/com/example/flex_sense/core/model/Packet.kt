@@ -1,9 +1,9 @@
 package com.example.flex_sense.core.model
 
-import com.example.flex_sense.core.enum.RequestCode
+import com.example.flex_sense.core.enum.CommandCode
 
 
-data class Packet(val type: RequestCode, val data: ByteArray) {
+data class Packet(val type: CommandCode, val data: ByteArray) {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false

@@ -1,4 +1,4 @@
-package com.example.flex_sense.plugin.event
+package com.example.flex_sense.plugin.device_core.event
 
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothDevice
@@ -7,13 +7,14 @@ import android.util.Log
 import com.example.flex_sense.core.CoreHandler
 import com.example.flex_sense.core.CoreHandlerCallBack
 import com.example.flex_sense.core.handler.DeviceHandler
-import com.example.flex_sense.core.model.TempData
+import com.example.flex_sense.core.model.DeviceInfo
+import com.example.flex_sense.plugin.device_core.DeviceEventTask
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 
-class DeviceEventPlugin : FlutterPlugin,
+class DeviceCoreEventPlugin : FlutterPlugin,
     MethodChannel.MethodCallHandler, CoreHandlerCallBack {
     private val eventChannel = "com.hydratech.flexsense.plugin.event/device_event_plugin/event"
 
@@ -28,7 +29,7 @@ class DeviceEventPlugin : FlutterPlugin,
     }
 
     private var mContext: Context? = null
-    private val eventHandler = EventHandler()
+    private val eventHandler = DeviceCoreEventHandler()
 
 
     //*************************** FLUTTER PLUGIN FUNCTIONS ****************************************
@@ -62,7 +63,7 @@ class DeviceEventPlugin : FlutterPlugin,
             "address" to device.address,
             "name" to device.name,
         )
-        eventHandler.send(PluginTask(Event.ON_FOUND_DEVICE.value, map))
+        eventHandler.send(DeviceEventTask(Event.ON_FOUND_DEVICE.value, map))
     }
 
     override fun onConnected(handler: DeviceHandler) {
@@ -75,20 +76,20 @@ class DeviceEventPlugin : FlutterPlugin,
 //        eventHandler.send(PluginTask(Event.ON_DEVICE_DISCONNECTED.value, device))
     }
 
-    override fun onTempDataReceived(data: TempData, handler: DeviceHandler) {
+    override fun onTempDataReceived(data: DeviceInfo, handler: DeviceHandler) {
         val map = mapOf(
             "address" to handler.getDevice().getAddress(),
             "data" to createTempListMap(arrayListOf(data)),
         )
-        eventHandler.send(PluginTask(Event.ON_TEMP_DATA.value, map))
+        eventHandler.send(DeviceEventTask(Event.ON_TEMP_DATA.value, map))
     }
 
-    override fun onThermLogReceived(data: List<TempData>, handler: DeviceHandler) {
+    override fun onThermLogReceived(data: List<DeviceInfo>, handler: DeviceHandler) {
         val map = mapOf(
             "address" to handler.getDevice().getAddress(),
             "data" to createTempListMap(data),
         )
-        eventHandler.send(PluginTask(Event.ON_THERM_LOG.value, map))
+        eventHandler.send(DeviceEventTask(Event.ON_THERM_LOG.value, map))
     }
 
     override fun onDeviceInfoUpdated(handler: DeviceHandler) {
@@ -98,14 +99,14 @@ class DeviceEventPlugin : FlutterPlugin,
         }
     }
 
-    private fun createTempMap(temp: TempData): Map<String, Any> {
+    private fun createTempMap(temp: DeviceInfo): Map<String, Any> {
         return mapOf(
             "time" to temp.time,
             "value" to temp.value
         )
     }
 
-    private fun createTempListMap(temp: List<TempData>): List<Map<String, Any>> {
+    private fun createTempListMap(temp: List<DeviceInfo>): List<Map<String, Any>> {
         return temp.map { createTempMap(it) }
     }
 }

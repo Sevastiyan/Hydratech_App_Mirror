@@ -5,7 +5,7 @@ import com.example.flex_sense.ble.BleStateController
 import com.example.flex_sense.plugin.ChannelNames
 import com.example.flex_sense.plugin.ble_state.constant.BleStateEvent
 import com.example.flex_sense.plugin.ble_state.constant.BleStateMethod
-import com.example.flex_sense.plugin.event.EventHandler
+import com.example.flex_sense.plugin.device_core.event.DeviceCoreEventHandler
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
@@ -15,7 +15,7 @@ class BleStatePlugin : FlutterPlugin, MethodChannel.MethodCallHandler,
     BleStateController.BluetoothStateListener {
 
     private lateinit var mContext: Context
-    private val eventHandler = EventHandler()
+    private val eventHandler = DeviceCoreEventHandler()
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         try {

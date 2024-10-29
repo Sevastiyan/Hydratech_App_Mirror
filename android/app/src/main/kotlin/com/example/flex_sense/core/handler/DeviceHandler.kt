@@ -4,18 +4,15 @@ import android.bluetooth.BluetoothDevice
 import android.content.Context
 import com.example.flex_sense.ble.BleConnectionCallBack
 import com.example.flex_sense.ble.BlePeripheral
-import com.example.flex_sense.core.handler.sub.ReceiveDataHandler
 import com.example.flex_sense.core.parser.DataParser
 import com.example.flex_sense.utils.ThreadPoolCreater
-import java.util.Timer
-import kotlin.concurrent.timerTask
 
 class DeviceHandler(context: Context, device: BluetoothDevice, val callBack: DeviceHandlerCallBack):
     BleConnectionCallBack {
    private val peripheral: BlePeripheral = BlePeripheral(context, device, this)
 
     private var parser: DataParser = DataParser(this) {
-        ReceiveDataHandler.handle(it,this)
+        DataNotifiedHandler.handle(it,this)
     }
 
     val executor = ThreadPoolCreater.create()
