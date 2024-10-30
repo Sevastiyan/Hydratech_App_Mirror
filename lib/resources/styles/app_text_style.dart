@@ -1,18 +1,18 @@
-import 'package:flex_sense/resources/fonts/font_manager.dart';
+import 'package:flex_sense/resources/fonts/app_font.dart';
 import 'package:flutter/material.dart';
 
-class TextStylesApp {
+class AppTextStyles {
   ///weight: 300
   static TextStyle light({
     double fontSize = 14.0,
     required Color color,
-    String fontFamily = FontFamilyApp.fontFamilyOpenSans,
+    String fontFamily = AppFontFamily.fontFamilyOpenSans,
     double? lineHeight,
   }) {
     return TextStyle(
       fontFamily: fontFamily,
       fontSize: fontSize,
-      fontWeight: FontWeightApp.light,
+      fontWeight: AppFontWeight.light,
       color: color,
       height: lineHeight != null ? lineHeight / fontSize : null,
     );
@@ -22,13 +22,13 @@ class TextStylesApp {
   static TextStyle regular({
     double fontSize = 16.0,
     required Color color,
-    String fontFamily = FontFamilyApp.fontFamilyOpenSans,
+    String fontFamily = AppFontFamily.fontFamilyOpenSans,
     double? lineHeight,
   }) {
     return TextStyle(
       fontFamily: fontFamily,
       fontSize: fontSize,
-      fontWeight: FontWeightApp.regular,
+      fontWeight: AppFontWeight.regular,
       color: color,
       height: lineHeight != null ? lineHeight / fontSize : null,
     );
@@ -38,13 +38,13 @@ class TextStylesApp {
   static TextStyle medium({
     double fontSize = 16.0,
     required Color color,
-    String fontFamily = FontFamilyApp.fontFamilyOpenSans,
+    String fontFamily = AppFontFamily.fontFamilyOpenSans,
     double? lineHeight,
   }) {
     return TextStyle(
       fontFamily: fontFamily,
       fontSize: fontSize,
-      fontWeight: FontWeightApp.medium,
+      fontWeight: AppFontWeight.medium,
       color: color,
       height: lineHeight != null ? lineHeight / fontSize : null,
     );
@@ -54,13 +54,13 @@ class TextStylesApp {
   static TextStyle semiBold({
     double fontSize = 18.0,
     required Color color,
-    String fontFamily = FontFamilyApp.fontFamilyOpenSans,
+    String fontFamily = AppFontFamily.fontFamilyOpenSans,
     double? lineHeight,
   }) {
     return TextStyle(
       fontFamily: fontFamily,
       fontSize: fontSize,
-      fontWeight: FontWeightApp.semibold,
+      fontWeight: AppFontWeight.semibold,
       color: color,
       height: lineHeight != null ? lineHeight / fontSize : null,
     );
@@ -70,13 +70,13 @@ class TextStylesApp {
   static TextStyle bold({
     double fontSize = 18.0,
     required Color color,
-    String fontFamily = FontFamilyApp.fontFamilyOpenSans,
+    String fontFamily = AppFontFamily.fontFamilyOpenSans,
     double? lineHeight,
   }) {
     return TextStyle(
       fontFamily: fontFamily,
       fontSize: fontSize,
-      fontWeight: FontWeightApp.bold,
+      fontWeight: AppFontWeight.bold,
       color: color,
       height: lineHeight != null ? lineHeight / fontSize : null,
     );

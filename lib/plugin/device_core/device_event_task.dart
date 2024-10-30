@@ -1,4 +1,5 @@
 import 'package:flex_sense/plugin/device_core/enum/event_enum.dart';
+import 'package:flex_sense/plugin/device_core/models/found_device.dart';
 
 class DeviceEventTask {
   final EventEnum? event;
@@ -12,7 +13,7 @@ class DeviceEventTask {
   @override
   String toString() => 'DeviceEventTask(event: $event, data: $data)';
 
-  // String? getDeviceAddress() {
-  //   return data['address'];
-  // }
+  FoundDevice toScannedDevice() {
+    return FoundDevice.fromMap(data);
+  }
 }

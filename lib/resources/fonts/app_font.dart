@@ -1,11 +1,11 @@
 import 'dart:ui';
 
-class FontFamilyApp {
+class AppFontFamily {
   static const fontFamilyOpenSans = 'OpenSans';
 
 }
 
-class FontWeightApp {
+class AppFontWeight {
   static const light = FontWeight.w300;
   static const regular = FontWeight.w400;
   static const medium = FontWeight.w500;
@@ -13,7 +13,7 @@ class FontWeightApp {
   static const bold = FontWeight.w700;
 }
 
-class FontSizeApp {
+class AppFontSize {
   static const double s8 = 8.0;
   static const double s9 = 9.0;
   static const double s10 = 10.0;

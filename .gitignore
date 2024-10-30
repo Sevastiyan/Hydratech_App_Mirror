@@ -48,5 +48,6 @@ app.*.map.json
 
 # lock files
 .lock
+pubspec.lock
 
 devtools_options.yaml

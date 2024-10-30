@@ -1,5 +1,5 @@
 class AppRoutes {
   static const String splash = '/splash';
   static const String home = '/home';
-  static const String connectDevice = '/connectDevice';
+  static const String connectingDevice = '/connectingDevice';
 }

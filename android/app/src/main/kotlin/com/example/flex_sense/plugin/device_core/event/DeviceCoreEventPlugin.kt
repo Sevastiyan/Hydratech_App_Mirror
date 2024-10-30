@@ -58,7 +58,7 @@ class DeviceCoreEventPlugin : FlutterPlugin,
 
     @SuppressLint("MissingPermission")
     override fun onFoundDevice(device: BluetoothDevice) {
-        Log.e("onFoundDevice", "onFoundDevice: $device")
+        Log.e("onFoundDevice", "onFoundDevice: ${device.name}")
         val map = mapOf(
             "address" to device.address,
             "name" to device.name,

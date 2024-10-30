@@ -1,4 +1,4 @@
-import 'package:flex_sense/presentation/navigation/observer/navigation_app_observer.dart';
+import 'package:flex_sense/presentation/navigation/observer/app_nav_observer.dart';
 import 'package:flutter/material.dart';
 
 class RouteObserverManager {

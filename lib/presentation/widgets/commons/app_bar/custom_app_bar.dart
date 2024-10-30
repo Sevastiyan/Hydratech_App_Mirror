@@ -1,4 +1,4 @@
-import 'package:flex_sense/presentation/widgets/separator/solid_separator.dart';
+import 'package:flex_sense/presentation/widgets/commons/separator/solid_separator.dart';
 import 'package:flex_sense/resources/colors/app_colors.dart';
 import 'package:flex_sense/resources/value_manager.dart';
 import 'package:flutter/material.dart';

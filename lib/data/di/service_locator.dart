@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:flex_sense/presentation/globals/global_states/system/system_bloc.dart';
+import 'package:flex_sense/presentation/screens/connect_device/connect_device_screen_bloc.dart';
 import 'package:flex_sense/presentation/screens/home/home_screen_bloc.dart';
 import 'package:flex_sense/presentation/screens/splash/bloc/splash_screen_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -14,9 +15,8 @@ FutureOr<void> injectDependencies() async {
 }
 
 void _registerStates() {
-
   // ******************* Global States *******************
-  
+
   serviceLocator.registerSingleton<SystemBloc>(
     SystemBloc(
       locale: const Locale('en'),
@@ -24,12 +24,16 @@ void _registerStates() {
   );
 
   // ******************* Screen States *******************
-  
+
   serviceLocator.registerFactory<SplashScreenBloc>(() {
     return SplashScreenBloc();
   });
 
   serviceLocator.registerFactory<HomeScreenBloc>(() {
     return HomeScreenBloc();
+  });
+
+  serviceLocator.registerFactory<ConnectDeviceScreenBloc>(() {
+    return ConnectDeviceScreenBloc();
   });
 }

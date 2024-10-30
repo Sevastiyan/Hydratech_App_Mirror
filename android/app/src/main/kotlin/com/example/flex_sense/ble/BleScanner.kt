@@ -23,9 +23,9 @@ class BleScanner(
             super.onScanResult(callBackType, result)
             if(result.device.name == null) return
             // TODO: Change to scan by UUID of Flexo sensor
-            val isThermal = result.device.name.split("_")[0] == BleConstant.PREFIX_FLEX
+            val isFoundDevice = result.device.name.split("_")[0] == BleConstant.PREFIX_FLEX
 //            Log.d("BleScannerTAG", "onScanResult: ${result.device.name}, first: ${result.device.name.split("_")[0]}, isThermal: $isThermal")
-            if(!isThermal) return
+            if(!isFoundDevice) return
             onDevicesFound(result.device)
         }
 

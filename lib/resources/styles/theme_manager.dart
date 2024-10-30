@@ -1,6 +1,6 @@
 import 'package:flex_sense/resources/colors/app_colors.dart';
-import 'package:flex_sense/resources/fonts/font_manager.dart';
-import 'package:flex_sense/resources/styles/text_style.dart';
+import 'package:flex_sense/resources/fonts/app_font.dart';
+import 'package:flex_sense/resources/styles/app_text_style.dart';
 import 'package:flex_sense/resources/value_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -48,7 +48,7 @@ class ThemeApp {
         centerTitle: true,
         color: AppColors.white,
         elevation: ElevationApp.ev4,
-        titleTextStyle: TextStylesApp.bold(color: AppColors.coalDarker, fontSize: FontSizeApp.s26));
+        titleTextStyle: AppTextStyles.bold(color: AppColors.coalDarker, fontSize: AppFontSize.s26));
   }
 
   static PageTransitionsTheme _pageTransitionsTheme() {
@@ -62,7 +62,7 @@ class ThemeApp {
     return TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: AppColors.primaryBase,
-        textStyle: TextStylesApp.bold(color: AppColors.primaryBase, fontSize: FontSizeApp.s14),
+        textStyle: AppTextStyles.bold(color: AppColors.primaryBase, fontSize: AppFontSize.s14),
       ),
     );
   }
@@ -76,7 +76,7 @@ class ThemeApp {
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(BorderRadiusApp.r8)),
             backgroundColor: AppColors.blackSecondary4,
             disabledBackgroundColor: AppColors.primaryLight,
-            textStyle: TextStylesApp.bold(color: AppColors.white, fontSize: FontSizeApp.s16)));
+            textStyle: AppTextStyles.bold(color: AppColors.white, fontSize: AppFontSize.s16)));
   }
 
   static OutlinedButtonThemeData _outlinedButtonTheme() {
@@ -92,7 +92,7 @@ class ThemeApp {
           color: AppColors.coalDarkest,
           width: BorderWidthApp.w2,
         ),
-        textStyle: TextStylesApp.bold(color: AppColors.coalDarkest),
+        textStyle: AppTextStyles.bold(color: AppColors.coalDarkest),
       ),
     );
   }
@@ -113,10 +113,10 @@ class ThemeApp {
       filled: true,
       fillColor: AppColors.white,
       contentPadding: const EdgeInsets.all(PaddingApp.p12),
-      hintStyle: TextStylesApp.regular(color: AppColors.blackSecondary1, fontSize: FontSizeApp.s16)
+      hintStyle: AppTextStyles.regular(color: AppColors.blackSecondary1, fontSize: AppFontSize.s16)
           .copyWith(letterSpacing: 0),
-      labelStyle: TextStylesApp.medium(color: AppColors.greyScale, fontSize: FontSizeApp.s14),
-      errorStyle: TextStylesApp.regular(color: Colors.transparent, fontSize: FontSizeApp.s14),
+      labelStyle: AppTextStyles.medium(color: AppColors.greyScale, fontSize: AppFontSize.s14),
+      errorStyle: AppTextStyles.regular(color: Colors.transparent, fontSize: AppFontSize.s14),
       disabledBorder: OutlineInputBorder(
           borderSide: BorderSide(color: AppColors.coalLighter, width: BorderWidthApp.w1),
           borderRadius: const BorderRadius.all(Radius.circular(BorderRadiusApp.r8))),

@@ -7,9 +7,12 @@ class AppImages {
   //****************************  PNG ****************************//
   static String appLogo = ImagesPath.getPath('app_logo.png');
   static String emptyDevice = ImagesPath.getPath('empty_device.png');
+  static String feetSensor = ImagesPath.getPath('feet_sensor.png');
+  static String icError = ImagesPath.getPath('ic_error.png');
 
   //****************************  JSON ****************************//
   static String appLoading = ImagesPath.getPath('app_loading.json');
+  static String bluetoothScanning = ImagesPath.getPath('bluetooth_scanning.json');
 }
 
 extension ImagesPath on AppImages {

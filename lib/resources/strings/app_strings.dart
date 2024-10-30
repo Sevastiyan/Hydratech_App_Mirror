@@ -18,9 +18,15 @@ class AppStrings {
       getLocalization().flexoWouldLikeToAccessBluetooth;
   static String get toConnectToDeviceWeNeed => getLocalization().toConnectToDeviceWeNeed;
   static String get goToSettings => getLocalization().goToSettings;
+  static String get flexoWouldLikeToAccessLocation =>
+      getLocalization().flexoWouldLikeToAccessLocation;
+  static String get toConnectToDeviceWeNeedLocation =>
+      getLocalization().toConnectToDeviceWeNeedLocation;
   static String get cancel => getLocalization().cancel;
   static String get scanningYourDevice => getLocalization().scanningYourDevice;
   static String get connect => getLocalization().connect;
+  static String get connecting => getLocalization().connecting;
+  static String get yourDeviceIsBeingConnected => getLocalization().yourDeviceIsBeingConnected;
   static String get connectingToYourDevicePleaseWait =>
       getLocalization().connectingToYourDevicePleaseWait;
   static String get failedToConnect => getLocalization().failedToConnect;
@@ -28,5 +34,6 @@ class AppStrings {
   static String get ok => getLocalization().ok;
   static String get successfullyConnected => getLocalization().successfullyConnected;
   static String get yourDeviceHasBeenConnected => getLocalization().yourDeviceHasBeenConnected;
+  static String get unknownDevice => getLocalization().unknownDevice;
   static String get pair => getLocalization().pair;
 }
