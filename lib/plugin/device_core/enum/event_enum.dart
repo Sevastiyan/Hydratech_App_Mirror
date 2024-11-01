@@ -12,7 +12,9 @@ enum EventEnum {
   onBatteryInfoRsp,
 
   // Streaming data
-  onImuNotified,
+  onAccNotified,
+  onGyroNotified,
+  onRollPitchYawNotified,
   onMagNotified,
   onPressureNotified;
 
@@ -37,8 +39,12 @@ enum EventEnum {
         return EventEnum.onBatteryInfoRsp;
 
       // Notified data
-      case 'onImuNotified':
-        return EventEnum.onImuNotified;
+      case 'onAccNotified':
+        return EventEnum.onAccNotified;
+      case 'onGyroNotified':
+        return EventEnum.onGyroNotified;
+      case 'onRollPitchYawNotified':
+        return EventEnum.onRollPitchYawNotified;
       case 'onMagNotified':
         return EventEnum.onMagNotified;
       case 'onPressureNotified':

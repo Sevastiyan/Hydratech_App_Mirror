@@ -8,6 +8,7 @@ import com.example.flex_sense.core.command.GetDeviceInfoCmd
 import com.example.flex_sense.core.command.GetErrorCodeCmd
 import com.example.flex_sense.core.command.GetTimeStampCmd
 import com.example.flex_sense.core.command.SetTimeStampCmd
+import com.example.flex_sense.core.handler.DeviceHandler
 import com.example.flex_sense.utils.SingletonHolder
 import io.flutter.plugin.common.MethodChannel
 
@@ -201,17 +202,17 @@ class DeviceCoreMethodHelper private constructor(private val context: Context) {
     }
 
 
-//    fun createDeviceMap(handler: DeviceHandler): Map<String, Any> {
-//        return mapOf(
-//            /// When turn off Bluetooth, can't use getName() function
-//            "name" to handler.getDevice().getName(),
-//            "address" to handler.getDevice().getAddress(),
+    fun createDeviceMap(handler: DeviceHandler): Map<String, Any> {
+        return mapOf(
+            /// When turn off Bluetooth, can't use getName() function
+            "name" to handler.getDevice().getName(),
+            "address" to handler.getDevice().getAddress(),
 //            "isCharging" to handler.getDevice().isCharging,
 //            "batteryLevel" to handler.getDevice().batteryLevel,
 //            "hwVersion" to handler.getDevice().hwVersion,
 //            "fwVersion" to handler.getDevice().fwVersion,
 //            "model" to handler.getDevice().model,
 //            "serialNumber" to handler.getDevice().serialNumber
-//        )
-//    }
+        )
+    }
 }

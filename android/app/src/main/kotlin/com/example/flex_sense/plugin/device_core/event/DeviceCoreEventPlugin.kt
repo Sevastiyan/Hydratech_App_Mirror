@@ -7,8 +7,18 @@ import android.util.Log
 import com.example.flex_sense.core.CoreHandler
 import com.example.flex_sense.core.CoreHandlerCallBack
 import com.example.flex_sense.core.handler.DeviceHandler
+import com.example.flex_sense.core.model.AccelData
+import com.example.flex_sense.core.model.BatteryInfo
 import com.example.flex_sense.core.model.DeviceInfo
+import com.example.flex_sense.core.model.ErrorCode
+import com.example.flex_sense.core.model.GyroData
+import com.example.flex_sense.core.model.MagneticData
+import com.example.flex_sense.core.model.RollPitchYaw
+import com.example.flex_sense.core.model.TimeStamp
+import com.example.flex_sense.plugin.ChannelNames
 import com.example.flex_sense.plugin.device_core.DeviceEventTask
+import com.example.flex_sense.plugin.device_core.enum.EventEnum
+import com.example.flex_sense.plugin.device_core.method.DeviceCoreMethodHelper
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
@@ -16,23 +26,12 @@ import io.flutter.plugin.common.MethodChannel
 
 class DeviceCoreEventPlugin : FlutterPlugin,
     MethodChannel.MethodCallHandler, CoreHandlerCallBack {
-    private val eventChannel = "com.hydratech.flexsense.plugin.event/device_event_plugin/event"
+    private val eventChannel = ChannelNames.DEVICE_CORE_EVENT_CHANNEL
 
-    enum class Event(val value: String) {
-        ON_FOUND_DEVICE("onFoundDevice"),
-        ON_DEVICE_CONNECTED("onDeviceConnected"),
-        ON_DEVICE_DISCONNECTED("onDeviceDisconnected"),
-
-        ON_TEMP_DATA("onCurrentTempUpdated"),
-        ON_THERM_LOG("onThermLogUpdated"),
-        ON_DEVICE_INFO_UPDATED("onDeviceInfoUpdated")
-    }
-
-    private var mContext: Context? = null
+    private lateinit var mContext: Context
     private val eventHandler = DeviceCoreEventHandler()
 
 
-    //*************************** FLUTTER PLUGIN FUNCTIONS ****************************************
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         //NO IMPLEMENTATION
     }
@@ -40,12 +39,11 @@ class DeviceCoreEventPlugin : FlutterPlugin,
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         try {
             mContext = binding.applicationContext
-            //SET EVENT CHANNEL
             val eventChannel = EventChannel(binding.binaryMessenger, eventChannel)
             eventChannel.setStreamHandler(eventHandler)
 
-            CoreHandler.getInstance(mContext!!).setListener(this)
-        }catch (ex: Exception) {
+            CoreHandler.getInstance(mContext).setListener(this)
+        } catch (ex: Exception) {
             ex.printStackTrace()
         }
     }
@@ -63,50 +61,99 @@ class DeviceCoreEventPlugin : FlutterPlugin,
             "address" to device.address,
             "name" to device.name,
         )
-        eventHandler.send(DeviceEventTask(Event.ON_FOUND_DEVICE.value, map))
+        eventHandler.send(DeviceEventTask(EventEnum.ON_DEVICE_FOUND.value, map))
     }
 
     override fun onConnected(handler: DeviceHandler) {
-//        val device = TempSenseCoreHelper.getInstance(mContext!!).createDeviceMap(handler)
-//        eventHandler.send(PluginTask(Event.ON_DEVICE_CONNECTED.value, device))
+        val device = DeviceCoreMethodHelper.getInstance(mContext).createDeviceMap(handler)
+        eventHandler.send(DeviceEventTask(EventEnum.ON_DEVICE_CONNECTED.value, device))
     }
 
     override fun onDisConnected(handler: DeviceHandler) {
-//        val device = TempSenseCoreHelper.getInstance(mContext!!).createDeviceMap(handler)
-//        eventHandler.send(PluginTask(Event.ON_DEVICE_DISCONNECTED.value, device))
+        val device = DeviceCoreMethodHelper.getInstance(mContext).createDeviceMap(handler)
+        eventHandler.send(DeviceEventTask(EventEnum.ON_DEVICE_DISCONNECTED.value, device))
     }
 
-    override fun onTempDataReceived(data: DeviceInfo, handler: DeviceHandler) {
+    override fun onDeviceInfoRsp(deviceInfo: DeviceInfo, handler: DeviceHandler) {
         val map = mapOf(
             "address" to handler.getDevice().getAddress(),
-            "data" to createTempListMap(arrayListOf(data)),
+            "fwVersion" to deviceInfo.fwVersion,
+            "hwVersion" to deviceInfo.hwVersion,
+            "macAddress" to deviceInfo.macAddress,
+            "deviceName" to deviceInfo.deviceName,
         )
-        eventHandler.send(DeviceEventTask(Event.ON_TEMP_DATA.value, map))
+        eventHandler.send(DeviceEventTask(EventEnum.ON_DEVICE_INFO_RSP.value, map))
     }
 
-    override fun onThermLogReceived(data: List<DeviceInfo>, handler: DeviceHandler) {
+    override fun onTimeStampRsp(timeStamp: TimeStamp, handler: DeviceHandler) {
         val map = mapOf(
             "address" to handler.getDevice().getAddress(),
-            "data" to createTempListMap(data),
+            "epoch" to timeStamp.epoch,
         )
-        eventHandler.send(DeviceEventTask(Event.ON_THERM_LOG.value, map))
+        eventHandler.send(DeviceEventTask(EventEnum.ON_TIME_STAMP_RSP.value, map))
     }
 
-    override fun onDeviceInfoUpdated(handler: DeviceHandler) {
-        mContext?.let {
-//            val deviceInfoMap = TempSenseCoreHelper.getInstance(it).createDeviceMap(handler)
-//            eventHandler.send(PluginTask(Event.ON_DEVICE_INFO_UPDATED.value, deviceInfoMap))
-        }
-    }
-
-    private fun createTempMap(temp: DeviceInfo): Map<String, Any> {
-        return mapOf(
-//            "time" to temp.time,
-//            "value" to temp.value
+    override fun onErrorCodeRsp(errorCode: ErrorCode, handler: DeviceHandler) {
+        val map = mapOf(
+            "address" to handler.getDevice().getAddress(),
+            "imuSensor" to errorCode.imuSensor,
+            "magSensor" to errorCode.magSensor,
+            "batterMonitor" to errorCode.batterMonitor,
         )
+        eventHandler.send(DeviceEventTask(EventEnum.ON_ERROR_CODE_RSP.value, map))
     }
 
-    private fun createTempListMap(temp: List<DeviceInfo>): List<Map<String, Any>> {
-        return temp.map { createTempMap(it) }
+    override fun onBatteryInfoRsp(batteryInfo: BatteryInfo, handler: DeviceHandler) {
+        val map = mapOf(
+            "address" to handler.getDevice().getAddress(),
+            "isCharging" to batteryInfo.isCharging,
+            "level" to batteryInfo.level,
+            "voltage" to batteryInfo.voltage,
+        )
+        eventHandler.send(DeviceEventTask(EventEnum.ON_BATTERY_INFO_RSP.value, map))
+    }
+
+    override fun onAccNotified(accelData: AccelData, handler: DeviceHandler) {
+        val map = mapOf(
+            "address" to handler.getDevice().getAddress(),
+            "x" to accelData.x,
+            "y" to accelData.y,
+            "z" to accelData.z
+        )
+        eventHandler.send(DeviceEventTask(EventEnum.ON_ACC_NOTIFIED.value, map))
+    }
+
+    override fun onGyroNotified(gyroData: GyroData, handler: DeviceHandler) {
+        val map = mapOf(
+            "address" to handler.getDevice().getAddress(),
+            "x" to gyroData.x,
+            "y" to gyroData.y,
+            "z" to gyroData.z
+        )
+        eventHandler.send(DeviceEventTask(EventEnum.ON_GYRO_NOTIFIED.value, map))
+    }
+
+    override fun onRollPitchYawNotified(rollPitchYaw: RollPitchYaw, handler: DeviceHandler) {
+        val map = mapOf(
+            "address" to handler.getDevice().getAddress(),
+            "roll" to rollPitchYaw.roll,
+            "pitch" to rollPitchYaw.pitch,
+            "yaw" to rollPitchYaw.yaw
+        )
+        eventHandler.send(DeviceEventTask(EventEnum.ON_ROLL_PITCH_YAW_NOTIFIED.value, map))
+    }
+
+    override fun onMagNotified(magneticData: MagneticData, handler: DeviceHandler) {
+        val map = mapOf(
+            "address" to handler.getDevice().getAddress(),
+            "x" to magneticData.x,
+            "y" to magneticData.y,
+            "z" to magneticData.z
+        )
+        eventHandler.send(DeviceEventTask(EventEnum.ON_MAG_NOTIFIED.value, map))
+    }
+
+    override fun onPressureNotified(handler: DeviceHandler) {
+//        TODO("Not yet implemented")
     }
 }

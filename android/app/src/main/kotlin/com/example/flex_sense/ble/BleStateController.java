@@ -40,13 +40,13 @@ public class BleStateController {
 
                         switch (state) {
                             case BluetoothAdapter.STATE_OFF:
-                                Log.e(TAG, "Bluetooth state change: " + BluetoothAdapter.STATE_OFF);
+                                Log.d(TAG, "Bluetooth state change: " + BluetoothAdapter.STATE_OFF);
                                 for (BluetoothStateListener listener : mListeners) {
                                     listener.onBluetoothOff();
                                 }
                                 break;
                             case BluetoothAdapter.STATE_ON:
-                                Log.e(TAG, "Bluetooth state change: " + BluetoothAdapter.STATE_ON);
+                                Log.d(TAG, "Bluetooth state change: " + BluetoothAdapter.STATE_ON);
                                 for (BluetoothStateListener listener : mListeners) {
                                     listener.onBluetoothOn();
                                 }
@@ -77,6 +77,7 @@ public class BleStateController {
         return mBtAdapter.isEnabled();
     }
 
+    // TODO: test if the new function works then remove this
 //    @SuppressLint("MissingPermission")
 //    public void enableBtAdapter() {
 //        if (!mBtAdapter.isEnabled()) {

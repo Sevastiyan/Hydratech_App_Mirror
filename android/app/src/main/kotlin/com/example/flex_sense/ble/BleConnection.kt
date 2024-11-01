@@ -20,7 +20,7 @@ class BleConnection(
     private var device: BluetoothDevice,
     private val callback: BleConnectionCallBack
 ) {
-    private val tag = BleConnection::class.java.simpleName
+    private val TAG = BleConnection::class.java.simpleName
 
     private var bluetoothGatt: BluetoothGatt? = null
     private var txCharacteristic: BluetoothGattCharacteristic? = null
@@ -34,8 +34,8 @@ class BleConnection(
 
     private val bluetoothGattCallback: BluetoothGattCallback = object : BluetoothGattCallback() {
         override fun onConnectionStateChange(gatt: BluetoothGatt, status: Int, newState: Int) {
-            Log.e(
-                tag,
+            Log.d(
+                TAG,
                 "onConnectionStateChange: device: ${gatt.device.name}, " +
                         "address: ${gatt.device.address}, newState: $newState, " +
                         "status> $status, gatt.discoverServices(): ${gatt.discoverServices()}"
@@ -54,7 +54,7 @@ class BleConnection(
         }
 
         override fun onServicesDiscovered(gatt: BluetoothGatt, status: Int) {
-            Log.e(tag, "onCharacteristicChanged: ${status}")
+            Log.d(TAG, "onServicesDiscovered: ${status}")
             if (status != BluetoothGatt.GATT_SUCCESS) {
                 return
             }
@@ -68,17 +68,19 @@ class BleConnection(
          */
         private fun discoverService(gatt: BluetoothGatt) {
             gatt.services.forEach { service ->
-                Log.e(tag, "discover Service service.uuid: ${service.uuid}")
+                Log.d(TAG, "discover Service service.uuid: ${service.uuid}")
                 when (service.uuid.toString()) {
                     BleConstant.SERVICE_UUID -> {
-                        Log.e(tag, "SERVICE_UUID: ${service.characteristics}")
+                        Log.d(TAG, "SERVICE_UUID: ${service.characteristics}")
                         service.characteristics.forEach { characteristic ->
-                            Log.e(
-                                tag,
+                            Log.d(
+                                TAG,
                                 "characteristics: ${characteristic.uuid.toString().lowercase()}"
                             )
                             when (characteristic.uuid.toString().lowercase()) {
                                 BleConstant.CENTRAL_TX_CHARACTERISTIC_UUID -> {
+                                    characteristic.writeType =
+                                        BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
                                     txCharacteristic = characteristic
                                 }
 
@@ -96,40 +98,43 @@ class BleConnection(
 
         private fun setCharsNotification(gatt: BluetoothGatt) {
             subscribeNotificationCount += 1
-            Log.e(tag, "setCharsNotification: $subscribeNotificationCount")
-            if (txCharacteristic != null) {
-                gatt.setCharacteristicNotification(txCharacteristic, true)
-                val uuid = UUID.fromString(BleConstant.CCC_BITS_UUID)
-                val descriptor = txCharacteristic!!.getDescriptor(uuid)
-                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-                    descriptor.value = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
-                    gatt.writeDescriptor(descriptor)
-                } else {
-                    gatt.writeDescriptor(
-                        descriptor,
-                        BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
-                    )
+            when(subscribeNotificationCount) {
+                1 -> {
+                    if (rxCharacteristic != null) {
+                        gatt.setCharacteristicNotification(rxCharacteristic, true)
+                        val uuid = UUID.fromString(BleConstant.CCC_BITS_UUID)
+                        val descriptor = rxCharacteristic!!.getDescriptor(uuid)
+                        descriptor.value = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
+                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                            descriptor.value = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
+                            gatt.writeDescriptor(descriptor)
+                        } else {
+                            gatt.writeDescriptor(descriptor, BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)
+                        }
+                    }
                 }
+
+//                2 -> {
+//                    if (txCharacteristic != null) {
+//                        gatt.setCharacteristicNotification(dataCharacteristic, true)
+//                        val uuid = UUID.fromString(BleConstant.CCC_BITS_UUID)
+//                        val descriptor = dataCharacteristic!!.getDescriptor(uuid)
+//                        descriptor.value = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
+//                        gatt.writeDescriptor(descriptor)
+//                    }
+//                }
+
+                // If there is more characteristic in the fututure, extend the when and increase the if(subscribeNotificationCount == X)
             }
 
-            if (rxCharacteristic != null) {
-                gatt.setCharacteristicNotification(rxCharacteristic, true)
-                rxCharacteristic?.writeType = BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE
-            }
-
-            /**
-             * Finish discover service -> device connected -> trigger callback
-             */
-            if (subscribeNotificationCount == 1) {
-                Log.e(tag, "setCharsNotification finish")
-                subscribeNotificationCount = 0
+            if(subscribeNotificationCount == 1) {
                 callback.onConnected(gatt.device)
             }
         }
 
         override fun onMtuChanged(gatt: BluetoothGatt?, mtu: Int, status: Int) {
             super.onMtuChanged(gatt, mtu, status)
-            Log.d(tag, "onMtuChanged")
+            Log.d(TAG, "onMtuChanged")
         }
 
         //-----------------------------------------------------------------------------------------
@@ -140,14 +145,14 @@ class BleConnection(
             gatt: BluetoothGatt,
             characteristic: BluetoothGattCharacteristic
         ) {
-            Log.e(
-                tag,
+            Log.d(
+                TAG,
                 "onDataReceived: ${
                     characteristic.uuid.toString().lowercase()
                 }, data: ${characteristic.value.toHexString()}"
             )
             when (characteristic.uuid.toString().lowercase()) {
-                BleConstant.CENTRAL_TX_CHARACTERISTIC_UUID -> {
+                BleConstant.CENTRAL_RX_CHARACTERISTIC_UUID -> {
                     callback.onDataReceived(gatt.device, characteristic.value)
                 }
             }
@@ -159,14 +164,14 @@ class BleConnection(
             characteristic: BluetoothGattCharacteristic,
             value: ByteArray
         ) {
-            Log.e(
-                tag,
+            Log.d(
+                TAG,
                 "onDataReceived: ${
                     characteristic.uuid.toString().lowercase()
                 }, data: ${value.toHexString()}"
             )
             when (characteristic.uuid.toString().lowercase()) {
-                BleConstant.CENTRAL_TX_CHARACTERISTIC_UUID -> {
+                BleConstant.CENTRAL_RX_CHARACTERISTIC_UUID -> {
                     callback.onDataReceived(gatt.device, value)
                 }
             }
@@ -178,7 +183,10 @@ class BleConnection(
             status: Int
         ) {
             super.onDescriptorWrite(gatt, descriptor, status)
-            Log.d(tag, "onDescriptorWrite ${descriptor?.characteristic?.uuid}, status: $status")
+            Log.d(TAG, "onDescriptorWrite ${descriptor?.characteristic?.uuid}, status: $status")
+            if (gatt != null) {
+                setCharsNotification(gatt)
+            }
         }
     }
 
@@ -229,20 +237,20 @@ class BleConnection(
         try {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                 rxCharacteristic?.value = data
-                val result = bluetoothGatt?.writeCharacteristic((rxCharacteristic))
-                Log.e(
-                    "BleConnectionTag",
-                    "BLEConnection - writeData: $result: ${data.toHexString()}"
+                val result = bluetoothGatt?.writeCharacteristic((txCharacteristic))
+                Log.d(
+                    TAG,
+                    "$TAG - writeData: $result: ${data.toHexString()}"
                 )
             } else {
                 val result = bluetoothGatt?.writeCharacteristic(
-                    rxCharacteristic!!,
+                    txCharacteristic!!,
                     data,
                     BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE
                 )
-                Log.e(
-                    "BleConnectionTag",
-                    "BLEConnection - writeData: $result: ${data.toHexString()}"
+                Log.d(
+                    TAG,
+                    "$TAG - writeData: $result: ${data.toHexString()}"
                 )
             }
         } catch (ex: IOException) {
