@@ -1,9 +1,11 @@
 package com.example.flex_sense.core.enum
 
+import android.util.Log
+
 enum class CommandCode {
-    DEVICE_INFO_GET,
-    DEVICE_INFO_RSP,
-    TIMESTAMP_SET,
+    PACKET_CMD_DEVICE_INFO_GET,
+    PACKET_CMD_DEVICE_INFO_RSP,
+    PACKET_CMD_TIMESTAMP_SET,
     TIMESTAMP_GET,
     TIMESTAMP_RESP,
     ERROR_CODE_GET,
@@ -14,30 +16,31 @@ enum class CommandCode {
     MAG_DATA_NOTIFY,
     PRESSURE_NOTIFY;
 
-
-    fun getValue(): ByteArray {
+    fun getValue(): Byte {
         return when (this) {
-            DEVICE_INFO_GET -> byteArrayOf(0x03)
-            DEVICE_INFO_RSP -> byteArrayOf(0x04)
-            TIMESTAMP_SET -> byteArrayOf(0x05)
-            TIMESTAMP_GET -> byteArrayOf(0x06)
-            TIMESTAMP_RESP -> byteArrayOf(0x07)
-            ERROR_CODE_GET -> byteArrayOf(0x0B) // 11
-            ERROR_CODE_RESP -> byteArrayOf(0x0C) // 12
-            BATTERY_INFO_GET -> byteArrayOf(0x0D) // 13
-            BATTERY_INFO_RESP -> byteArrayOf(0x0E) // 14
-            IMU_DATA_NOTIFY -> byteArrayOf(0x0F) // 15
-            MAG_DATA_NOTIFY -> byteArrayOf(0x10) // 16
-            PRESSURE_NOTIFY -> byteArrayOf(0x11) // 17
+            PACKET_CMD_DEVICE_INFO_GET -> 3
+            PACKET_CMD_DEVICE_INFO_RSP -> 4
+            PACKET_CMD_TIMESTAMP_SET -> 5
+            TIMESTAMP_GET -> 6
+            TIMESTAMP_RESP -> 7
+            ERROR_CODE_GET -> 11 // 11
+            ERROR_CODE_RESP -> 12 // 12
+            BATTERY_INFO_GET -> 13 // 13
+            BATTERY_INFO_RESP -> 14 // 14
+            IMU_DATA_NOTIFY -> 15 // 15
+            MAG_DATA_NOTIFY -> 16 // 16
+            PRESSURE_NOTIFY -> 17 // 17
         }
     }
 
     companion object {
-        fun fromValue(value: Int): CommandCode {
+        val TAG = CommandCode::class.java.simpleName
+
+        fun fromValue(value: Int): CommandCode? {
             return when (value) {
-                3 -> DEVICE_INFO_GET
-                4 -> DEVICE_INFO_RSP
-                5 -> TIMESTAMP_SET
+                3 -> PACKET_CMD_DEVICE_INFO_GET
+                4 -> PACKET_CMD_DEVICE_INFO_RSP
+                5 -> PACKET_CMD_TIMESTAMP_SET
                 6 -> TIMESTAMP_GET
                 7 -> TIMESTAMP_RESP
                 11 -> ERROR_CODE_GET
@@ -47,7 +50,10 @@ enum class CommandCode {
                 15 -> IMU_DATA_NOTIFY
                 16 -> MAG_DATA_NOTIFY
                 17 -> PRESSURE_NOTIFY
-                else -> throw IllegalArgumentException("Invalid request codee")
+                else -> {
+                    Log.e(TAG, "fromValue: Invalid Request code")
+                    null
+                }
             }
         }
     }

@@ -27,9 +27,6 @@ class BleScanner(
             super.onScanResult(callBackType, result)
             Log.d(TAG, "onScanResult - Device name: ${result.device.name} address: ${result.device.address}")
             if (result.device.name == null) return
-//            val isFoundDevice = result.device.name.split("_")[0] == BleConstant.PREFIX_FLEX
-//            Log.d("BleScannerTAG", "onScanResult: ${result.device.name}, first: ${result.device.name.split("_")[0]}, isThermal: $isThermal")
-//            if(!isFoundDevice) return
             onDevicesFound(result.device)
         }
 

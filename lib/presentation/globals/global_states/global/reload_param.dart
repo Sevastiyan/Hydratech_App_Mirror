@@ -2,23 +2,23 @@ import 'package:flex_sense/presentation/globals/global_states/global/global_stat
 
 class ReloadParam {
   ReloadState reloadState;
-  dynamic reloadParams;
+  dynamic data;
   bool forceReload;
 
   ReloadParam({
     this.reloadState = ReloadState.none,
-    this.reloadParams,
+    this.data,
     this.forceReload = false,
   });
 
   ReloadParam copyWith({
     ReloadState? reloadState,
-    dynamic reloadParams,
+    dynamic data,
     bool? forceReload,
   }) {
     return ReloadParam(
       reloadState: reloadState ?? this.reloadState,
-      reloadParams: reloadParams ?? this.reloadParams,
+      data: data ?? this.data,
       forceReload: forceReload ?? this.forceReload,
     );
   }

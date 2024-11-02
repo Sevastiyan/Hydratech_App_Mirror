@@ -1,14 +1,17 @@
 import 'package:app_settings/app_settings.dart';
 import 'package:flex_sense/data/di/service_locator.dart';
+import 'package:flex_sense/plugin/device_core/models/connected_device.dart';
 import 'package:flex_sense/plugin/device_core/models/found_device.dart';
 import 'package:flex_sense/presentation/navigation/app_navigation.dart';
 import 'package:flex_sense/presentation/navigation/app_routes.dart';
+import 'package:flex_sense/presentation/screens/connect_device/bloc/connect_device_screen_selector.dart';
 import 'package:flex_sense/presentation/screens/connect_device/connecing_device_dialog.dart';
-import 'package:flex_sense/presentation/screens/connect_device/connect_device_screen_bloc.dart';
-import 'package:flex_sense/presentation/screens/connect_device/connect_device_screen_state.dart';
+import 'package:flex_sense/presentation/screens/connect_device/bloc/connect_device_screen_bloc.dart';
+import 'package:flex_sense/presentation/screens/connect_device/bloc/connect_device_screen_state.dart';
 import 'package:flex_sense/presentation/widgets/commons/app_bar/custom_app_bar.dart';
 import 'package:flex_sense/presentation/widgets/commons/button/filled_button.dart';
 import 'package:flex_sense/presentation/screens/connect_device/found_device_card.dart';
+import 'package:flex_sense/presentation/widgets/commons/button/outline_button.dart';
 import 'package:flex_sense/presentation/widgets/commons/dialog/custom_dialog.dart';
 import 'package:flex_sense/resources/colors/app_colors.dart';
 import 'package:flex_sense/resources/fonts/app_font.dart';
@@ -28,11 +31,14 @@ class ConnectingDeviceScreen extends StatefulWidget {
 }
 
 class _ConnectingDeviceScreenState extends State<ConnectingDeviceScreen>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver, SingleTickerProviderStateMixin {
   final _bloc = serviceLocator.get<ConnectDeviceScreenBloc>();
+  late AnimationController _btScanController;
 
   @override
   void initState() {
+    _btScanController = AnimationController(vsync: this, duration: const Duration(seconds: 1));
+    _btScanController.repeat();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.initState();
     });
@@ -44,6 +50,7 @@ class _ConnectingDeviceScreenState extends State<ConnectingDeviceScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _bloc.close();
+    _btScanController.dispose();
     super.dispose();
   }
 
@@ -99,12 +106,9 @@ class _ConnectingDeviceScreenState extends State<ConnectingDeviceScreen>
                 case ScreenState.checkLocation:
                 case ScreenState.error:
                 case ScreenState.scanning:
+                case ScreenState.stopScanning:
                 case ScreenState.deviceConnecting:
-                // TODO
-                // return _renderScanningScreen();
                 case ScreenState.deviceConnected:
-                  // TODO
-                  // return _renderDeviceFound(state.connectingDevice);
                   return _buildBody();
               }
             },
@@ -117,8 +121,13 @@ class _ConnectingDeviceScreenState extends State<ConnectingDeviceScreen>
   CustomAppBar _buildAppBar() {
     return CustomAppBar(
       leadingWidget: IconButton(
-        icon: const Icon(Icons.close),
-        onPressed: () => AppNavigation.back(context),
+        icon: Icon(Icons.close, color: AppColors.black1),
+        onPressed: () => AppNavigation.pop(context),
+      ),
+      titleWidget: Text(
+        AppStrings.scanningYourDevices,
+        style: AppTextStyles.semiBold(color: AppColors.blackSecondary, fontSize: AppFontSize.s20),
+        textAlign: TextAlign.center,
       ),
     );
   }
@@ -153,17 +162,12 @@ class _ConnectingDeviceScreenState extends State<ConnectingDeviceScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text(
-            AppStrings.connectingToYourDevicePleaseWait,
-            style:
-                AppTextStyles.semiBold(color: AppColors.blackSecondary, fontSize: AppFontSize.s20),
-            textAlign: TextAlign.center,
-          ),
           Lottie.asset(
-            height: 200,
-            width: 200,
+            height: 250,
+            width: 250,
             AppImages.bluetoothScanning,
             frameRate: FrameRate.max,
+            controller: _btScanController,
           ),
           Padding(
             padding: const EdgeInsets.only(bottom: 16),
@@ -173,15 +177,98 @@ class _ConnectingDeviceScreenState extends State<ConnectingDeviceScreen>
               textAlign: TextAlign.center,
             ),
           ),
-          Expanded(
+          _buildFoundDevices(),
+          _buildButtons(),
+        ],
+      ),
+    );
+  }
+
+  void _toggleScan() {
+    final isStopScan = _bloc.state.screenState == ScreenState.stopScanning;
+    if (isStopScan) {
+      _btScanController.repeat();
+      _bloc.handleScreenState(ScreenState.scanning);
+    } else {
+      _btScanController.stop();
+      _bloc.handleScreenState(ScreenState.stopScanning);
+    }
+  }
+
+  Widget _buildFoundDevices() {
+    return BlocSelector<ConnectDeviceScreenBloc, ConnectDeviceScreenState, List<FoundDevice>>(
+      selector: (state) => state.foundDevices,
+      builder: (context, foundDevices) {
+        if (foundDevices.isEmpty) {
+          return Expanded(
+            child: Container(
+              padding: const EdgeInsets.all(8),
+              margin: const EdgeInsets.only(bottom: 8),
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.semanticYellow3, width: 2),
+                  color: Colors.white),
+            ),
+          );
+        }
+
+        return Expanded(
+          child: Container(
+            padding: const EdgeInsets.all(8),
+            margin: const EdgeInsets.only(bottom: 8),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.semanticYellow3, width: 2),
+            ),
             child: ListView.builder(
-              itemCount: 2,
+              itemCount: foundDevices.length,
               itemBuilder: (context, index) {
-                return Padding(
-                  padding: EdgeInsets.only(bottom: 12),
-                  child: FoundDeviceCard(
-                    deviceName: 'Device 1',
-                  ),
+                return _buildFoundCardItem(foundDevices[index]);
+              },
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildFoundCardItem(FoundDevice device) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: ConnectDeviceScreenFoundCardSelector(
+        deviceAddress: device.address,
+        builder: (foundCardType) => FoundDeviceCard(
+          deviceName: device.name ?? AppStrings.unknownDevice,
+          deviceAddress: device.address,
+          type: foundCardType,
+          onPressed: () => _bloc.connectDevice(device),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildButtons() {
+    return Padding(
+      padding: const EdgeInsets.only(top: 8, bottom: 32),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: OutlinedButtonApp(
+              label: AppStrings.back,
+              onPressed: () => AppNavigation.pop(context),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: BlocSelector<ConnectDeviceScreenBloc, ConnectDeviceScreenState, ScreenState>(
+              selector: (state) => state.screenState,
+              builder: (context, screenState) {
+                return FilledButtonApp(
+                  label: screenState == ScreenState.stopScanning
+                      ? AppStrings.scan
+                      : AppStrings.stopScan,
+                  onPressed: _toggleScan,
                 );
               },
             ),
@@ -191,7 +278,7 @@ class _ConnectingDeviceScreenState extends State<ConnectingDeviceScreen>
     );
   }
 
-  /*
+/*
 *** DIALOG
 */
 

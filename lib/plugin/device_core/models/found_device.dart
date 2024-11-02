@@ -1,3 +1,5 @@
+import 'package:flex_sense/plugin/device_core/models/connected_device.dart';
+
 class FoundDevice {
   final String? name;
   final String address;
@@ -14,3 +16,4 @@ class FoundDevice {
     );
   }
 }
+

@@ -11,6 +11,14 @@ import com.example.flex_sense.ble.BleScanner
 import com.example.flex_sense.ble.BleStateController
 import com.example.flex_sense.core.handler.DeviceHandler
 import com.example.flex_sense.core.handler.DeviceHandlerCallBack
+import com.example.flex_sense.core.model.AccelData
+import com.example.flex_sense.core.model.BatteryInfo
+import com.example.flex_sense.core.model.DeviceInfo
+import com.example.flex_sense.core.model.ErrorCode
+import com.example.flex_sense.core.model.GyroData
+import com.example.flex_sense.core.model.MagneticData
+import com.example.flex_sense.core.model.RollPitchYaw
+import com.example.flex_sense.core.model.TimeStamp
 import com.example.flex_sense.utils.SingletonHolder
 import java.util.Timer
 import kotlin.concurrent.timerTask
@@ -146,6 +154,13 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
      * DEVICE CONNECTION CHANGED LISTENER
      *********************************************************************************************/
 
+    private fun getInitFirstConnected(device: DeviceHandler) {
+        Log.e(tag, "getInitFirstConnected:")
+//        GetDeviceInfoHandler.send(device)
+//        GetCurrentTempCmd.get(device)
+    }
+
+
     override fun onConnected(handler: DeviceHandler) {
         if (!connectedDevices.contains(handler)) {
             connectedDevices.add(handler)
@@ -160,11 +175,6 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
         }, 2000)
     }
 
-    private fun getInitFirstConnected(device: DeviceHandler) {
-        Log.e(tag, "getInitFirstConnected:")
-//        GetDeviceInfoHandler.send(device)
-//        GetCurrentTempCmd.get(device)
-    }
 
     /**
      * May trigger when:
@@ -188,13 +198,42 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
 //        handler.reconnect()
     }
 
-//    override fun onCurrentTemp(data: TempData, handler: DeviceHandler) {
-//        callBack?.onTempDataReceived(data, handler)
-//    }
-//
-//    override fun onTempDataLog(data: List<TempData>, handler: DeviceHandler) {
-//        callBack?.onThermLogReceived(data, handler)
-//    }
+    override fun onDeviceInfoRsp(deviceInfo: DeviceInfo, handler: DeviceHandler) {
+        coreHandlerCallBack?.onDeviceInfoRsp(deviceInfo, handler)
+    }
+
+    override fun onTimeStampRsp(timeStamp: TimeStamp, handler: DeviceHandler) {
+//        TODO("Not yet implemented")
+    }
+
+    override fun onErrorCodeRsp(errorCode: ErrorCode, handler: DeviceHandler) {
+//        TODO("Not yet implemented")
+    }
+
+    override fun onBatteryInfoRsp(batteryInfo: BatteryInfo, handler: DeviceHandler) {
+//        TODO("Not yet implemented")
+    }
+
+    override fun onAccNotified(accelData: AccelData, handler: DeviceHandler) {
+//        TODO("Not yet implemented")
+    }
+
+    override fun onGyroNotified(gyroData: GyroData, handler: DeviceHandler) {
+//        TODO("Not yet implemented")
+    }
+
+    override fun onRollPitchYawNotified(rollPitchYaw: RollPitchYaw, handler: DeviceHandler) {
+//        TODO("Not yet implemented")
+    }
+
+    override fun onMagNotified(magneticData: MagneticData, handler: DeviceHandler) {
+//        TODO("Not yet implemented")
+    }
+
+    override fun onPressureNotified(handler: DeviceHandler) {
+//        TODO("Not yet implemented")
+    }
+
 
     /**********************************************************************************************
      * BLUETOOTH STATE CHANGED LISTENER
@@ -222,23 +261,4 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
 
     }
 
-    /**********************************************************************************************
-     * DEVICE INFO CHANGED LISTENER
-     *********************************************************************************************/
-//    override fun onDeviceInfoUpdated(handler: DeviceHandler) {
-//        callBack?.onDeviceInfoUpdated(handler)
-//    }
-
-    /**********************************************************************************************
-     * LIFECYCLE LISTENER
-     *********************************************************************************************/
-    fun onCreate() {
-        isBleAvailable = bluetoothAdapter.isEnabled
-    }
-
-    fun onStart() {}
-
-    fun onStop() {}
-
-    fun onDestroy() {}
 }

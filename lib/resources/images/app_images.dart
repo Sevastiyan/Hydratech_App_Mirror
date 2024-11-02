@@ -1,6 +1,5 @@
 /// Store all images path of the app, include SVG, PNG, JSON
 class AppImages {
-
   //****************************  SVG ****************************//
   static String oneBlackShoe = ImagesPath.getPath('one_black_shoe.svg');
 
@@ -9,6 +8,8 @@ class AppImages {
   static String emptyDevice = ImagesPath.getPath('empty_device.png');
   static String feetSensor = ImagesPath.getPath('feet_sensor.png');
   static String icError = ImagesPath.getPath('ic_error.png');
+  static String icBattery = ImagesPath.getPath('ic_battery.png');
+  static String icBatteryCharging = ImagesPath.getPath('ic_battery_charging.png');
 
   //****************************  JSON ****************************//
   static String appLoading = ImagesPath.getPath('app_loading.json');

@@ -26,8 +26,12 @@ import io.flutter.plugin.common.MethodChannel
 
 class DeviceCoreEventPlugin : FlutterPlugin,
     MethodChannel.MethodCallHandler, CoreHandlerCallBack {
-    private val eventChannel = ChannelNames.DEVICE_CORE_EVENT_CHANNEL
+    companion object {
+         val TAG = DeviceCoreEventPlugin::class.java.simpleName
+    }
 
+
+    private val eventChannel = ChannelNames.DEVICE_CORE_EVENT_CHANNEL
     private lateinit var mContext: Context
     private val eventHandler = DeviceCoreEventHandler()
 
@@ -56,7 +60,7 @@ class DeviceCoreEventPlugin : FlutterPlugin,
 
     @SuppressLint("MissingPermission")
     override fun onFoundDevice(device: BluetoothDevice) {
-        Log.e("onFoundDevice", "onFoundDevice: ${device.name}")
+        Log.d(TAG, "onFoundDevice: ${device.name}")
         val map = mapOf(
             "address" to device.address,
             "name" to device.name,

@@ -55,12 +55,13 @@ class BleConnection(
 
         override fun onServicesDiscovered(gatt: BluetoothGatt, status: Int) {
             Log.d(TAG, "onServicesDiscovered: ${status}")
-            if (status != BluetoothGatt.GATT_SUCCESS) {
-                return
+            if (status == BluetoothGatt.GATT_SUCCESS) {
+                discoverService(gatt)
+                setCharsNotification(gatt)
+//                gatt.requestMtu(BleConstant.REQUEST_MTU_SIZE)
+            } else {
+                closeGattConnection()
             }
-
-            discoverService(gatt)
-            setCharsNotification(gatt)
         }
 
         /**
@@ -98,7 +99,7 @@ class BleConnection(
 
         private fun setCharsNotification(gatt: BluetoothGatt) {
             subscribeNotificationCount += 1
-            when(subscribeNotificationCount) {
+            when (subscribeNotificationCount) {
                 1 -> {
                     if (rxCharacteristic != null) {
                         gatt.setCharacteristicNotification(rxCharacteristic, true)
@@ -109,7 +110,10 @@ class BleConnection(
                             descriptor.value = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
                             gatt.writeDescriptor(descriptor)
                         } else {
-                            gatt.writeDescriptor(descriptor, BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)
+                            gatt.writeDescriptor(
+                                descriptor,
+                                BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
+                            )
                         }
                     }
                 }
@@ -127,7 +131,7 @@ class BleConnection(
                 // If there is more characteristic in the fututure, extend the when and increase the if(subscribeNotificationCount == X)
             }
 
-            if(subscribeNotificationCount == 1) {
+            if (subscribeNotificationCount == 1) {
                 callback.onConnected(gatt.device)
             }
         }
@@ -145,12 +149,12 @@ class BleConnection(
             gatt: BluetoothGatt,
             characteristic: BluetoothGattCharacteristic
         ) {
-            Log.d(
-                TAG,
-                "onDataReceived: ${
-                    characteristic.uuid.toString().lowercase()
-                }, data: ${characteristic.value.toHexString()}"
-            )
+//            Log.d(
+//                TAG,
+//                "onDataReceived: ${
+//                    characteristic.uuid.toString().lowercase()
+//                }, data: ${characteristic.value.toHexString()}"
+//            )
             when (characteristic.uuid.toString().lowercase()) {
                 BleConstant.CENTRAL_RX_CHARACTERISTIC_UUID -> {
                     callback.onDataReceived(gatt.device, characteristic.value)
@@ -236,7 +240,7 @@ class BleConnection(
     private fun writeData(data: ByteArray) {
         try {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-                rxCharacteristic?.value = data
+                txCharacteristic?.value = data
                 val result = bluetoothGatt?.writeCharacteristic((txCharacteristic))
                 Log.d(
                     TAG,
@@ -246,7 +250,7 @@ class BleConnection(
                 val result = bluetoothGatt?.writeCharacteristic(
                     txCharacteristic!!,
                     data,
-                    BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE
+                    BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
                 )
                 Log.d(
                     TAG,

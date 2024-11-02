@@ -27,13 +27,18 @@ class AppStrings {
   static String get connect => getLocalization().connect;
   static String get connecting => getLocalization().connecting;
   static String get yourDeviceIsBeingConnected => getLocalization().yourDeviceIsBeingConnected;
-  static String get connectingToYourDevicePleaseWait =>
-      getLocalization().connectingToYourDevicePleaseWait;
+  static String get scanningYourDevices =>
+      getLocalization().scanningYourDevices;
   static String get failedToConnect => getLocalization().failedToConnect;
   static String get makeSureDeviceIsTurnedOn => getLocalization().makeSureDeviceIsTurnedOn;
   static String get ok => getLocalization().ok;
   static String get successfullyConnected => getLocalization().successfullyConnected;
   static String get yourDeviceHasBeenConnected => getLocalization().yourDeviceHasBeenConnected;
   static String get unknownDevice => getLocalization().unknownDevice;
+  static String get scan => getLocalization().scan;
+  static String get stopScan => getLocalization().stopScan;
+  static String get back => getLocalization().back;
+  static String get hwVersion => getLocalization().hwVersion;
+  static String get fwVersion => getLocalization().fwVersion;
   static String get pair => getLocalization().pair;
 }

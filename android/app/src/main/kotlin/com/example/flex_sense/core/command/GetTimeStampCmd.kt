@@ -7,8 +7,6 @@ import com.example.flex_sense.core.handler.DeviceHandler
 object GetTimeStampCmd {
     fun send(handler: DeviceHandler) {
         val builder = CommandBuilder.build(CommandCode.TIMESTAMP_GET)
-
-        //SEND DATA
         handler.write(builder)
     }
 }

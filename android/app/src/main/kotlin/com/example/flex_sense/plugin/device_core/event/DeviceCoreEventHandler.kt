@@ -16,7 +16,7 @@ class DeviceCoreEventHandler : EventChannel.StreamHandler {
     fun send(task: DeviceEventTask) {
         Handler(Looper.getMainLooper()).post {
             eventSink?.success(mapOf(
-                "event" to task.method,
+                "event" to task.event,
                 "body" to task.data
             ))
         }

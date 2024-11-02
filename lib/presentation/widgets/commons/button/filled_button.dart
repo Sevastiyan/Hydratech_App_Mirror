@@ -43,18 +43,12 @@ class FilledButtonApp extends StatelessWidget {
               width: 24,
               height: 24,
               padding: const EdgeInsets.all(2),
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                color: AppColors.white,
-              ),
+              child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.white),
             )
           : Text(
               label,
               style: labelStyle ??
-                  AppTextStyles.semiBold(
-                    fontSize: 16,
-                    color: textColor ?? AppColors.white,
-                  ),
+                  AppTextStyles.semiBold(fontSize: 16, color: textColor ?? AppColors.white),
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
             ),

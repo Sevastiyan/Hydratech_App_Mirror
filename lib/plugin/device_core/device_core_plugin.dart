@@ -23,6 +23,7 @@ class DeviceCorePlugin {
   static StreamSubscription subscribeEvents() {
     return _eventChannel.receiveBroadcastStream().map((event) {
       try {
+        print('event: $event');
         return DeviceEventTask(
           event: EventEnum.from(event['event'] ?? ''),
           data: event['body'],

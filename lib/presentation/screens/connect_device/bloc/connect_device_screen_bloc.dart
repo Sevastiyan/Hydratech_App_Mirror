@@ -6,18 +6,23 @@ import 'package:flex_sense/application/enum/scan_state_enum.dart';
 import 'package:flex_sense/application/enum/timeout_enum.dart';
 import 'package:flex_sense/application/utils/logger.dart';
 import 'package:flex_sense/application/utils/permission_utils.dart';
+import 'package:flex_sense/data/di/service_locator.dart';
 import 'package:flex_sense/data/service/location_service.dart';
 import 'package:flex_sense/plugin/ble_state/ble_state_plugin.dart';
 import 'package:flex_sense/plugin/device_core/device_core_plugin.dart';
 import 'package:flex_sense/plugin/device_core/device_event_task.dart';
 import 'package:flex_sense/plugin/device_core/enum/event_enum.dart';
 import 'package:flex_sense/plugin/device_core/models/found_device.dart';
-import 'package:flex_sense/presentation/screens/connect_device/connect_device_screen_state.dart';
+import 'package:flex_sense/presentation/globals/global_states/global/global_bloc.dart';
+import 'package:flex_sense/presentation/globals/global_states/global/global_state.dart';
+import 'package:flex_sense/presentation/globals/global_states/global/reload_param.dart';
+import 'package:flex_sense/presentation/screens/connect_device/bloc/connect_device_screen_state.dart';
 
 class ConnectDeviceScreenBloc extends BaseCubit<ConnectDeviceScreenState> {
   ConnectDeviceScreenBloc()
       : super(ConnectDeviceScreenState(
           foundDevices: [],
+          connectedDevices: [],
         ));
 
   StreamSubscription<BluetoothState?>? _bluetoothStateListener;
@@ -62,6 +67,9 @@ class ConnectDeviceScreenBloc extends BaseCubit<ConnectDeviceScreenState> {
       case ScreenState.scanning:
         _startScanningDevice();
         break;
+      case ScreenState.stopScanning:
+        _stopScanningDevice();
+        break;
       case ScreenState.deviceConnecting:
         break;
       case ScreenState.deviceConnected:
@@ -83,8 +91,9 @@ extension RequestPermissionExt on ConnectDeviceScreenBloc {
     final temp = state.copyWith();
     temp.screenState = ScreenState.checkPermission;
     temp.dialogState = DialogState.none;
-    temp.connectingDevice = null;
+    temp.connectedDevices = [];
     temp.foundDevices = [];
+    temp.connectingDevice = null;
     emit(temp);
 
     final scanPermission = await PermissionUtils.checkScanPermission();
@@ -207,22 +216,41 @@ extension ScanAndConnectExt on ConnectDeviceScreenBloc {
 
   void _handleFoundDevice(DeviceEventTask event) {
     final device = event.toScannedDevice();
+    if (state.foundDevices.any((element) => element.address == device.address)) return;
     // add new device to current list
     emit(state.copyWith(foundDevices: [...state.foundDevices, device]));
   }
 
   void _handleDeviceConnected(DeviceEventTask event) async {
-    final device = event.toScannedDevice();
+    final device = event.toConnectedDevice();
     if (state.connectingDevice?.address != device.address) return;
+
     _timeout?.cancel();
-    DeviceCorePlugin.stopScan();
-    _deviceEventListener?.cancel();
-    emit(state.copyWith(screenState: ScreenState.deviceConnected, dialogState: DialogState.none));
+
+    final newState = state.copyWith();
+
+    newState.connectingDevice = null;
+    newState.connectedDevices = [...state.connectedDevices, device];
+    newState.screenState = ScreenState.deviceConnected;
+    newState.dialogState = DialogState.none;
+
+    emit(newState);
+
+    serviceLocator.get<GlobalBloc>().notifyGlobalChanges(ReloadParam(
+          reloadState: ReloadState.onDeviceConnected,
+          data: device,
+          forceReload: true,
+        ));
   }
 
   void _startScanningDevice() async {
     emit(state.copyWith(screenState: ScreenState.scanning));
     await DeviceCorePlugin.startScan();
+  }
+
+  void _stopScanningDevice() async {
+    emit(state.copyWith(screenState: ScreenState.stopScanning));
+    await DeviceCorePlugin.stopScan();
   }
 
   void connectDevice(FoundDevice device) {
@@ -289,5 +317,11 @@ extension BluetoothExt on ConnectDeviceScreenBloc {
     if (_bluetoothStateListener != null && _bluetoothStateListener!.isPaused) {
       _bluetoothStateListener?.resume();
     }
+  }
+}
+
+extension CommandExt on ConnectDeviceScreenBloc {
+  void getDeviceInfo(FoundDevice device) {
+    DeviceCorePlugin.getDeviceInfo(address: device.address);
   }
 }

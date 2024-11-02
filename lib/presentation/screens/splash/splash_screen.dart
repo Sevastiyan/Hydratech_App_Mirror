@@ -66,8 +66,8 @@ class _SplashScreenState extends State<SplashScreen> {
       child: Center(
         child: Image.asset(
           AppImages.appLogo,
-          width: 200,
-          height: 200,
+          width: 100,
+          height: 100,
         ),
       ),
     );

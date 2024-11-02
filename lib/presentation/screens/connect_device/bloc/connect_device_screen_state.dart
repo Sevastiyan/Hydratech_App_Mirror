@@ -1,3 +1,5 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:flex_sense/plugin/device_core/models/connected_device.dart';
 import 'package:flex_sense/plugin/device_core/models/found_device.dart';
 
 enum ScreenState {
@@ -6,6 +8,7 @@ enum ScreenState {
   checkBluetooth,
   checkLocation,
   scanning,
+  stopScanning,
   deviceConnecting,
   deviceConnected,
   error,
@@ -25,27 +28,31 @@ class ConnectDeviceScreenState {
   ScreenState screenState;
   DialogState dialogState;
 
-  FoundDevice? connectingDevice;
+  List<ConnectedDevice> connectedDevices;
   List<FoundDevice> foundDevices;
+  FoundDevice? connectingDevice;
 
   ConnectDeviceScreenState({
     this.screenState = ScreenState.none,
     this.dialogState = DialogState.none,
-    this.connectingDevice,
+    required this.connectedDevices,
     required this.foundDevices,
+    this.connectingDevice,
   });
 
   ConnectDeviceScreenState copyWith({
     ScreenState? screenState,
     DialogState? dialogState,
-    FoundDevice? connectingDevice,
+    List<ConnectedDevice>? connectedDevices,
     List<FoundDevice>? foundDevices,
+    FoundDevice? connectingDevice,
   }) {
     return ConnectDeviceScreenState(
       screenState: screenState ?? this.screenState,
       dialogState: dialogState ?? this.dialogState,
-      connectingDevice: connectingDevice ?? this.connectingDevice,
+      connectedDevices: connectedDevices ?? this.connectedDevices,
       foundDevices: foundDevices ?? this.foundDevices,
+      connectingDevice: connectingDevice ?? this.connectingDevice,
     );
   }
 }

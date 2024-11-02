@@ -6,9 +6,7 @@ import com.example.flex_sense.core.handler.DeviceHandler
 
 object GetDeviceInfoCmd {
     fun send(handler: DeviceHandler) {
-        val builder = CommandBuilder.build(CommandCode.DEVICE_INFO_GET)
-
-        //SEND DATA
+        val builder = CommandBuilder.build(CommandCode.PACKET_CMD_DEVICE_INFO_GET)
         handler.write(builder)
     }
 }

@@ -1,0 +1,51 @@
+import 'dart:async';
+
+import 'package:flex_sense/app_core/base_bloc/base_cubit.dart';
+import 'package:flex_sense/data/di/service_locator.dart';
+import 'package:flex_sense/plugin/device_core/models/connected_device.dart';
+import 'package:flex_sense/presentation/globals/global_states/global/global_bloc.dart';
+import 'package:flex_sense/presentation/globals/global_states/global/global_state.dart';
+import 'package:flex_sense/presentation/screens/home/bloc/home_screen_state.dart';
+
+class HomeScreenBloc extends BaseCubit<HomeScreenState> {
+  HomeScreenBloc()
+      : super(HomeScreenState(
+          connectedDevices: [],
+        ));
+
+  StreamSubscription? reloadStreamSub;
+
+  void initState() {
+    _subscribeReloadStream();
+  }
+
+  @override
+  Future<void> close() {
+    reloadStreamSub?.cancel();
+    return super.close();
+  }
+
+  void _subscribeReloadStream() {
+    reloadStreamSub?.cancel();
+    reloadStreamSub = serviceLocator.get<GlobalBloc>().listenGlobalChanges().listen((event) async {
+      print('HomeScreenBloc: _subscribeReloadStream: event: $event');
+      switch (event.reloadState) {
+        case ReloadState.onDeviceConnected:
+          _onNewDeviceConnected(event.data as ConnectedDevice);
+          break;
+        default:
+          break;
+      }
+    });
+  }
+
+  void _onNewDeviceConnected(ConnectedDevice device) {
+    if (state.connectedDevices.any((element) => element.address == device.address)) {
+      return;
+    }
+
+    emit(state.copyWith(
+      connectedDevices: [...state.connectedDevices, device],
+    ));
+  }
+}

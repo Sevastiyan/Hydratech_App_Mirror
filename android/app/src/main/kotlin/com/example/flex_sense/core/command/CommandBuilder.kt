@@ -6,25 +6,26 @@ import com.example.flex_sense.core.enum.CommandCode
 import com.example.flex_sense.utils.toHexString
 
 
-// TODO: update to real sensor
 object CommandBuilder {
-    fun build(request: CommandCode, data: ByteArray? = null) : ByteArray {
+    fun build(commandCode: CommandCode, data: ByteArray? = null) : ByteArray {
         var packet = byteArrayOf()
-        //  add start
-        packet += PackageCode.START.getValue()
 
-        // add request cmd
-        packet += request.getValue()
+        //  Add Command code
+        packet += commandCode.getValue()
+
+        // Currently, Ignore the length and msg index by adding 0
+        // Add length
+        packet += 0.toByte()
+        // Add msg index
+        packet += 0.toByte()
+        packet += 0.toByte()
 
         // add data
         if(data != null) {
             packet += data
         }
 
-        // add end of file
-        packet += PackageCode.EOF.getValue()
-
-        Log.e("CommandBuilder", "code: ${request.name}, package: ${packet.toHexString()}")
+        Log.d("CommandBuilder", "code: ${commandCode.name}, package: ${packet.toHexString()}")
         return packet
     }
 }
