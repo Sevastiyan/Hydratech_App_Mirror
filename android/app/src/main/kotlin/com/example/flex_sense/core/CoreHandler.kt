@@ -215,7 +215,7 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
     }
 
     override fun onAccNotified(accelData: AccelData, handler: DeviceHandler) {
-//        TODO("Not yet implemented")
+//        coreHandlerCallBack?.onAccNotified(accelData, handler)
     }
 
     override fun onGyroNotified(gyroData: GyroData, handler: DeviceHandler) {

@@ -125,10 +125,11 @@ class DeviceCoreMethodHelper private constructor(private val context: Context) {
             }
 
             val address = args[0] as String
+            val epoch = args[1] as Long
             val handler = CoreHandler.getInstance(context).getDevice(address)
 
             handler?.let {
-                SetTimeStampCmd.send(handler)
+                SetTimeStampCmd.send(epoch, handler)
             }
 
             result.success(true)

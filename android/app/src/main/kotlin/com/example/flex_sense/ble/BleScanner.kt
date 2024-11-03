@@ -25,7 +25,7 @@ class BleScanner(
     private val mScanCallback = object : ScanCallback() {
         override fun onScanResult(callBackType: Int, result: ScanResult) {
             super.onScanResult(callBackType, result)
-            Log.d(TAG, "onScanResult - Device name: ${result.device.name} address: ${result.device.address}")
+//            Log.d(TAG, "onScanResult - Device name: ${result.device.name} address: ${result.device.address}")
             if (result.device.name == null) return
             onDevicesFound(result.device)
         }

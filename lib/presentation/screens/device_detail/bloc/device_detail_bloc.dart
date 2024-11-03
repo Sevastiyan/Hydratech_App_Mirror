@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:ffi';
 
 import 'package:flex_sense/app_core/base_bloc/base_cubit.dart';
 import 'package:flex_sense/plugin/device_core/device_core_plugin.dart';
 import 'package:flex_sense/plugin/device_core/device_event_task.dart';
 import 'package:flex_sense/plugin/device_core/enum/event_enum.dart';
 import 'package:flex_sense/plugin/device_core/models/connected_device.dart';
+import 'package:flex_sense/plugin/device_core/models/timestamp.dart';
 import 'package:flex_sense/presentation/screens/device_detail/bloc/device_detail_state.dart';
 
 class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
@@ -31,8 +33,8 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
     DeviceCorePlugin.getTimeStamp(address: state.device!.address);
   }
 
-  void setTimeStamp() {
-    DeviceCorePlugin.setTimeStamp(address: state.device!.address);
+  void setTimeStamp(DateTime timeStamp) {
+    DeviceCorePlugin.setTimeStamp(address: state.device!.address, timeStamp: timeStamp);
   }
 
   void getErrorCode() {
@@ -46,7 +48,7 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
   void _setupDeviceEventListener() async {
     _deviceEventListener?.cancel();
     _deviceEventListener = DeviceCorePlugin.listenEvent().listen((task) {
-      if(task.data['address'] != state.device!.address) {
+      if (task.data['address'] != state.device!.address) {
         return;
       }
 
@@ -82,13 +84,11 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
   }
 
   void _updateDeviceInfo(DeviceEventTask task) {
-    print('_updateDeviceInfo:');
     emit(state.copyWith(deviceInfo: task.toDeviceInfo()));
   }
 
   void _updateTimeStamp(DeviceEventTask task) {
-    final timeStamp = task.data as int;
-    print('timeStamp: $timeStamp');
+    emit(state.copyWith(timeStamp: task.toTimeStamp()));
   }
 
   void _updateErrorCode(DeviceEventTask task) {

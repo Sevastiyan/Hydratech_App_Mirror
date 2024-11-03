@@ -142,9 +142,10 @@ class DeviceCorePlugin {
 
   static Future<bool> setTimeStamp({
     required String address,
+    required DateTime timeStamp,
   }) async {
     try {
-      final result = await _methodChannel.invokeMethod(MethodEnum.setTimeStamp.value, [address]);
+      final result = await _methodChannel.invokeMethod(MethodEnum.setTimeStamp.value, [address, timeStamp.millisecondsSinceEpoch]);
       return Future.value(result);
     } catch (error) {
       return Future.value(false);

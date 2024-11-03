@@ -4,6 +4,7 @@ import 'package:flex_sense/plugin/device_core/models/connected_device.dart';
 import 'package:flex_sense/plugin/device_core/models/device_info.dart';
 import 'package:flex_sense/plugin/device_core/models/error_code.dart';
 import 'package:flex_sense/plugin/device_core/models/found_device.dart';
+import 'package:flex_sense/plugin/device_core/models/timestamp.dart';
 
 class DeviceEventTask {
   final EventEnum? event;
@@ -35,5 +36,9 @@ class DeviceEventTask {
 
   BatteryInfo toBatteryInfo() {
     return BatteryInfo.fromMap(data);
+  }
+
+  TimeStamp toTimeStamp() {
+    return TimeStamp.fromMap(data);
   }
 }

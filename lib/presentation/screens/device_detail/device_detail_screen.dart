@@ -75,7 +75,8 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
         return CustomDialog(
           imageHeight: SizeApp.s52,
           title: AppStrings.timestamp,
-          // message: '${AppStrings.timestamp}: ${state.deviceInfo?.timestamp ?? '-'}\n ',
+          message:
+              '${AppStrings.timestamp}: ${state.timeStamp?.time}\n ',
           positiveButtonText: AppStrings.ok,
           onPressPositiveButton: () {
             AppNavigation.pop(context);
@@ -156,7 +157,7 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
                 const SizedBox(height: 16),
                 FilledButtonApp(
                   label: AppStrings.setTimeStamp,
-                  onPressed: () => _bloc.setTimeStamp(),
+                  onPressed: () => _bloc.setTimeStamp(DateTime.now()),
                 ),
                 const SizedBox(height: 16),
                 FilledButtonApp(

@@ -9,26 +9,20 @@ import java.nio.ByteOrder
 
 
 object SetTimeStampCmd {
-    fun send(handler: DeviceHandler) {
-        val builder = CommandBuilder.build(CommandCode.PACKET_CMD_TIMESTAMP_SET)
+    fun send(epochTime: Long, handler: DeviceHandler) {
+        // Divide by 1000 to convert from milliseconds to seconds
+        val epochTimeBytes = formatEpochTime(epochTime/1000)
+        val builder = CommandBuilder.build(CommandCode.PACKET_CMD_TIMESTAMP_SET, epochTimeBytes)
 
-//        val epochTimeBytes = ByteArray(8)
-//        val buffer = java.nio.ByteBuffer.wrap(epochTimeBytes)
-//        buffer.order(java.nio.ByteOrder.LITTLE_ENDIAN) // Set endianness; use BIG_ENDIAN if required
-//        buffer.putLong(epochTime)
-//
-//        // 5. Copy epochTimeBytes into the main packet array starting at index 4
-//        System.arraycopy(epochTimeBytes, 0, packet, 4, 8)
-
-        //SEND DATA
         handler.write(builder)
     }
 
-//    private fun packMetaData(): ByteArray {
-////        var data = byteArrayOf()
-//        val epochTime = DateTimeUtils.getEpochTimeInSec().toUInt()
-//        val buffer = ByteBuffer.allocate(4).order(ByteOrder.BIG_ENDIAN).putInt(epochTime.toInt())
-//        Log.e("EpochTime", "epochTime: $epochTime, data: ${buffer.array().toHexString()}")
-//        return buffer.array()
-//    }
+    private fun formatEpochTime(epochTime: Long): ByteArray {
+        // The size of the epoch_time in bytes (uint64_t)
+        val EPOCH_TIME_SIZE = 8
+        val buffer = ByteBuffer.allocate(EPOCH_TIME_SIZE)
+        buffer.order(ByteOrder.LITTLE_ENDIAN)
+        buffer.putLong(epochTime)
+        return buffer.array()
+    }
 }
