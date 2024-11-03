@@ -1,9 +1,13 @@
 import 'package:flex_sense/plugin/device_core/enum/event_enum.dart';
+import 'package:flex_sense/plugin/device_core/models/accel.dart';
 import 'package:flex_sense/plugin/device_core/models/battery_info.dart';
 import 'package:flex_sense/plugin/device_core/models/connected_device.dart';
 import 'package:flex_sense/plugin/device_core/models/device_info.dart';
 import 'package:flex_sense/plugin/device_core/models/error_code.dart';
 import 'package:flex_sense/plugin/device_core/models/found_device.dart';
+import 'package:flex_sense/plugin/device_core/models/gyros.dart';
+import 'package:flex_sense/plugin/device_core/models/magnetic.dart';
+import 'package:flex_sense/plugin/device_core/models/roll_pitch_yaw.dart';
 import 'package:flex_sense/plugin/device_core/models/timestamp.dart';
 
 class DeviceEventTask {
@@ -40,5 +44,21 @@ class DeviceEventTask {
 
   TimeStamp toTimeStamp() {
     return TimeStamp.fromMap(data);
+  }
+
+  List<Accel> toAccList() {
+    return Accel.fromMapToAccList(data);
+  }
+
+  List<Gyros> toGyrosList() {
+    return Gyros.fromMapToGyrosList(data);
+  }
+
+  List<Magnetic> toMagneticList() {
+    return Magnetic.fromMapToMagneticList(data);
+  }
+
+  List<RollPitchYaw> toRollPitchYawList() {
+    return RollPitchYaw.fromMapToRollPitchYawList(data);
   }
 }

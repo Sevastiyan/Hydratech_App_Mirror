@@ -1,16 +1,24 @@
 import 'dart:async';
-import 'dart:ffi';
 
 import 'package:flex_sense/app_core/base_bloc/base_cubit.dart';
 import 'package:flex_sense/plugin/device_core/device_core_plugin.dart';
 import 'package:flex_sense/plugin/device_core/device_event_task.dart';
 import 'package:flex_sense/plugin/device_core/enum/event_enum.dart';
+import 'package:flex_sense/plugin/device_core/models/accel.dart';
 import 'package:flex_sense/plugin/device_core/models/connected_device.dart';
 import 'package:flex_sense/plugin/device_core/models/timestamp.dart';
 import 'package:flex_sense/presentation/screens/device_detail/bloc/device_detail_state.dart';
 
 class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
-  DeviceDetailBloc() : super(DeviceDetailState());
+  DeviceDetailBloc()
+      : super(DeviceDetailState(
+          accelList: [],
+          gyrosList: [],
+          rollPitchYawList: [],
+          magneticList: [],
+        ));
+
+  final _maxDataSize = 50;
 
   StreamSubscription<DeviceEventTask?>? _deviceEventListener;
 
@@ -52,8 +60,6 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
         return;
       }
 
-      print("_deviceEventListener: $task");
-
       switch (task.event) {
         case EventEnum.onDeviceInfoRsp:
           _updateDeviceInfo(task);
@@ -65,15 +71,19 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
           _updateErrorCode(task);
           break;
         case EventEnum.onBatteryInfoRsp:
-          // _updateBatteryInfo(task);
+          _updateBatteryInfo(task);
           break;
         case EventEnum.onAccNotified:
+          _updateAccel(task);
           break;
         case EventEnum.onGyroNotified:
+          _updateGyros(task);
           break;
         case EventEnum.onRollPitchYawNotified:
+          _updateRollPitchYaw(task);
           break;
         case EventEnum.onMagNotified:
+          _updateMagnetic(task);
           break;
         case EventEnum.onPressureNotified:
           break;
@@ -97,5 +107,61 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
 
   void _updateBatteryInfo(DeviceEventTask task) {
     emit(state.copyWith(batteryInfo: task.toBatteryInfo()));
+  }
+
+  void _updateAccel(DeviceEventTask task) {
+    final newAccelList = task.toAccList();
+    final accList = [...state.accelList, ...newAccelList];
+
+    // Ensure the list does not exceed the maximum size
+    if (accList.length > _maxDataSize) {
+      // Remove elements from the beginning
+      int itemsToRemove = accList.length - _maxDataSize;
+      accList.removeRange(0, itemsToRemove);
+    }
+
+    emit(state.copyWith(accelList: accList));
+  }
+
+  void _updateGyros(DeviceEventTask task) {
+    final newGyrosList = task.toGyrosList();
+    final gyrosList = [...state.gyrosList, ...newGyrosList];
+
+    // Ensure the list does not exceed the maximum size
+    if (gyrosList.length > _maxDataSize) {
+      // Remove elements from the beginning
+      int itemsToRemove = gyrosList.length - _maxDataSize;
+      gyrosList.removeRange(0, itemsToRemove);
+    }
+
+    emit(state.copyWith(gyrosList: gyrosList));
+  }
+
+  void _updateRollPitchYaw(DeviceEventTask task) {
+    final newRollPitchYawList = task.toRollPitchYawList();
+    final rollPitchYawList = [...state.rollPitchYawList, ...newRollPitchYawList];
+
+    // Ensure the list does not exceed the maximum size
+    if (rollPitchYawList.length > _maxDataSize) {
+      // Remove elements from the beginning
+      int itemsToRemove = rollPitchYawList.length - _maxDataSize;
+      rollPitchYawList.removeRange(0, itemsToRemove);
+    }
+
+    emit(state.copyWith(rollPitchYawList: rollPitchYawList));
+  }
+
+  void _updateMagnetic(DeviceEventTask task) {
+    final newMagneticList = task.toMagneticList();
+    final magneticList = [...state.magneticList, ...newMagneticList];
+
+    // Ensure the list does not exceed the maximum size
+    if (magneticList.length > _maxDataSize) {
+      // Remove elements from the beginning
+      int itemsToRemove = magneticList.length - _maxDataSize;
+      magneticList.removeRange(0, itemsToRemove);
+    }
+
+    emit(state.copyWith(magneticList: magneticList));
   }
 }

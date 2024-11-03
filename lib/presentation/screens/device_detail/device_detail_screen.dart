@@ -4,10 +4,12 @@ import 'package:flex_sense/presentation/navigation/app_navigation.dart';
 import 'package:flex_sense/presentation/navigation/app_routes.dart';
 import 'package:flex_sense/presentation/screens/device_detail/bloc/device_detail_bloc.dart';
 import 'package:flex_sense/presentation/screens/device_detail/bloc/device_detail_bloc_listener.dart';
+import 'package:flex_sense/presentation/screens/device_detail/bloc/device_detail_bloc_selector.dart';
 import 'package:flex_sense/presentation/screens/device_detail/bloc/device_detail_state.dart';
 import 'package:flex_sense/presentation/widgets/commons/app_bar/custom_app_bar.dart';
 import 'package:flex_sense/presentation/widgets/commons/button/filled_button.dart';
 import 'package:flex_sense/presentation/widgets/commons/dialog/custom_dialog.dart';
+import 'package:flex_sense/presentation/widgets/specifics/live_data_bottom_sheet.dart';
 import 'package:flex_sense/resources/colors/app_colors.dart';
 import 'package:flex_sense/resources/fonts/app_font.dart';
 import 'package:flex_sense/resources/images/app_images.dart';
@@ -15,6 +17,7 @@ import 'package:flex_sense/resources/strings/app_strings.dart';
 import 'package:flex_sense/resources/styles/app_text_style.dart';
 import 'package:flex_sense/resources/value_manager.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DeviceDetailScreen extends StatefulWidget {
@@ -75,8 +78,7 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
         return CustomDialog(
           imageHeight: SizeApp.s52,
           title: AppStrings.timestamp,
-          message:
-              '${AppStrings.timestamp}: ${state.timeStamp?.time}\n ',
+          message: '${AppStrings.timestamp}: ${state.timeStamp?.time}\n ',
           positiveButtonText: AppStrings.ok,
           onPressPositiveButton: () {
             AppNavigation.pop(context);
@@ -141,36 +143,8 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
           appBar: _buildAppBar(),
           body: Container(
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 32),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                FilledButtonApp(
-                  label: AppStrings.getDeviceInfo,
-                  onPressed: () => _bloc.getDeviceInfo(),
-                ),
-                const SizedBox(height: 16),
-                FilledButtonApp(
-                  label: AppStrings.getTimeStamp,
-                  onPressed: () => _bloc.getTimeStamp(),
-                ),
-                const SizedBox(height: 16),
-                FilledButtonApp(
-                  label: AppStrings.setTimeStamp,
-                  onPressed: () => _bloc.setTimeStamp(DateTime.now()),
-                ),
-                const SizedBox(height: 16),
-                FilledButtonApp(
-                  label: AppStrings.getErrorCode,
-                  onPressed: () => _bloc.getErrorCode(),
-                ),
-                const SizedBox(height: 16),
-                FilledButtonApp(
-                  label: AppStrings.getBatteryInfo,
-                  onPressed: () => _bloc.getBatteryInfo(),
-                ),
-              ],
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: _buildMethod(),
           ),
         ),
       ),
@@ -187,6 +161,161 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
         AppStrings.deviceDetail,
         style: AppTextStyles.semiBold(color: AppColors.blackSecondary, fontSize: AppFontSize.s20),
         textAlign: TextAlign.center,
+      ),
+    );
+  }
+
+  Widget _buildMethod() {
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          FilledButtonApp(
+            label: AppStrings.getDeviceInfo,
+            onPressed: () => _bloc.getDeviceInfo(),
+          ),
+          const SizedBox(height: 16),
+          FilledButtonApp(
+            label: AppStrings.getTimeStamp,
+            onPressed: () => _bloc.getTimeStamp(),
+          ),
+          const SizedBox(height: 16),
+          FilledButtonApp(
+            label: AppStrings.setTimeStamp,
+            onPressed: () => _bloc.setTimeStamp(DateTime.now()),
+          ),
+          const SizedBox(height: 16),
+          FilledButtonApp(
+            label: AppStrings.getErrorCode,
+            onPressed: () => _bloc.getErrorCode(),
+          ),
+          const SizedBox(height: 16),
+          FilledButtonApp(
+            label: AppStrings.getBatteryInfo,
+            onPressed: () => _bloc.getBatteryInfo(),
+          ),
+          const SizedBox(height: 16),
+          FilledButtonApp(
+            label: AppStrings.liveAccelData,
+            onPressed: _onPressLiveAccelData,
+          ),
+          const SizedBox(height: 16),
+          FilledButtonApp(
+            label: AppStrings.liveGyrosData,
+            onPressed: _onPressLiveGyrosData,
+          ),
+          const SizedBox(height: 16),
+          FilledButtonApp(
+            label: AppStrings.liveRawPitchYawData,
+            onPressed: _onPressLiveRollPitchYawData,
+          ),
+          const SizedBox(height: 16),
+          FilledButtonApp(
+            label: AppStrings.liveMagneticData,
+            onPressed: _onPressLiveMagneticData,
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _onPressLiveAccelData() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+      builder: (_) => FractionallySizedBox(
+        heightFactor: 0.92,
+        child: BlocProvider.value(
+          value: _bloc,
+          child: DeviceDetailAccelSelector(
+            builder: (data) => LiveDataBottomSheet(
+              title: AppStrings.liveAccelData,
+              data: data,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _onPressLiveGyrosData() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+      builder: (_) => FractionallySizedBox(
+        heightFactor: 0.92,
+        child: BlocProvider.value(
+          value: _bloc,
+          child: DeviceDetailGyrosSelector(
+            builder: (data) => LiveDataBottomSheet(
+              title: AppStrings.liveGyrosData,
+              data: data,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _onPressLiveRollPitchYawData() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+      builder: (_) => FractionallySizedBox(
+        heightFactor: 0.92,
+        child: BlocProvider.value(
+          value: _bloc,
+          child: DeviceDetailRollPitchYawSelector(
+            builder: (data) => LiveDataBottomSheet(
+              title: AppStrings.liveRawPitchYawData,
+              data: data,
+              isRollPitchYaw: true,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _onPressLiveMagneticData() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+      builder: (_) => FractionallySizedBox(
+        heightFactor: 0.92,
+        child: BlocProvider.value(
+          value: _bloc,
+          child: DeviceDetailMagneticSelector(
+            builder: (data) => LiveDataBottomSheet(
+              title: AppStrings.liveMagneticData,
+              data: data,
+            ),
+          ),
+        ),
       ),
     );
   }

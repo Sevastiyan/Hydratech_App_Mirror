@@ -43,5 +43,9 @@
   "isCharging": "Is charging",
   "batteryLevel": "Battery level",
   "voltage": "Voltage",
+  "liveAccelData": "Live Accel data",
+  "liveGyrosData": "Live Gyros data",
+  "liveRawPitchYawData": "Live Raw, Pitch, Yaw data",
+  "liveMagneticData": "Live Magnetic data",
   "pair": "Pair"
 }

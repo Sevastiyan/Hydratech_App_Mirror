@@ -197,7 +197,6 @@ extension ScanAndConnectExt on ConnectDeviceScreenBloc {
   void _setupDeviceEventListener() async {
     _deviceEventListener?.cancel();
     _deviceEventListener = DeviceCorePlugin.listenEvent().listen((event) {
-      print("_deviceEventListener: $event");
       switch (event.event) {
         case EventEnum.onDeviceFound:
           _handleFoundDevice(event);

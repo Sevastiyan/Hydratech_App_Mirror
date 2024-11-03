@@ -58,5 +58,9 @@ class AppStrings {
   static String get isCharging => getLocalization().isCharging;
   static String get batteryLevel => getLocalization().batteryLevel;
   static String get voltage => getLocalization().voltage;
+  static String get liveAccelData => getLocalization().liveAccelData;
+  static String get liveGyrosData => getLocalization().liveGyrosData;
+  static String get liveRawPitchYawData => getLocalization().liveRawPitchYawData;
+  static String get liveMagneticData => getLocalization().liveMagneticData;
   static String get pair => getLocalization().pair;
 }

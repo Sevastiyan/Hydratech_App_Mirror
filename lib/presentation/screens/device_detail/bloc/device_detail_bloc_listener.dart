@@ -41,3 +41,13 @@ class DeviceDetailBatteryInfoListener extends BlocListener<DeviceDetailBloc, Dev
               previousState.batteryInfo != currentState.batteryInfo,
         );
 }
+
+class DeviceDetailAccelListener extends BlocListener<DeviceDetailBloc, DeviceDetailState> {
+  DeviceDetailAccelListener({
+    super.key,
+    required super.listener,
+  }) : super(
+          listenWhen: (previousState, currentState) =>
+              previousState.accelList != currentState.accelList,
+        );
+}

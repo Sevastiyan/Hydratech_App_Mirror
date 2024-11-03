@@ -215,19 +215,19 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
     }
 
     override fun onAccNotified(accelData: AccelData, handler: DeviceHandler) {
-//        coreHandlerCallBack?.onAccNotified(accelData, handler)
+        coreHandlerCallBack?.onAccNotified(accelData, handler)
     }
 
     override fun onGyroNotified(gyroData: GyroData, handler: DeviceHandler) {
-//        TODO("Not yet implemented")
+        coreHandlerCallBack?.onGyroNotified(gyroData, handler)
     }
 
     override fun onRollPitchYawNotified(rollPitchYaw: RollPitchYaw, handler: DeviceHandler) {
-//        TODO("Not yet implemented")
+        coreHandlerCallBack?.onRollPitchYawNotified(rollPitchYaw, handler)
     }
 
     override fun onMagNotified(magneticData: MagneticData, handler: DeviceHandler) {
-//        TODO("Not yet implemented")
+        coreHandlerCallBack?.onMagNotified(magneticData, handler)
     }
 
     override fun onPressureNotified(handler: DeviceHandler) {

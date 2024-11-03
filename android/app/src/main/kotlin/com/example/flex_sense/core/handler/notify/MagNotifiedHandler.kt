@@ -1,12 +1,17 @@
 package com.example.flex_sense.core.handler.notify
 
 import com.example.flex_sense.core.handler.DeviceHandler
+import com.example.flex_sense.core.model.MagneticData
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 object MagNotifiedHandler {
     fun handle(data: ByteArray, handler: DeviceHandler) {
         try {
+            val magneticXs : MutableList<Int> = mutableListOf()
+            val magneticYs : MutableList<Int> = mutableListOf()
+            val magnetics : MutableList<Int> = mutableListOf()
+
             val EXPECTED_SIZE = 240
             if (data.size != EXPECTED_SIZE) {
                 println("Invalid data size: expected $EXPECTED_SIZE bytes, but got ${data.size} bytes.")
@@ -34,13 +39,14 @@ object MagNotifiedHandler {
                 val rawMagY = magData[i + 1]
                 val rawMagZ = magData[i + 2]
 
-
-
-                // Print the raw magnetic data
-                println("Raw Mag X: $rawMagX")
-                println("Raw Mag Y: $rawMagY")
-                println("Raw Mag Z: $rawMagZ")
+                magneticXs.add(rawMagX)
+                magneticYs.add(rawMagY)
+                magnetics.add(rawMagZ)
             }
+
+            val magneticData = MagneticData(magneticXs, magneticYs, magnetics)
+
+            handler.callBack.onMagNotified(magneticData, handler)
         }catch (e: Exception) {
             e.printStackTrace()
         }
