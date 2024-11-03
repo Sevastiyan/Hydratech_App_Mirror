@@ -66,6 +66,12 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  CustomAppBar _buildAppBar() {
+    return CustomAppBar(
+      titleWidget: Text(AppStrings.home),
+    );
+  }
+
   Widget _buildConnectedDevicesUI(List<ConnectedDevice> devices) {
     return Column(
       children: [
@@ -73,10 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: ListView.separated(
             itemCount: devices.length,
             itemBuilder: (context, index) {
-              return ConnectedDeviceCard(
-                deviceName: devices[index].name,
-                deviceAddress: devices[index].address,
-              );
+              return _buildConnectedCardItem(devices[index]);
             },
             separatorBuilder: (context, index) => const SizedBox(height: 8),
           ),
@@ -85,9 +88,11 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  CustomAppBar _buildAppBar() {
-    return CustomAppBar(
-      titleWidget: Text(AppStrings.home),
+  Widget _buildConnectedCardItem(ConnectedDevice device) {
+    return ConnectedDeviceCard(
+      deviceName: device.name,
+      deviceAddress: device.address,
+      onPressed: () => AppNavigation.routeTo(context, AppRoutes.deviceDetail, args: device),
     );
   }
 

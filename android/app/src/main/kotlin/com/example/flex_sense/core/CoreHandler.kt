@@ -203,15 +203,15 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
     }
 
     override fun onTimeStampRsp(timeStamp: TimeStamp, handler: DeviceHandler) {
-//        TODO("Not yet implemented")
+        coreHandlerCallBack?.onTimeStampRsp(timeStamp, handler)
     }
 
     override fun onErrorCodeRsp(errorCode: ErrorCode, handler: DeviceHandler) {
-//        TODO("Not yet implemented")
+        coreHandlerCallBack?.onErrorCodeRsp(errorCode, handler)
     }
 
     override fun onBatteryInfoRsp(batteryInfo: BatteryInfo, handler: DeviceHandler) {
-//        TODO("Not yet implemented")
+        coreHandlerCallBack?.onBatteryInfoRsp(batteryInfo, handler)
     }
 
     override fun onAccNotified(accelData: AccelData, handler: DeviceHandler) {

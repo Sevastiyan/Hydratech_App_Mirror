@@ -40,5 +40,23 @@ class AppStrings {
   static String get back => getLocalization().back;
   static String get hwVersion => getLocalization().hwVersion;
   static String get fwVersion => getLocalization().fwVersion;
+  static String get deviceDetail => getLocalization().deviceDetail;
+  static String get deviceInfo => getLocalization().deviceInfo;
+  static String get getDeviceInfo => getLocalization().getDeviceInfo;
+  static String get setTimeStamp => getLocalization().setTimeStamp;
+  static String get getTimeStamp => getLocalization().getTimeStamp;
+  static String get getErrorCode => getLocalization().getErrorCode;
+  static String get getBatteryInfo => getLocalization().getBatteryInfo;
+  static String get deviceName => getLocalization().deviceName;
+  static String get deviceAddress => getLocalization().deviceAddress;
+  static String get errorCode => getLocalization().errorCode;
+  static String get imuSensor => getLocalization().imuSensor;
+  static String get magSensor => getLocalization().magSensor;
+  static String get batteryMonitor => getLocalization().batteryMonitor;
+  static String get timestamp => getLocalization().timestamp;
+  static String get batteryInfo => getLocalization().batteryInfo;
+  static String get isCharging => getLocalization().isCharging;
+  static String get batteryLevel => getLocalization().batteryLevel;
+  static String get voltage => getLocalization().voltage;
   static String get pair => getLocalization().pair;
 }

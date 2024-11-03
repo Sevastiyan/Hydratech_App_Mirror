@@ -2,14 +2,16 @@ package com.example.flex_sense.core.handler
 
 import android.util.Log
 import com.example.flex_sense.core.enum.CommandCode
+import com.example.flex_sense.core.handler.response.BatteryInfoRspHandler
 import com.example.flex_sense.core.handler.response.DeviceInfoRspHandler
+import com.example.flex_sense.core.handler.response.ErrorCodeRspHandler
 import com.example.flex_sense.core.model.Packet
 import com.example.flex_sense.utils.toHexString
 
 object ReceiveDataHandler {
     val TAG = ReceiveDataHandler::class.java.simpleName
     fun handle(packet: Packet, handler: DeviceHandler) {
-//        Log.e("ReceiveDataHandler", "packet: ${packet.type} handle: ${packet.data.toHexString()}")
+//        Log.e("ReceiveDataHandler", "command code: ${packet.header.commandCode}")
         when (packet.header.commandCode) {
 
             /** Responses */
@@ -24,13 +26,13 @@ object ReceiveDataHandler {
 //                TimeStampRspHandler.handle(packet.data, handler)
 //            }
 //
-//            CommandCode.ERROR_CODE_RESP -> {
-//                 ErrorCodeRspHandler.handle(packet.data, handler)
-//            }
-//
-//            CommandCode.BATTERY_INFO_RESP -> {
-//                 BatteryInfoRspHandler.handle(packet.data, handler)
-//            }
+            CommandCode.ERROR_CODE_RESP -> {
+                 ErrorCodeRspHandler.handle(packet.data, handler)
+            }
+
+            CommandCode.BATTERY_INFO_RESP -> {
+                 BatteryInfoRspHandler.handle(packet.data, handler)
+            }
 //
 //            /** Notifications */
 //

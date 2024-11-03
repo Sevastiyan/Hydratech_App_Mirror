@@ -40,7 +40,7 @@ class ConnectingDeviceDialog extends StatelessWidget {
             child: Transform.scale(
               scale: 0.8,
               child: Lottie.asset(
-                AppImages.appLoading,
+                AppImages.appLoadingAmongUs,
                 frameRate: FrameRate.max,
               ),
             ),
@@ -48,8 +48,7 @@ class ConnectingDeviceDialog extends StatelessWidget {
           Text(
             '${AppStrings.connecting} $deviceName',
             textAlign: TextAlign.center,
-            style: AppTextStyles.semiBold(
-                color: AppColors.blackSecondary5, fontSize: 18),
+            style: AppTextStyles.semiBold(color: AppColors.blackSecondary5, fontSize: 18),
           ),
           const SizedBox(height: 8),
           Padding(
@@ -57,8 +56,7 @@ class ConnectingDeviceDialog extends StatelessWidget {
             child: Text(
               AppStrings.yourDeviceIsBeingConnected,
               textAlign: TextAlign.center,
-              style: AppTextStyles.regular(
-                  color: AppColors.blackSecondary3, fontSize: 15),
+              style: AppTextStyles.regular(color: AppColors.blackSecondary3, fontSize: 15),
             ),
           ),
         ],

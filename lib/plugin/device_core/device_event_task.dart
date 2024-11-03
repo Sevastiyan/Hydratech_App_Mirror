@@ -1,5 +1,8 @@
 import 'package:flex_sense/plugin/device_core/enum/event_enum.dart';
+import 'package:flex_sense/plugin/device_core/models/battery_info.dart';
 import 'package:flex_sense/plugin/device_core/models/connected_device.dart';
+import 'package:flex_sense/plugin/device_core/models/device_info.dart';
+import 'package:flex_sense/plugin/device_core/models/error_code.dart';
 import 'package:flex_sense/plugin/device_core/models/found_device.dart';
 
 class DeviceEventTask {
@@ -20,5 +23,17 @@ class DeviceEventTask {
 
   ConnectedDevice toConnectedDevice() {
     return ConnectedDevice.fromMap(data);
+  }
+
+  DeviceInfo toDeviceInfo() {
+    return DeviceInfo.fromMap(data);
+  }
+
+  ErrorCode toErrorCode() {
+    return ErrorCode.fromMap(data);
+  }
+
+  BatteryInfo toBatteryInfo() {
+    return BatteryInfo.fromMap(data);
   }
 }

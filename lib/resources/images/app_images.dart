@@ -10,10 +10,13 @@ class AppImages {
   static String icError = ImagesPath.getPath('ic_error.png');
   static String icBattery = ImagesPath.getPath('ic_battery.png');
   static String icBatteryCharging = ImagesPath.getPath('ic_battery_charging.png');
+  static String icInformation = ImagesPath.getPath('ic_information.png');
 
   //****************************  JSON ****************************//
   static String appLoading = ImagesPath.getPath('app_loading.json');
   static String bluetoothScanning = ImagesPath.getPath('bluetooth_scanning.json');
+  static String appLoadingGreenCircle = ImagesPath.getPath('app_loading_green_circle.json');
+  static String appLoadingAmongUs = ImagesPath.getPath('app_loading_among_us.json');
 }
 
 extension ImagesPath on AppImages {

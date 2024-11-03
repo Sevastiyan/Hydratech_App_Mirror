@@ -102,7 +102,7 @@ class DeviceCoreEventPlugin : FlutterPlugin,
             "address" to handler.getDevice().getAddress(),
             "imuSensor" to errorCode.imuSensor,
             "magSensor" to errorCode.magSensor,
-            "batterMonitor" to errorCode.batterMonitor,
+            "batteryMonitor" to errorCode.batteryMonitor,
         )
         eventHandler.send(DeviceEventTask(EventEnum.ON_ERROR_CODE_RSP.value, map))
     }

@@ -300,6 +300,7 @@ class _ConnectingDeviceScreenState extends State<ConnectingDeviceScreen>
       builder: (dialogContext) {
         return CustomDialog(
           imagePath: AppImages.icError,
+          isSVG: false,
           imageHeight: SizeApp.s52,
           title: AppStrings.failedToConnect,
           message: AppStrings.makeSureDeviceIsTurnedOn,

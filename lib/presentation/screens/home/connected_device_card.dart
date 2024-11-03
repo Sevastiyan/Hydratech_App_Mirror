@@ -1,11 +1,8 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'package:flutter/material.dart';
-
-import 'package:flex_sense/presentation/widgets/commons/button/filled_button.dart';
 import 'package:flex_sense/resources/colors/app_colors.dart';
 import 'package:flex_sense/resources/images/app_images.dart';
 import 'package:flex_sense/resources/strings/app_strings.dart';
 import 'package:flex_sense/resources/styles/app_text_style.dart';
+import 'package:flutter/material.dart';
 
 enum ConnectedCardState {
   notConnected,
@@ -36,13 +33,16 @@ class ConnectedDeviceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.grey1, width: 2),
+    return GestureDetector(
+      onTap: onPressed,
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AppColors.grey1, width: 2),
+        ),
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+        child: _buildDeviceInfo(),
       ),
-      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-      child: _buildDeviceInfo(),
     );
   }
 
