@@ -25,6 +25,7 @@ class AppStrings {
   static String get cancel => getLocalization().cancel;
   static String get scanningYourDevice => getLocalization().scanningYourDevice;
   static String get connect => getLocalization().connect;
+  static String get disconnect => getLocalization().disconnect;
   static String get connecting => getLocalization().connecting;
   static String get yourDeviceIsBeingConnected => getLocalization().yourDeviceIsBeingConnected;
   static String get scanningYourDevices =>

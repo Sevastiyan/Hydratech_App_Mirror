@@ -37,12 +37,14 @@ class _ConnectingDeviceScreenState extends State<ConnectingDeviceScreen>
 
   @override
   void initState() {
-    _btScanController = AnimationController(vsync: this, duration: const Duration(seconds: 1));
-    _btScanController.repeat();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _bloc.initState();
     });
     WidgetsBinding.instance.addObserver(this);
+
+    _btScanController = AnimationController(vsync: this, duration: const Duration(seconds: 1));
+    _btScanController.repeat();
+
     super.initState();
   }
 
@@ -241,7 +243,7 @@ class _ConnectingDeviceScreenState extends State<ConnectingDeviceScreen>
           deviceName: device.name ?? AppStrings.unknownDevice,
           deviceAddress: device.address,
           type: foundCardType,
-          onPressed: () => _bloc.connectDevice(device),
+          onPressConnect: () => _bloc.connectDevice(device),
         ),
       ),
     );

@@ -11,6 +11,7 @@
   "cancel": "Cancel",
   "scanningYourDevice": "Scanning your device",
   "connect": "Connect",
+  "disconnect": "Disconnect",
   "connecting": "Connecting",
   "scanningYourDevices": "Scanning your devices ...",
   "yourDeviceIsBeingConnected": "Your device is being connected",

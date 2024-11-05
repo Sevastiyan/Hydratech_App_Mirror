@@ -2,6 +2,7 @@ import 'package:flex_sense/data/di/service_locator.dart';
 import 'package:flex_sense/plugin/device_core/models/connected_device.dart';
 import 'package:flex_sense/presentation/navigation/app_navigation.dart';
 import 'package:flex_sense/presentation/navigation/app_routes.dart';
+import 'package:flex_sense/presentation/screens/connect_device/found_device_card.dart';
 import 'package:flex_sense/presentation/screens/home/bloc/home_screen_bloc.dart';
 import 'package:flex_sense/presentation/screens/home/bloc/home_screen_bloc_selector.dart';
 import 'package:flex_sense/presentation/screens/home/connected_device_card.dart';
@@ -100,11 +101,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Text(
-          AppStrings.noDevice,
-          style: AppTextStyles.bold(
-            color: AppColors.black1,
-            fontSize: 20,
+        Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: Text(
+            AppStrings.noDevice,
+            style: AppTextStyles.bold(
+              color: AppColors.black1,
+              fontSize: 20,
+            ),
           ),
         ),
         Image.asset(

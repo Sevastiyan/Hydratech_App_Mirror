@@ -297,7 +297,6 @@ extension BluetoothExt on ConnectDeviceScreenBloc {
   void _setupBluetoothListener() {
     _bluetoothStateListener?.cancel();
     _bluetoothStateListener = BleStatePlugin.listenEvent().listen((event) {
-      Log.e("_bluetoothOnOffListener: $event");
       if (event == BluetoothState.off) {
         _handleDialogState(DialogState.bluetoothNotAvailable);
         return;

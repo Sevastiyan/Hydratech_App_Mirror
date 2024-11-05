@@ -16,14 +16,16 @@ enum FoundDeviceCardType {
 class FoundDeviceCard extends StatelessWidget {
   final String? deviceName;
   final String? deviceAddress;
-  final VoidCallback? onPressed;
+  final VoidCallback? onPressConnect;
+  final VoidCallback? onPressDisconnect;
   final FoundDeviceCardType type;
 
   const FoundDeviceCard({
     Key? key,
     this.deviceName,
     this.deviceAddress,
-    this.onPressed,
+    this.onPressConnect,
+    this.onPressDisconnect,
     this.type = FoundDeviceCardType.found,
   }) : super(key: key);
 
@@ -49,22 +51,44 @@ class FoundDeviceCard extends StatelessWidget {
     return Flexible(
       child: Row(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(4),
-            child: Image.asset(
-              AppImages.feetSensor,
-              height: 30,
-              width: 30,
-              color: AppColors.semanticBlue,
-            ),
-          ),
-          Expanded(
-            child: Text(
-              deviceName ?? deviceAddress ?? AppStrings.unknownDevice,
-              style: AppTextStyles.regular(color: AppColors.blackSecondary),
-            ),
-          ),
+          _buildIcon(),
+          _buildDeviceName(),
         ],
+      ),
+    );
+  }
+
+  Widget _buildIcon() {
+    return Padding(
+      padding: const EdgeInsets.all(4),
+      child: Column(
+        children: [
+          Image.asset(
+            AppImages.feetSensor,
+            height: 30,
+            width: 30,
+            color: AppColors.semanticBlue,
+          ),
+          if (type == FoundDeviceCardType.connected)
+            Container(
+              margin: const EdgeInsets.only(top: 4),
+              width: 10,
+              height: 10,
+              decoration: BoxDecoration(
+                color: AppColors.semanticGreen,
+                shape: BoxShape.circle,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDeviceName() {
+    return Expanded(
+      child: Text(
+        deviceName ?? deviceAddress ?? AppStrings.unknownDevice,
+        style: AppTextStyles.regular(color: AppColors.blackSecondary),
       ),
     );
   }
@@ -76,7 +100,7 @@ class FoundDeviceCard extends StatelessWidget {
           label: AppStrings.connect,
           color: AppColors.semanticOrange,
           paddingButton: const EdgeInsets.all(8),
-          onPressed: onPressed,
+          onPressed: onPressConnect,
         );
 
       case FoundDeviceCardType.connecting:
@@ -85,9 +109,16 @@ class FoundDeviceCard extends StatelessWidget {
         );
 
       case FoundDeviceCardType.connected:
-        return Icon(
-          Icons.check_circle,
-          color: AppColors.semanticGreen,
+        return GestureDetector(
+          onTap: onPressDisconnect,
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Image.asset(
+              AppImages.disconnectBluetooth,
+              height: 30,
+              width: 30,
+            ),
+          ),
         );
     }
   }

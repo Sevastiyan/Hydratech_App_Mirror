@@ -11,6 +11,7 @@ class AppImages {
   static String icBattery = ImagesPath.getPath('ic_battery.png');
   static String icBatteryCharging = ImagesPath.getPath('ic_battery_charging.png');
   static String icInformation = ImagesPath.getPath('ic_information.png');
+  static String disconnectBluetooth = ImagesPath.getPath('disconnect_bluetooth.png');
 
   //****************************  JSON ****************************//
   static String appLoading = ImagesPath.getPath('app_loading.json');

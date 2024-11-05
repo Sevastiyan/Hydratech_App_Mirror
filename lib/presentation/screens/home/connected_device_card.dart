@@ -4,7 +4,7 @@ import 'package:flex_sense/resources/strings/app_strings.dart';
 import 'package:flex_sense/resources/styles/app_text_style.dart';
 import 'package:flutter/material.dart';
 
-enum ConnectedCardState {
+enum ConnectedCardType {
   notConnected,
   connected,
 }
@@ -17,7 +17,7 @@ class ConnectedDeviceCard extends StatelessWidget {
   final String? batteryLevel;
   final bool isCharging;
   final VoidCallback? onPressed;
-  final ConnectedCardState state;
+  final ConnectedCardType type;
 
   const ConnectedDeviceCard({
     Key? key,
@@ -28,7 +28,7 @@ class ConnectedDeviceCard extends StatelessWidget {
     this.batteryLevel,
     this.isCharging = false,
     this.onPressed,
-    this.state = ConnectedCardState.connected,
+    this.type = ConnectedCardType.connected,
   }) : super(key: key);
 
   @override
@@ -41,102 +41,114 @@ class ConnectedDeviceCard extends StatelessWidget {
           border: Border.all(color: AppColors.grey1, width: 2),
         ),
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-        child: _buildDeviceInfo(),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            _buildIconAndStatus(),
+            _buildDeviceInfo(),
+            _buildGoToBtn(),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildDeviceInfo() {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Container(
-          margin: const EdgeInsets.only(right: 8),
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Image.asset(
-                  AppImages.feetSensor,
-                  height: 30,
-                  width: 30,
-                  color: AppColors.semanticBlue,
-                ),
-              ),
-              _buildCardStatus(),
-            ],
-          ),
-        ),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                deviceName ?? AppStrings.unknownDevice,
-                style: AppTextStyles.bold(color: AppColors.blackSecondary),
-              ),
-              Text(
-                deviceAddress ?? AppStrings.unknownDevice,
-                style: AppTextStyles.regular(color: AppColors.blackSecondary),
-              ),
-              // Text(
-              //   '${AppStrings.fwVersion}: ${fwVersion ?? '-'}',
-              //   style: AppTextStyles.regular(color: AppColors.blackSecondary, fontSize: 14),
-              // ),
-              // Text(
-              //   '${AppStrings.hwVersion}: ${hwVersion ?? '-'}',
-              //   style: AppTextStyles.regular(color: AppColors.blackSecondary, fontSize: 14),
-              // ),
-              // Row(
-              //   children: [
-              //     Image.asset(
-              //       isCharging ? AppImages.icBatteryCharging : AppImages.icBattery,
-              //       height: 16,
-              //       width: 16,
-              //     ),
-              //     Text(
-              //       ' : ${batteryLevel ?? '-'}',
-              //       style: AppTextStyles.regular(color: AppColors.blackSecondary, fontSize: 14),
-              //     ),
-              //   ],
-              // )
-            ],
-          ),
-        ),
-        Container(
-          margin: const EdgeInsets.only(right: 4),
-          child: RotatedBox(
-            quarterTurns: 2,
-            child: Icon(
-              Icons.arrow_back_ios,
-              color: AppColors.greyScale,
-            ),
-          ),
-        ),
-      ],
+  Widget _buildIconAndStatus() {
+    return Padding(
+      padding: const EdgeInsets.only(left: 2, right: 6),
+      child: Column(
+        children: [
+          _buildIcon(),
+          _buildCardStatus(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildIcon() {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 4),
+      child: Image.asset(
+        AppImages.feetSensor,
+        height: 30,
+        width: 30,
+        color: AppColors.semanticBlue,
+      ),
     );
   }
 
   Widget _buildCardStatus() {
-    switch (state) {
-      case ConnectedCardState.notConnected:
+    switch (type) {
+      case ConnectedCardType.notConnected:
         return Container(
-          width: 16,
-          height: 16,
+          width: 10,
+          height: 10,
           decoration: BoxDecoration(
             color: AppColors.neutral4,
             shape: BoxShape.circle,
           ),
         );
-      case ConnectedCardState.connected:
+      case ConnectedCardType.connected:
         return Container(
-          width: 16,
-          height: 16,
+          width: 10,
+          height: 10,
           decoration: BoxDecoration(
             color: AppColors.semanticGreen,
             shape: BoxShape.circle,
           ),
         );
     }
+  }
+
+  Widget _buildDeviceInfo() {
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            deviceName ?? AppStrings.unknownDevice,
+            style: AppTextStyles.bold(color: AppColors.blackSecondary),
+          ),
+          Text(
+            deviceAddress ?? AppStrings.unknownDevice,
+            style: AppTextStyles.regular(color: AppColors.blackSecondary, fontSize: 12),
+          ),
+          Text(
+            '${AppStrings.fwVersion}: ${fwVersion ?? '-'}',
+            style: AppTextStyles.regular(color: AppColors.blackSecondary, fontSize: 12),
+          ),
+          Text(
+            '${AppStrings.hwVersion}: ${hwVersion ?? '-'}',
+            style: AppTextStyles.regular(color: AppColors.blackSecondary, fontSize: 12),
+          ),
+          Row(
+            children: [
+              Image.asset(
+                isCharging ? AppImages.icBatteryCharging : AppImages.icBattery,
+                height: 16,
+                width: 16,
+              ),
+              Text(
+                ' : ${batteryLevel ?? '-'}',
+                style: AppTextStyles.regular(color: AppColors.blackSecondary, fontSize: 14),
+              ),
+            ],
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget _buildGoToBtn() {
+    return Container(
+      margin: const EdgeInsets.only(right: 4),
+      child: RotatedBox(
+        quarterTurns: 2,
+        child: Icon(
+          Icons.arrow_back_ios,
+          color: AppColors.greyScale,
+        ),
+      ),
+    );
   }
 }
