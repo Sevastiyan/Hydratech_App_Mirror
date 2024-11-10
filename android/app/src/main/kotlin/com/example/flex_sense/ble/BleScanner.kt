@@ -25,7 +25,6 @@ class BleScanner(
     private val mScanCallback = object : ScanCallback() {
         override fun onScanResult(callBackType: Int, result: ScanResult) {
             super.onScanResult(callBackType, result)
-//            Log.d(TAG, "onScanResult - Device name: ${result.device.name} address: ${result.device.address}")
             if (result.device.name == null) return
             onDevicesFound(result.device)
         }
@@ -43,9 +42,11 @@ class BleScanner(
         val settings = ScanSettings.Builder()
             .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
             .build()
+
         val serviceUuidFilter = ScanFilter.Builder().setServiceUuid(
             ParcelUuid.fromString(BleConstant.SERVICE_UUID.uppercase())
         ).build()
+
         val filters: List<ScanFilter> = arrayListOf(serviceUuidFilter)
 
         Log.d(TAG, "startScan...")

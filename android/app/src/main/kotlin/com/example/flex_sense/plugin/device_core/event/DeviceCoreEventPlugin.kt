@@ -16,8 +16,7 @@ import com.example.flex_sense.core.model.MagneticData
 import com.example.flex_sense.core.model.RollPitchYaw
 import com.example.flex_sense.core.model.TimeStamp
 import com.example.flex_sense.plugin.ChannelNames
-import com.example.flex_sense.plugin.device_core.DeviceEventTask
-import com.example.flex_sense.plugin.device_core.enum.EventEnum
+import com.example.flex_sense.plugin.device_core.enum.DeviceCoreEvent
 import com.example.flex_sense.plugin.device_core.method.DeviceCoreMethodHelper
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.EventChannel
@@ -27,9 +26,8 @@ import io.flutter.plugin.common.MethodChannel
 class DeviceCoreEventPlugin : FlutterPlugin,
     MethodChannel.MethodCallHandler, CoreHandlerCallBack {
     companion object {
-         val TAG = DeviceCoreEventPlugin::class.java.simpleName
+        val TAG: String = DeviceCoreEventPlugin::class.java.simpleName
     }
-
 
     private val eventChannel = ChannelNames.DEVICE_CORE_EVENT_CHANNEL
     private lateinit var mContext: Context
@@ -61,21 +59,23 @@ class DeviceCoreEventPlugin : FlutterPlugin,
     @SuppressLint("MissingPermission")
     override fun onFoundDevice(device: BluetoothDevice) {
         Log.d(TAG, "onFoundDevice: ${device.name}")
+
         val map = mapOf(
             "address" to device.address,
             "name" to device.name,
         )
-        eventHandler.send(DeviceEventTask(EventEnum.ON_DEVICE_FOUND.value, map))
+
+        eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_DEVICE_FOUND.value, map))
     }
 
     override fun onConnected(handler: DeviceHandler) {
         val device = DeviceCoreMethodHelper.getInstance(mContext).createDeviceMap(handler)
-        eventHandler.send(DeviceEventTask(EventEnum.ON_DEVICE_CONNECTED.value, device))
+        eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_DEVICE_CONNECTED.value, device))
     }
 
     override fun onDisConnected(handler: DeviceHandler) {
         val device = DeviceCoreMethodHelper.getInstance(mContext).createDeviceMap(handler)
-        eventHandler.send(DeviceEventTask(EventEnum.ON_DEVICE_DISCONNECTED.value, device))
+        eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_DEVICE_DISCONNECTED.value, device))
     }
 
     override fun onDeviceInfoRsp(deviceInfo: DeviceInfo, handler: DeviceHandler) {
@@ -86,7 +86,8 @@ class DeviceCoreEventPlugin : FlutterPlugin,
             "macAddress" to deviceInfo.macAddress,
             "deviceName" to deviceInfo.deviceName,
         )
-        eventHandler.send(DeviceEventTask(EventEnum.ON_DEVICE_INFO_RSP.value, map))
+
+        eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_DEVICE_INFO_RSP.value, map))
     }
 
     override fun onTimeStampRsp(timeStamp: TimeStamp, handler: DeviceHandler) {
@@ -94,7 +95,8 @@ class DeviceCoreEventPlugin : FlutterPlugin,
             "address" to handler.getDevice().getAddress(),
             "epoch" to timeStamp.epoch,
         )
-        eventHandler.send(DeviceEventTask(EventEnum.ON_TIME_STAMP_RSP.value, map))
+
+        eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_TIME_STAMP_RSP.value, map))
     }
 
     override fun onErrorCodeRsp(errorCode: ErrorCode, handler: DeviceHandler) {
@@ -104,7 +106,8 @@ class DeviceCoreEventPlugin : FlutterPlugin,
             "magSensor" to errorCode.magSensor,
             "batteryMonitor" to errorCode.batteryMonitor,
         )
-        eventHandler.send(DeviceEventTask(EventEnum.ON_ERROR_CODE_RSP.value, map))
+
+        eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_ERROR_CODE_RSP.value, map))
     }
 
     override fun onBatteryInfoRsp(batteryInfo: BatteryInfo, handler: DeviceHandler) {
@@ -114,7 +117,8 @@ class DeviceCoreEventPlugin : FlutterPlugin,
             "level" to batteryInfo.level,
             "voltage" to batteryInfo.voltage,
         )
-        eventHandler.send(DeviceEventTask(EventEnum.ON_BATTERY_INFO_RSP.value, map))
+
+        eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_BATTERY_INFO_RSP.value, map))
     }
 
     override fun onAccNotified(accelData: AccelData, handler: DeviceHandler) {
@@ -124,7 +128,8 @@ class DeviceCoreEventPlugin : FlutterPlugin,
             "y" to accelData.y,
             "z" to accelData.z
         )
-        eventHandler.send(DeviceEventTask(EventEnum.ON_ACC_NOTIFIED.value, map))
+
+        eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_ACC_NOTIFIED.value, map))
     }
 
     override fun onGyroNotified(gyroData: GyroData, handler: DeviceHandler) {
@@ -134,7 +139,8 @@ class DeviceCoreEventPlugin : FlutterPlugin,
             "y" to gyroData.y,
             "z" to gyroData.z
         )
-        eventHandler.send(DeviceEventTask(EventEnum.ON_GYRO_NOTIFIED.value, map))
+
+        eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_GYRO_NOTIFIED.value, map))
     }
 
     override fun onRollPitchYawNotified(rollPitchYaw: RollPitchYaw, handler: DeviceHandler) {
@@ -144,7 +150,8 @@ class DeviceCoreEventPlugin : FlutterPlugin,
             "pitch" to rollPitchYaw.pitch,
             "yaw" to rollPitchYaw.yaw
         )
-        eventHandler.send(DeviceEventTask(EventEnum.ON_ROLL_PITCH_YAW_NOTIFIED.value, map))
+
+        eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_ROLL_PITCH_YAW_NOTIFIED.value, map))
     }
 
     override fun onMagNotified(magneticData: MagneticData, handler: DeviceHandler) {
@@ -154,7 +161,8 @@ class DeviceCoreEventPlugin : FlutterPlugin,
             "y" to magneticData.y,
             "z" to magneticData.z
         )
-        eventHandler.send(DeviceEventTask(EventEnum.ON_MAG_NOTIFIED.value, map))
+
+        eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_MAG_NOTIFIED.value, map))
     }
 
     override fun onPressureNotified(handler: DeviceHandler) {

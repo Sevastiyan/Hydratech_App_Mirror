@@ -1,7 +1,7 @@
 package com.example.flex_sense.plugin.device_core.enum
 
 /** Make sure the method value matches the DeviceCoreMethod on Flutter side */
-enum class MethodEnum(val value: String) {
+enum class DeviceCoreMethod(val value: String) {
     // Permissions
     IS_BLE_ENABLED("isBleEnabled"),
 

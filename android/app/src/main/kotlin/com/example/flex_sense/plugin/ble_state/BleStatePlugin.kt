@@ -58,7 +58,6 @@ class BleStatePlugin : FlutterPlugin, MethodChannel.MethodCallHandler,
     }
 
     // Implement BleStateController.BluetoothStateListener
-
     override fun onBluetoothOn() {
         val map = HashMap<String, Any>()
         map["state"] = "on"

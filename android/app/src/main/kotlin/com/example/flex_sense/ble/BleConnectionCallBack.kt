@@ -6,6 +6,6 @@ interface BleConnectionCallBack {
     fun onConnected(connection: BluetoothDevice)
     fun onDisconnected(connection: BluetoothDevice)
 
-    // For live data
+    // For live data, notified from Central RX characteristic
     fun onDataReceived(connection: BluetoothDevice, byteArray: ByteArray)
 }

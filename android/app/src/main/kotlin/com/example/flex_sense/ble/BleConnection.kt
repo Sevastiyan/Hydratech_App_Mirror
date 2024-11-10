@@ -103,9 +103,11 @@ class BleConnection(
                 1 -> {
                     if (rxCharacteristic != null) {
                         gatt.setCharacteristicNotification(rxCharacteristic, true)
+
                         val uuid = UUID.fromString(BleConstant.CCC_BITS_UUID)
                         val descriptor = rxCharacteristic!!.getDescriptor(uuid)
                         descriptor.value = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
+
                         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                             descriptor.value = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
                             gatt.writeDescriptor(descriptor)
@@ -149,12 +151,6 @@ class BleConnection(
             gatt: BluetoothGatt,
             characteristic: BluetoothGattCharacteristic
         ) {
-//            Log.d(
-//                TAG,
-//                "onDataReceived: ${
-//                    characteristic.uuid.toString().lowercase()
-//                }, data: ${characteristic.value.toHexString()}"
-//            )
             when (characteristic.uuid.toString().lowercase()) {
                 BleConstant.CENTRAL_RX_CHARACTERISTIC_UUID -> {
                     callback.onDataReceived(gatt.device, characteristic.value)
@@ -168,12 +164,6 @@ class BleConnection(
             characteristic: BluetoothGattCharacteristic,
             value: ByteArray
         ) {
-            Log.d(
-                TAG,
-                "onDataReceived: ${
-                    characteristic.uuid.toString().lowercase()
-                }, data: ${value.toHexString()}"
-            )
             when (characteristic.uuid.toString().lowercase()) {
                 BleConstant.CENTRAL_RX_CHARACTERISTIC_UUID -> {
                     callback.onDataReceived(gatt.device, value)
@@ -210,6 +200,7 @@ class BleConnection(
             bluetoothGatt?.close()
             bluetoothGatt = null
         }
+
         try {
             bluetoothGatt =
                 device.connectGatt(
@@ -242,6 +233,7 @@ class BleConnection(
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                 txCharacteristic?.value = data
                 val result = bluetoothGatt?.writeCharacteristic((txCharacteristic))
+
                 Log.d(
                     TAG,
                     "$TAG - writeData: $result: ${data.toHexString()}"
@@ -252,6 +244,7 @@ class BleConnection(
                     data,
                     BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
                 )
+
                 Log.d(
                     TAG,
                     "$TAG - writeData: $result: ${data.toHexString()}"

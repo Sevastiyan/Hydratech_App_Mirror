@@ -7,6 +7,11 @@ import com.example.flex_sense.core.model.RollPitchYaw
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
+const val EXPECTED_SIZE = 240
+
+const val NUM_IMU_VALUES = 60   // Total number of int16_t values
+const val NUM_QUAT_VALUES = 30  // Total number of float values
+const val NUM_SAMPLES = 10
 
 object ImuNotifiedHandler {
     fun handle(data: ByteArray, handler: DeviceHandler) {
@@ -18,22 +23,11 @@ object ImuNotifiedHandler {
             val gyroYs : MutableList<Short> = mutableListOf()
             val gyroZs : MutableList<Short> = mutableListOf()
             val rolls : MutableList<Float> = mutableListOf()
-            val pitchs : MutableList<Float> = mutableListOf()
+            val pitches : MutableList<Float> = mutableListOf()
             val yaws : MutableList<Float> = mutableListOf()
 
-            val EXPECTED_SIZE = 240
-            if (data.size != EXPECTED_SIZE) {
-                println("Invalid data size: expected $EXPECTED_SIZE bytes, but got ${data.size} bytes.")
-                return
-            }
-
             val buffer = ByteBuffer.wrap(data)
-            buffer.order(ByteOrder.LITTLE_ENDIAN) // Adjust if your data uses big-endian
-
-            // Constants
-            val NUM_IMU_VALUES = 60   // Total number of int16_t values
-            val NUM_QUAT_VALUES = 30  // Total number of float values
-            val NUM_SAMPLES = 10      // Number of IMU samples
+            buffer.order(ByteOrder.LITTLE_ENDIAN)
 
             // Parse IMU data (60 int16_t values)
             val imuData = ShortArray(NUM_IMU_VALUES)
@@ -73,7 +67,7 @@ object ImuNotifiedHandler {
                 gyroYs.add(gyroY)
                 gyroZs.add(gyroZ)
                 rolls.add(roll)
-                pitchs.add(pitch)
+                pitches.add(pitch)
                 yaws.add(yaw)
 
             }
@@ -84,11 +78,10 @@ object ImuNotifiedHandler {
             val gyroData = GyroData(gyroXs, gyroYs, gyroZs)
             handler.callBack.onGyroNotified(gyroData, handler)
 
-            val rollPitchYaw = RollPitchYaw(rolls, pitchs, yaws)
+            val rollPitchYaw = RollPitchYaw(rolls, pitches, yaws)
             handler.callBack.onRollPitchYawNotified(rollPitchYaw, handler)
 
         } catch (e: Exception) {
-            // Handle parsing exceptions
             e.printStackTrace()
         }
     }

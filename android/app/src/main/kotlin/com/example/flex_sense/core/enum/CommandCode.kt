@@ -23,18 +23,18 @@ enum class CommandCode {
             PACKET_CMD_TIMESTAMP_SET -> 5
             TIMESTAMP_GET -> 6
             TIMESTAMP_RESP -> 7
-            ERROR_CODE_GET -> 11 // 11
-            ERROR_CODE_RESP -> 12 // 12
-            BATTERY_INFO_GET -> 13 // 13
-            BATTERY_INFO_RESP -> 14 // 14
-            IMU_DATA_NOTIFY -> 15 // 15
-            MAG_DATA_NOTIFY -> 16 // 16
-            PRESSURE_NOTIFY -> 17 // 17
+            ERROR_CODE_GET -> 11
+            ERROR_CODE_RESP -> 12
+            BATTERY_INFO_GET -> 13
+            BATTERY_INFO_RESP -> 14
+            IMU_DATA_NOTIFY -> 15
+            MAG_DATA_NOTIFY -> 16
+            PRESSURE_NOTIFY -> 17
         }
     }
 
     companion object {
-        val TAG = CommandCode::class.java.simpleName
+        private val TAG: String = CommandCode::class.java.simpleName
 
         fun fromValue(value: Int): CommandCode? {
             return when (value) {
@@ -50,8 +50,9 @@ enum class CommandCode {
                 15 -> IMU_DATA_NOTIFY
                 16 -> MAG_DATA_NOTIFY
                 17 -> PRESSURE_NOTIFY
+
                 else -> {
-                    Log.e(TAG, "fromValue: Invalid Request code")
+                    Log.e(TAG, "fromValue: Invalid Request code value: $value")
                     null
                 }
             }
