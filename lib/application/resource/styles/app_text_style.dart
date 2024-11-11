@@ -1,4 +1,4 @@
-import 'package:flex_sense/app_core/resource/fonts/app_font.dart';
+import 'package:flex_sense/application/resource/fonts/app_font.dart';
 import 'package:flutter/material.dart';
 
 class AppTextStyles {

@@ -1,7 +1,7 @@
-import 'package:flex_sense/app_core/resource/colors/app_colors.dart';
-import 'package:flex_sense/app_core/resource/images/app_images.dart';
-import 'package:flex_sense/app_core/resource/strings/app_strings.dart';
-import 'package:flex_sense/app_core/resource/styles/app_text_style.dart';
+import 'package:flex_sense/application/resource/colors/app_colors.dart';
+import 'package:flex_sense/application/resource/images/app_images.dart';
+import 'package:flex_sense/application/resource/strings/app_strings.dart';
+import 'package:flex_sense/application/resource/styles/app_text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 

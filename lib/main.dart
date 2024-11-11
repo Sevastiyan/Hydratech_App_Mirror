@@ -6,14 +6,19 @@ import 'package:flex_sense/presentation/globals/providers/global_bloc_provider.d
 import 'package:flex_sense/presentation/navigation/app_navigation.dart';
 import 'package:flex_sense/presentation/navigation/app_routes.dart';
 import 'package:flex_sense/presentation/navigation/observer/route_observer_manager.dart';
-import 'package:flex_sense/app_core/resource/styles/theme_manager.dart';
+import 'package:flex_sense/application/resource/styles/theme_manager.dart';
 import 'package:flutter/material.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize service locator
   injectDependencies();
+
+  // Register Flutter plugins
   BleStatePlugin.subscribeBluetoothStateEvents();
   DeviceCorePlugin.subscribeEvents();
+
   runApp(const MyApp());
 }
 

@@ -1,6 +1,6 @@
 import 'package:flex_sense/presentation/widgets/commons/separator/solid_separator.dart';
-import 'package:flex_sense/app_core/resource/colors/app_colors.dart';
-import 'package:flex_sense/app_core/resource/value_manager.dart';
+import 'package:flex_sense/application/resource/colors/app_colors.dart';
+import 'package:flex_sense/application/resource/value_manager.dart';
 import 'package:flutter/material.dart';
 import 'dart:io' show Platform;
 

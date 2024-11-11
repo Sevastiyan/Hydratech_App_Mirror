@@ -1,4 +1,4 @@
-import 'package:flex_sense/app_core/resource/colors/app_colors.dart';
+import 'package:flex_sense/application/resource/colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 

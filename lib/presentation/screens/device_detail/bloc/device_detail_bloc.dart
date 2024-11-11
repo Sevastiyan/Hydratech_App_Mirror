@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flex_sense/app_core/base_bloc/base_cubit.dart';
+import 'package:flex_sense/application/base_bloc/base_cubit.dart';
 import 'package:flex_sense/plugin/device_core/device_core_plugin.dart';
 import 'package:flex_sense/plugin/device_core/device_event_task.dart';
 import 'package:flex_sense/plugin/device_core/enum/event_enum.dart';

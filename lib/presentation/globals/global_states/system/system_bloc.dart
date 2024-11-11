@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:flex_sense/app_core/base_bloc/base_cubit.dart';
+import 'package:flex_sense/application/base_bloc/base_cubit.dart';
 import 'package:flex_sense/presentation/l10n/locale_enum.dart';
 import 'package:flex_sense/presentation/globals/global_states/system/system_state.dart';
 

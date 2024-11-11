@@ -1,5 +1,5 @@
-import 'package:flex_sense/app_core/resource/colors/app_colors.dart';
-import 'package:flex_sense/app_core/resource/styles/app_text_style.dart';
+import 'package:flex_sense/application/resource/colors/app_colors.dart';
+import 'package:flex_sense/application/resource/styles/app_text_style.dart';
 import 'package:flutter/material.dart';
 
 class OutlinedButtonApp extends StatelessWidget {
