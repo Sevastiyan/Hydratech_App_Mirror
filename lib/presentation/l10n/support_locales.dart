@@ -1,6 +1,6 @@
 import 'dart:ui';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:flex_sense/l10n/locale_enum.dart';
+import 'package:flex_sense/presentation/l10n/locale_enum.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 final supportLocales = [

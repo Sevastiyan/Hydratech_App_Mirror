@@ -1,12 +1,12 @@
 import 'package:flex_sense/data/di/service_locator.dart';
-import 'package:flex_sense/l10n/support_locales.dart';
+import 'package:flex_sense/presentation/l10n/support_locales.dart';
 import 'package:flex_sense/plugin/ble_state/ble_state_plugin.dart';
 import 'package:flex_sense/plugin/device_core/device_core_plugin.dart';
 import 'package:flex_sense/presentation/globals/providers/global_bloc_provider.dart';
 import 'package:flex_sense/presentation/navigation/app_navigation.dart';
 import 'package:flex_sense/presentation/navigation/app_routes.dart';
 import 'package:flex_sense/presentation/navigation/observer/route_observer_manager.dart';
-import 'package:flex_sense/resources/styles/theme_manager.dart';
+import 'package:flex_sense/app_core/resource/styles/theme_manager.dart';
 import 'package:flutter/material.dart';
 
 void main() {

@@ -7,10 +7,10 @@ import 'package:flex_sense/presentation/screens/home/bloc/home_screen_bloc.dart'
 import 'package:flex_sense/presentation/screens/home/bloc/home_screen_bloc_selector.dart';
 import 'package:flex_sense/presentation/screens/home/connected_device_card.dart';
 import 'package:flex_sense/presentation/widgets/commons/app_bar/custom_app_bar.dart';
-import 'package:flex_sense/resources/colors/app_colors.dart';
-import 'package:flex_sense/resources/images/app_images.dart';
-import 'package:flex_sense/resources/strings/app_strings.dart';
-import 'package:flex_sense/resources/styles/app_text_style.dart';
+import 'package:flex_sense/app_core/resource/colors/app_colors.dart';
+import 'package:flex_sense/app_core/resource/images/app_images.dart';
+import 'package:flex_sense/app_core/resource/strings/app_strings.dart';
+import 'package:flex_sense/app_core/resource/styles/app_text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

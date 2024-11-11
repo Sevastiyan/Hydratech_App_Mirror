@@ -1,4 +1,4 @@
-import 'package:flex_sense/l10n/locale_enum.dart';
+import 'package:flex_sense/presentation/l10n/locale_enum.dart';
 
 class SystemState {
   LocaleEnum currentLocale;
