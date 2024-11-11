@@ -1,5 +1,5 @@
 import 'package:flex_sense/app_core/base_bloc/base_cubit.dart';
-import 'package:flex_sense/application/utils/logger.dart';
+import 'package:flex_sense/app_core/util/logger.dart';
 import 'package:flex_sense/l10n/locale_enum.dart';
 import 'package:flex_sense/presentation/globals/global_states/system/system_bloc.dart';
 import 'package:flex_sense/presentation/navigation/app_state/app_state_helper.dart';

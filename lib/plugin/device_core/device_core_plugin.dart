@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:flex_sense/application/utils/logger.dart';
+import 'package:flex_sense/app_core/util/logger.dart';
 import 'package:flex_sense/plugin/channel_names.dart';
 import 'package:flex_sense/plugin/device_core/handler/device_event_handler.dart';
 import 'package:flex_sense/plugin/device_core/enum/event_enum.dart';

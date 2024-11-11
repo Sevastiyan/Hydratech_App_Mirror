@@ -1,4 +1,4 @@
-package com.example.flex_sense.utils;
+package com.example.flex_sense.util;
 
 import android.util.Log;
 

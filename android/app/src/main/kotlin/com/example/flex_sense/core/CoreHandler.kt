@@ -19,7 +19,7 @@ import com.example.flex_sense.core.model.GyroData
 import com.example.flex_sense.core.model.MagneticData
 import com.example.flex_sense.core.model.RollPitchYaw
 import com.example.flex_sense.core.model.TimeStamp
-import com.example.flex_sense.utils.SingletonHolder
+import com.example.flex_sense.util.SingletonHolder
 import java.util.Timer
 import kotlin.concurrent.timerTask
 

@@ -10,7 +10,7 @@ import com.example.flex_sense.core.model.RollPitchYaw
 import com.example.flex_sense.core.model.TimeStamp
 
 interface DeviceHandlerCallBack {
-    //CONNECTION
+    // Connection
     fun onConnected(handler: DeviceHandler)
     fun onDisConnected(handler: DeviceHandler)
 

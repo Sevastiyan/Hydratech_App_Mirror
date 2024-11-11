@@ -7,5 +7,4 @@ enum ReloadState {
   reconnectingDevice,
 }
 
-
 class GlobalState {}

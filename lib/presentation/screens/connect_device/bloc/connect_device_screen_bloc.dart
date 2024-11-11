@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flex_sense/app_core/base_bloc/base_cubit.dart';
-import 'package:flex_sense/application/enum/scan_state_enum.dart';
-import 'package:flex_sense/application/enum/timeout_enum.dart';
-import 'package:flex_sense/application/utils/logger.dart';
-import 'package:flex_sense/application/utils/permission_utils.dart';
+import 'package:flex_sense/app_core/enum/scan_state_enum.dart';
+import 'package:flex_sense/app_core/enum/timeout_enum.dart';
+import 'package:flex_sense/app_core/util/logger.dart';
+import 'package:flex_sense/app_core/util/permission_utils.dart';
 import 'package:flex_sense/data/di/service_locator.dart';
 import 'package:flex_sense/data/service/location_service.dart';
 import 'package:flex_sense/plugin/ble_state/ble_state_plugin.dart';

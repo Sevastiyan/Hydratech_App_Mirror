@@ -1,5 +1,5 @@
 
-import 'package:flex_sense/application/utils/logger.dart';
+import 'package:flex_sense/app_core/util/logger.dart';
 import 'package:flex_sense/presentation/navigation/app_navigation.dart';
 import 'package:flex_sense/presentation/navigation/app_routes.dart';
 

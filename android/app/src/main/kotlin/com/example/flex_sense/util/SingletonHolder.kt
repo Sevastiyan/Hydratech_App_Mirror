@@ -1,4 +1,4 @@
-package com.example.flex_sense.utils;
+package com.example.flex_sense.util;
 
 open class SingletonHolder<out T: Any, in A>(creator: (A) -> T) {
     private var creator: ((A) -> T)? = creator

@@ -10,7 +10,7 @@ import java.nio.ByteOrder
 const val EXPECTED_SIZE = 240
 
 const val NUM_IMU_VALUES = 60   // Total number of int16_t values
-const val NUM_QUAT_VALUES = 30  // Total number of float values
+const val NUM_ROLL_PITCH_YAW_VALUES = 30  // Total number of float values
 const val NUM_SAMPLES = 10
 
 object ImuNotifiedHandler {
@@ -19,9 +19,11 @@ object ImuNotifiedHandler {
             val accelXs : MutableList<Short> = mutableListOf()
             val accelYs : MutableList<Short> = mutableListOf()
             val accelZs : MutableList<Short> = mutableListOf()
+
             val gyroXs : MutableList<Short> = mutableListOf()
             val gyroYs : MutableList<Short> = mutableListOf()
             val gyroZs : MutableList<Short> = mutableListOf()
+
             val rolls : MutableList<Float> = mutableListOf()
             val pitches : MutableList<Float> = mutableListOf()
             val yaws : MutableList<Float> = mutableListOf()
@@ -36,9 +38,9 @@ object ImuNotifiedHandler {
             }
 
             // Parse quaternion data (30 float values)
-            val quaternionData = FloatArray(NUM_QUAT_VALUES)
-            for (i in 0 until NUM_QUAT_VALUES) {
-                quaternionData[i] = buffer.float
+            val rollPitchYawData = FloatArray(NUM_ROLL_PITCH_YAW_VALUES)
+            for (i in 0 until NUM_ROLL_PITCH_YAW_VALUES) {
+                rollPitchYawData[i] = buffer.float
             }
 
             // Iterate over the samples
@@ -55,9 +57,9 @@ object ImuNotifiedHandler {
                 val gyroZ = imuData[imuIdx + 5]
 
                 // Extract roll, pitch, yaw data
-                val roll = quaternionData[quatIdx]
-                val pitch = quaternionData[quatIdx + 1]
-                val yaw = quaternionData[quatIdx + 2]
+                val roll = rollPitchYawData[quatIdx]
+                val pitch = rollPitchYawData[quatIdx + 1]
+                val yaw = rollPitchYawData[quatIdx + 2]
 
                 // Create an IMUSample instance
                 accelXs.add(accelX)

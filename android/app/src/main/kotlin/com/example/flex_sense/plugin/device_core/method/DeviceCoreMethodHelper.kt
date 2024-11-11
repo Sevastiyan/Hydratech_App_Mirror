@@ -9,7 +9,7 @@ import com.example.flex_sense.core.command.GetErrorCodeCmd
 import com.example.flex_sense.core.command.GetTimeStampCmd
 import com.example.flex_sense.core.command.SetTimeStampCmd
 import com.example.flex_sense.core.handler.DeviceHandler
-import com.example.flex_sense.utils.SingletonHolder
+import com.example.flex_sense.util.SingletonHolder
 import io.flutter.plugin.common.MethodChannel
 
 

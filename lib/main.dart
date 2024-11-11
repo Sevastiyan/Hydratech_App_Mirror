@@ -26,12 +26,15 @@ class MyApp extends StatelessWidget {
     return GlobalBlocProviders(
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
+
         // Localization
         localizationsDelegates: localeDelegates,
         supportedLocales: supportLocales,
+
         // Theme
         themeMode: ThemeMode.light,
         theme: ThemeApp.getTheme(),
+
         // Navigation
         navigatorKey: AppNavigation.navigatorKey,
         onGenerateRoute: AppNavigation.getRoutes,
