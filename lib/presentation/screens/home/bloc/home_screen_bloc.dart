@@ -13,7 +13,7 @@ class HomeScreenBloc extends BaseCubit<HomeScreenState> {
           connectedDevices: [],
         ));
 
-  StreamSubscription? reloadStreamSub;
+  StreamSubscription? _reloadStreamSub;
 
   void initState() {
     _subscribeReloadStream();
@@ -21,13 +21,13 @@ class HomeScreenBloc extends BaseCubit<HomeScreenState> {
 
   @override
   Future<void> close() {
-    reloadStreamSub?.cancel();
+    _reloadStreamSub?.cancel();
     return super.close();
   }
 
   void _subscribeReloadStream() {
-    reloadStreamSub?.cancel();
-    reloadStreamSub = serviceLocator.get<GlobalBloc>().listenGlobalChanges().listen((event) async {
+    _reloadStreamSub?.cancel();
+    _reloadStreamSub = serviceLocator.get<GlobalBloc>().listenGlobalChanges().listen((event) async {
       print('HomeScreenBloc: _subscribeReloadStream: event: $event');
       switch (event.reloadState) {
         case ReloadState.onDeviceConnected:

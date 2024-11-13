@@ -1,0 +1,3441 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'app_database.dart';
+
+// ignore_for_file: type=lint
+class $AccelEntityTable extends AccelEntity
+    with TableInfo<$AccelEntityTable, AccelEntityData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AccelEntityTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _timeMeta = const VerificationMeta('time');
+  @override
+  late final GeneratedColumn<DateTime> time = GeneratedColumn<DateTime>(
+      'time', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _xMeta = const VerificationMeta('x');
+  @override
+  late final GeneratedColumn<int> x = GeneratedColumn<int>(
+      'x', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _yMeta = const VerificationMeta('y');
+  @override
+  late final GeneratedColumn<int> y = GeneratedColumn<int>(
+      'y', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _zMeta = const VerificationMeta('z');
+  @override
+  late final GeneratedColumn<int> z = GeneratedColumn<int>(
+      'z', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [time, x, y, z];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'accel_entity';
+  @override
+  VerificationContext validateIntegrity(Insertable<AccelEntityData> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('time')) {
+      context.handle(
+          _timeMeta, time.isAcceptableOrUnknown(data['time']!, _timeMeta));
+    } else if (isInserting) {
+      context.missing(_timeMeta);
+    }
+    if (data.containsKey('x')) {
+      context.handle(_xMeta, x.isAcceptableOrUnknown(data['x']!, _xMeta));
+    } else if (isInserting) {
+      context.missing(_xMeta);
+    }
+    if (data.containsKey('y')) {
+      context.handle(_yMeta, y.isAcceptableOrUnknown(data['y']!, _yMeta));
+    } else if (isInserting) {
+      context.missing(_yMeta);
+    }
+    if (data.containsKey('z')) {
+      context.handle(_zMeta, z.isAcceptableOrUnknown(data['z']!, _zMeta));
+    } else if (isInserting) {
+      context.missing(_zMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {time};
+  @override
+  AccelEntityData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AccelEntityData(
+      time: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}time'])!,
+      x: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}x'])!,
+      y: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}y'])!,
+      z: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}z'])!,
+    );
+  }
+
+  @override
+  $AccelEntityTable createAlias(String alias) {
+    return $AccelEntityTable(attachedDatabase, alias);
+  }
+}
+
+class AccelEntityData extends DataClass implements Insertable<AccelEntityData> {
+  final DateTime time;
+  final int x;
+  final int y;
+  final int z;
+  const AccelEntityData(
+      {required this.time, required this.x, required this.y, required this.z});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['time'] = Variable<DateTime>(time);
+    map['x'] = Variable<int>(x);
+    map['y'] = Variable<int>(y);
+    map['z'] = Variable<int>(z);
+    return map;
+  }
+
+  AccelEntityCompanion toCompanion(bool nullToAbsent) {
+    return AccelEntityCompanion(
+      time: Value(time),
+      x: Value(x),
+      y: Value(y),
+      z: Value(z),
+    );
+  }
+
+  factory AccelEntityData.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AccelEntityData(
+      time: serializer.fromJson<DateTime>(json['time']),
+      x: serializer.fromJson<int>(json['x']),
+      y: serializer.fromJson<int>(json['y']),
+      z: serializer.fromJson<int>(json['z']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'time': serializer.toJson<DateTime>(time),
+      'x': serializer.toJson<int>(x),
+      'y': serializer.toJson<int>(y),
+      'z': serializer.toJson<int>(z),
+    };
+  }
+
+  AccelEntityData copyWith({DateTime? time, int? x, int? y, int? z}) =>
+      AccelEntityData(
+        time: time ?? this.time,
+        x: x ?? this.x,
+        y: y ?? this.y,
+        z: z ?? this.z,
+      );
+  AccelEntityData copyWithCompanion(AccelEntityCompanion data) {
+    return AccelEntityData(
+      time: data.time.present ? data.time.value : this.time,
+      x: data.x.present ? data.x.value : this.x,
+      y: data.y.present ? data.y.value : this.y,
+      z: data.z.present ? data.z.value : this.z,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AccelEntityData(')
+          ..write('time: $time, ')
+          ..write('x: $x, ')
+          ..write('y: $y, ')
+          ..write('z: $z')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(time, x, y, z);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AccelEntityData &&
+          other.time == this.time &&
+          other.x == this.x &&
+          other.y == this.y &&
+          other.z == this.z);
+}
+
+class AccelEntityCompanion extends UpdateCompanion<AccelEntityData> {
+  final Value<DateTime> time;
+  final Value<int> x;
+  final Value<int> y;
+  final Value<int> z;
+  final Value<int> rowid;
+  const AccelEntityCompanion({
+    this.time = const Value.absent(),
+    this.x = const Value.absent(),
+    this.y = const Value.absent(),
+    this.z = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AccelEntityCompanion.insert({
+    required DateTime time,
+    required int x,
+    required int y,
+    required int z,
+    this.rowid = const Value.absent(),
+  })  : time = Value(time),
+        x = Value(x),
+        y = Value(y),
+        z = Value(z);
+  static Insertable<AccelEntityData> custom({
+    Expression<DateTime>? time,
+    Expression<int>? x,
+    Expression<int>? y,
+    Expression<int>? z,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (time != null) 'time': time,
+      if (x != null) 'x': x,
+      if (y != null) 'y': y,
+      if (z != null) 'z': z,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AccelEntityCompanion copyWith(
+      {Value<DateTime>? time,
+      Value<int>? x,
+      Value<int>? y,
+      Value<int>? z,
+      Value<int>? rowid}) {
+    return AccelEntityCompanion(
+      time: time ?? this.time,
+      x: x ?? this.x,
+      y: y ?? this.y,
+      z: z ?? this.z,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (time.present) {
+      map['time'] = Variable<DateTime>(time.value);
+    }
+    if (x.present) {
+      map['x'] = Variable<int>(x.value);
+    }
+    if (y.present) {
+      map['y'] = Variable<int>(y.value);
+    }
+    if (z.present) {
+      map['z'] = Variable<int>(z.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AccelEntityCompanion(')
+          ..write('time: $time, ')
+          ..write('x: $x, ')
+          ..write('y: $y, ')
+          ..write('z: $z, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $BatteryInfoEntityTable extends BatteryInfoEntity
+    with TableInfo<$BatteryInfoEntityTable, BatteryInfoEntityData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BatteryInfoEntityTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _timeMeta = const VerificationMeta('time');
+  @override
+  late final GeneratedColumn<DateTime> time = GeneratedColumn<DateTime>(
+      'time', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _levelMeta = const VerificationMeta('level');
+  @override
+  late final GeneratedColumn<int> level = GeneratedColumn<int>(
+      'level', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _isChargingMeta =
+      const VerificationMeta('isCharging');
+  @override
+  late final GeneratedColumn<bool> isCharging = GeneratedColumn<bool>(
+      'is_charging', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("is_charging" IN (0, 1))'));
+  static const VerificationMeta _voltageMeta =
+      const VerificationMeta('voltage');
+  @override
+  late final GeneratedColumn<double> voltage = GeneratedColumn<double>(
+      'voltage', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [time, level, isCharging, voltage];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'battery_info_entity';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<BatteryInfoEntityData> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('time')) {
+      context.handle(
+          _timeMeta, time.isAcceptableOrUnknown(data['time']!, _timeMeta));
+    } else if (isInserting) {
+      context.missing(_timeMeta);
+    }
+    if (data.containsKey('level')) {
+      context.handle(
+          _levelMeta, level.isAcceptableOrUnknown(data['level']!, _levelMeta));
+    } else if (isInserting) {
+      context.missing(_levelMeta);
+    }
+    if (data.containsKey('is_charging')) {
+      context.handle(
+          _isChargingMeta,
+          isCharging.isAcceptableOrUnknown(
+              data['is_charging']!, _isChargingMeta));
+    } else if (isInserting) {
+      context.missing(_isChargingMeta);
+    }
+    if (data.containsKey('voltage')) {
+      context.handle(_voltageMeta,
+          voltage.isAcceptableOrUnknown(data['voltage']!, _voltageMeta));
+    } else if (isInserting) {
+      context.missing(_voltageMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {time};
+  @override
+  BatteryInfoEntityData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BatteryInfoEntityData(
+      time: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}time'])!,
+      level: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}level'])!,
+      isCharging: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}is_charging'])!,
+      voltage: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}voltage'])!,
+    );
+  }
+
+  @override
+  $BatteryInfoEntityTable createAlias(String alias) {
+    return $BatteryInfoEntityTable(attachedDatabase, alias);
+  }
+}
+
+class BatteryInfoEntityData extends DataClass
+    implements Insertable<BatteryInfoEntityData> {
+  final DateTime time;
+  final int level;
+  final bool isCharging;
+  final double voltage;
+  const BatteryInfoEntityData(
+      {required this.time,
+      required this.level,
+      required this.isCharging,
+      required this.voltage});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['time'] = Variable<DateTime>(time);
+    map['level'] = Variable<int>(level);
+    map['is_charging'] = Variable<bool>(isCharging);
+    map['voltage'] = Variable<double>(voltage);
+    return map;
+  }
+
+  BatteryInfoEntityCompanion toCompanion(bool nullToAbsent) {
+    return BatteryInfoEntityCompanion(
+      time: Value(time),
+      level: Value(level),
+      isCharging: Value(isCharging),
+      voltage: Value(voltage),
+    );
+  }
+
+  factory BatteryInfoEntityData.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BatteryInfoEntityData(
+      time: serializer.fromJson<DateTime>(json['time']),
+      level: serializer.fromJson<int>(json['level']),
+      isCharging: serializer.fromJson<bool>(json['isCharging']),
+      voltage: serializer.fromJson<double>(json['voltage']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'time': serializer.toJson<DateTime>(time),
+      'level': serializer.toJson<int>(level),
+      'isCharging': serializer.toJson<bool>(isCharging),
+      'voltage': serializer.toJson<double>(voltage),
+    };
+  }
+
+  BatteryInfoEntityData copyWith(
+          {DateTime? time, int? level, bool? isCharging, double? voltage}) =>
+      BatteryInfoEntityData(
+        time: time ?? this.time,
+        level: level ?? this.level,
+        isCharging: isCharging ?? this.isCharging,
+        voltage: voltage ?? this.voltage,
+      );
+  BatteryInfoEntityData copyWithCompanion(BatteryInfoEntityCompanion data) {
+    return BatteryInfoEntityData(
+      time: data.time.present ? data.time.value : this.time,
+      level: data.level.present ? data.level.value : this.level,
+      isCharging:
+          data.isCharging.present ? data.isCharging.value : this.isCharging,
+      voltage: data.voltage.present ? data.voltage.value : this.voltage,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BatteryInfoEntityData(')
+          ..write('time: $time, ')
+          ..write('level: $level, ')
+          ..write('isCharging: $isCharging, ')
+          ..write('voltage: $voltage')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(time, level, isCharging, voltage);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BatteryInfoEntityData &&
+          other.time == this.time &&
+          other.level == this.level &&
+          other.isCharging == this.isCharging &&
+          other.voltage == this.voltage);
+}
+
+class BatteryInfoEntityCompanion
+    extends UpdateCompanion<BatteryInfoEntityData> {
+  final Value<DateTime> time;
+  final Value<int> level;
+  final Value<bool> isCharging;
+  final Value<double> voltage;
+  final Value<int> rowid;
+  const BatteryInfoEntityCompanion({
+    this.time = const Value.absent(),
+    this.level = const Value.absent(),
+    this.isCharging = const Value.absent(),
+    this.voltage = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  BatteryInfoEntityCompanion.insert({
+    required DateTime time,
+    required int level,
+    required bool isCharging,
+    required double voltage,
+    this.rowid = const Value.absent(),
+  })  : time = Value(time),
+        level = Value(level),
+        isCharging = Value(isCharging),
+        voltage = Value(voltage);
+  static Insertable<BatteryInfoEntityData> custom({
+    Expression<DateTime>? time,
+    Expression<int>? level,
+    Expression<bool>? isCharging,
+    Expression<double>? voltage,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (time != null) 'time': time,
+      if (level != null) 'level': level,
+      if (isCharging != null) 'is_charging': isCharging,
+      if (voltage != null) 'voltage': voltage,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  BatteryInfoEntityCompanion copyWith(
+      {Value<DateTime>? time,
+      Value<int>? level,
+      Value<bool>? isCharging,
+      Value<double>? voltage,
+      Value<int>? rowid}) {
+    return BatteryInfoEntityCompanion(
+      time: time ?? this.time,
+      level: level ?? this.level,
+      isCharging: isCharging ?? this.isCharging,
+      voltage: voltage ?? this.voltage,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (time.present) {
+      map['time'] = Variable<DateTime>(time.value);
+    }
+    if (level.present) {
+      map['level'] = Variable<int>(level.value);
+    }
+    if (isCharging.present) {
+      map['is_charging'] = Variable<bool>(isCharging.value);
+    }
+    if (voltage.present) {
+      map['voltage'] = Variable<double>(voltage.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BatteryInfoEntityCompanion(')
+          ..write('time: $time, ')
+          ..write('level: $level, ')
+          ..write('isCharging: $isCharging, ')
+          ..write('voltage: $voltage, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $DeviceInfoEntityTable extends DeviceInfoEntity
+    with TableInfo<$DeviceInfoEntityTable, DeviceInfoEntityData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DeviceInfoEntityTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _timeMeta = const VerificationMeta('time');
+  @override
+  late final GeneratedColumn<DateTime> time = GeneratedColumn<DateTime>(
+      'time', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _deviceNameMeta =
+      const VerificationMeta('deviceName');
+  @override
+  late final GeneratedColumn<String> deviceName = GeneratedColumn<String>(
+      'device_name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _deviceAddressMeta =
+      const VerificationMeta('deviceAddress');
+  @override
+  late final GeneratedColumn<String> deviceAddress = GeneratedColumn<String>(
+      'device_address', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _hwVersionMeta =
+      const VerificationMeta('hwVersion');
+  @override
+  late final GeneratedColumn<String> hwVersion = GeneratedColumn<String>(
+      'hw_version', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _fwVersionMeta =
+      const VerificationMeta('fwVersion');
+  @override
+  late final GeneratedColumn<String> fwVersion = GeneratedColumn<String>(
+      'fw_version', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [time, deviceName, deviceAddress, hwVersion, fwVersion];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'device_info_entity';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<DeviceInfoEntityData> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('time')) {
+      context.handle(
+          _timeMeta, time.isAcceptableOrUnknown(data['time']!, _timeMeta));
+    } else if (isInserting) {
+      context.missing(_timeMeta);
+    }
+    if (data.containsKey('device_name')) {
+      context.handle(
+          _deviceNameMeta,
+          deviceName.isAcceptableOrUnknown(
+              data['device_name']!, _deviceNameMeta));
+    } else if (isInserting) {
+      context.missing(_deviceNameMeta);
+    }
+    if (data.containsKey('device_address')) {
+      context.handle(
+          _deviceAddressMeta,
+          deviceAddress.isAcceptableOrUnknown(
+              data['device_address']!, _deviceAddressMeta));
+    } else if (isInserting) {
+      context.missing(_deviceAddressMeta);
+    }
+    if (data.containsKey('hw_version')) {
+      context.handle(_hwVersionMeta,
+          hwVersion.isAcceptableOrUnknown(data['hw_version']!, _hwVersionMeta));
+    } else if (isInserting) {
+      context.missing(_hwVersionMeta);
+    }
+    if (data.containsKey('fw_version')) {
+      context.handle(_fwVersionMeta,
+          fwVersion.isAcceptableOrUnknown(data['fw_version']!, _fwVersionMeta));
+    } else if (isInserting) {
+      context.missing(_fwVersionMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {time};
+  @override
+  DeviceInfoEntityData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DeviceInfoEntityData(
+      time: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}time'])!,
+      deviceName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}device_name'])!,
+      deviceAddress: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}device_address'])!,
+      hwVersion: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hw_version'])!,
+      fwVersion: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}fw_version'])!,
+    );
+  }
+
+  @override
+  $DeviceInfoEntityTable createAlias(String alias) {
+    return $DeviceInfoEntityTable(attachedDatabase, alias);
+  }
+}
+
+class DeviceInfoEntityData extends DataClass
+    implements Insertable<DeviceInfoEntityData> {
+  final DateTime time;
+  final String deviceName;
+  final String deviceAddress;
+  final String hwVersion;
+  final String fwVersion;
+  const DeviceInfoEntityData(
+      {required this.time,
+      required this.deviceName,
+      required this.deviceAddress,
+      required this.hwVersion,
+      required this.fwVersion});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['time'] = Variable<DateTime>(time);
+    map['device_name'] = Variable<String>(deviceName);
+    map['device_address'] = Variable<String>(deviceAddress);
+    map['hw_version'] = Variable<String>(hwVersion);
+    map['fw_version'] = Variable<String>(fwVersion);
+    return map;
+  }
+
+  DeviceInfoEntityCompanion toCompanion(bool nullToAbsent) {
+    return DeviceInfoEntityCompanion(
+      time: Value(time),
+      deviceName: Value(deviceName),
+      deviceAddress: Value(deviceAddress),
+      hwVersion: Value(hwVersion),
+      fwVersion: Value(fwVersion),
+    );
+  }
+
+  factory DeviceInfoEntityData.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DeviceInfoEntityData(
+      time: serializer.fromJson<DateTime>(json['time']),
+      deviceName: serializer.fromJson<String>(json['deviceName']),
+      deviceAddress: serializer.fromJson<String>(json['deviceAddress']),
+      hwVersion: serializer.fromJson<String>(json['hwVersion']),
+      fwVersion: serializer.fromJson<String>(json['fwVersion']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'time': serializer.toJson<DateTime>(time),
+      'deviceName': serializer.toJson<String>(deviceName),
+      'deviceAddress': serializer.toJson<String>(deviceAddress),
+      'hwVersion': serializer.toJson<String>(hwVersion),
+      'fwVersion': serializer.toJson<String>(fwVersion),
+    };
+  }
+
+  DeviceInfoEntityData copyWith(
+          {DateTime? time,
+          String? deviceName,
+          String? deviceAddress,
+          String? hwVersion,
+          String? fwVersion}) =>
+      DeviceInfoEntityData(
+        time: time ?? this.time,
+        deviceName: deviceName ?? this.deviceName,
+        deviceAddress: deviceAddress ?? this.deviceAddress,
+        hwVersion: hwVersion ?? this.hwVersion,
+        fwVersion: fwVersion ?? this.fwVersion,
+      );
+  DeviceInfoEntityData copyWithCompanion(DeviceInfoEntityCompanion data) {
+    return DeviceInfoEntityData(
+      time: data.time.present ? data.time.value : this.time,
+      deviceName:
+          data.deviceName.present ? data.deviceName.value : this.deviceName,
+      deviceAddress: data.deviceAddress.present
+          ? data.deviceAddress.value
+          : this.deviceAddress,
+      hwVersion: data.hwVersion.present ? data.hwVersion.value : this.hwVersion,
+      fwVersion: data.fwVersion.present ? data.fwVersion.value : this.fwVersion,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DeviceInfoEntityData(')
+          ..write('time: $time, ')
+          ..write('deviceName: $deviceName, ')
+          ..write('deviceAddress: $deviceAddress, ')
+          ..write('hwVersion: $hwVersion, ')
+          ..write('fwVersion: $fwVersion')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(time, deviceName, deviceAddress, hwVersion, fwVersion);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DeviceInfoEntityData &&
+          other.time == this.time &&
+          other.deviceName == this.deviceName &&
+          other.deviceAddress == this.deviceAddress &&
+          other.hwVersion == this.hwVersion &&
+          other.fwVersion == this.fwVersion);
+}
+
+class DeviceInfoEntityCompanion extends UpdateCompanion<DeviceInfoEntityData> {
+  final Value<DateTime> time;
+  final Value<String> deviceName;
+  final Value<String> deviceAddress;
+  final Value<String> hwVersion;
+  final Value<String> fwVersion;
+  final Value<int> rowid;
+  const DeviceInfoEntityCompanion({
+    this.time = const Value.absent(),
+    this.deviceName = const Value.absent(),
+    this.deviceAddress = const Value.absent(),
+    this.hwVersion = const Value.absent(),
+    this.fwVersion = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DeviceInfoEntityCompanion.insert({
+    required DateTime time,
+    required String deviceName,
+    required String deviceAddress,
+    required String hwVersion,
+    required String fwVersion,
+    this.rowid = const Value.absent(),
+  })  : time = Value(time),
+        deviceName = Value(deviceName),
+        deviceAddress = Value(deviceAddress),
+        hwVersion = Value(hwVersion),
+        fwVersion = Value(fwVersion);
+  static Insertable<DeviceInfoEntityData> custom({
+    Expression<DateTime>? time,
+    Expression<String>? deviceName,
+    Expression<String>? deviceAddress,
+    Expression<String>? hwVersion,
+    Expression<String>? fwVersion,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (time != null) 'time': time,
+      if (deviceName != null) 'device_name': deviceName,
+      if (deviceAddress != null) 'device_address': deviceAddress,
+      if (hwVersion != null) 'hw_version': hwVersion,
+      if (fwVersion != null) 'fw_version': fwVersion,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DeviceInfoEntityCompanion copyWith(
+      {Value<DateTime>? time,
+      Value<String>? deviceName,
+      Value<String>? deviceAddress,
+      Value<String>? hwVersion,
+      Value<String>? fwVersion,
+      Value<int>? rowid}) {
+    return DeviceInfoEntityCompanion(
+      time: time ?? this.time,
+      deviceName: deviceName ?? this.deviceName,
+      deviceAddress: deviceAddress ?? this.deviceAddress,
+      hwVersion: hwVersion ?? this.hwVersion,
+      fwVersion: fwVersion ?? this.fwVersion,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (time.present) {
+      map['time'] = Variable<DateTime>(time.value);
+    }
+    if (deviceName.present) {
+      map['device_name'] = Variable<String>(deviceName.value);
+    }
+    if (deviceAddress.present) {
+      map['device_address'] = Variable<String>(deviceAddress.value);
+    }
+    if (hwVersion.present) {
+      map['hw_version'] = Variable<String>(hwVersion.value);
+    }
+    if (fwVersion.present) {
+      map['fw_version'] = Variable<String>(fwVersion.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DeviceInfoEntityCompanion(')
+          ..write('time: $time, ')
+          ..write('deviceName: $deviceName, ')
+          ..write('deviceAddress: $deviceAddress, ')
+          ..write('hwVersion: $hwVersion, ')
+          ..write('fwVersion: $fwVersion, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ErrorCodeEntityTable extends ErrorCodeEntity
+    with TableInfo<$ErrorCodeEntityTable, ErrorCodeEntityData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ErrorCodeEntityTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _timeMeta = const VerificationMeta('time');
+  @override
+  late final GeneratedColumn<DateTime> time = GeneratedColumn<DateTime>(
+      'time', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _imuSensorMeta =
+      const VerificationMeta('imuSensor');
+  @override
+  late final GeneratedColumn<int> imuSensor = GeneratedColumn<int>(
+      'imu_sensor', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _magSensorMeta =
+      const VerificationMeta('magSensor');
+  @override
+  late final GeneratedColumn<int> magSensor = GeneratedColumn<int>(
+      'mag_sensor', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _batteryMonitorMeta =
+      const VerificationMeta('batteryMonitor');
+  @override
+  late final GeneratedColumn<int> batteryMonitor = GeneratedColumn<int>(
+      'battery_monitor', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [time, imuSensor, magSensor, batteryMonitor];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'error_code_entity';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<ErrorCodeEntityData> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('time')) {
+      context.handle(
+          _timeMeta, time.isAcceptableOrUnknown(data['time']!, _timeMeta));
+    } else if (isInserting) {
+      context.missing(_timeMeta);
+    }
+    if (data.containsKey('imu_sensor')) {
+      context.handle(_imuSensorMeta,
+          imuSensor.isAcceptableOrUnknown(data['imu_sensor']!, _imuSensorMeta));
+    } else if (isInserting) {
+      context.missing(_imuSensorMeta);
+    }
+    if (data.containsKey('mag_sensor')) {
+      context.handle(_magSensorMeta,
+          magSensor.isAcceptableOrUnknown(data['mag_sensor']!, _magSensorMeta));
+    } else if (isInserting) {
+      context.missing(_magSensorMeta);
+    }
+    if (data.containsKey('battery_monitor')) {
+      context.handle(
+          _batteryMonitorMeta,
+          batteryMonitor.isAcceptableOrUnknown(
+              data['battery_monitor']!, _batteryMonitorMeta));
+    } else if (isInserting) {
+      context.missing(_batteryMonitorMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {time};
+  @override
+  ErrorCodeEntityData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ErrorCodeEntityData(
+      time: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}time'])!,
+      imuSensor: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}imu_sensor'])!,
+      magSensor: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}mag_sensor'])!,
+      batteryMonitor: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}battery_monitor'])!,
+    );
+  }
+
+  @override
+  $ErrorCodeEntityTable createAlias(String alias) {
+    return $ErrorCodeEntityTable(attachedDatabase, alias);
+  }
+}
+
+class ErrorCodeEntityData extends DataClass
+    implements Insertable<ErrorCodeEntityData> {
+  final DateTime time;
+  final int imuSensor;
+  final int magSensor;
+  final int batteryMonitor;
+  const ErrorCodeEntityData(
+      {required this.time,
+      required this.imuSensor,
+      required this.magSensor,
+      required this.batteryMonitor});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['time'] = Variable<DateTime>(time);
+    map['imu_sensor'] = Variable<int>(imuSensor);
+    map['mag_sensor'] = Variable<int>(magSensor);
+    map['battery_monitor'] = Variable<int>(batteryMonitor);
+    return map;
+  }
+
+  ErrorCodeEntityCompanion toCompanion(bool nullToAbsent) {
+    return ErrorCodeEntityCompanion(
+      time: Value(time),
+      imuSensor: Value(imuSensor),
+      magSensor: Value(magSensor),
+      batteryMonitor: Value(batteryMonitor),
+    );
+  }
+
+  factory ErrorCodeEntityData.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ErrorCodeEntityData(
+      time: serializer.fromJson<DateTime>(json['time']),
+      imuSensor: serializer.fromJson<int>(json['imuSensor']),
+      magSensor: serializer.fromJson<int>(json['magSensor']),
+      batteryMonitor: serializer.fromJson<int>(json['batteryMonitor']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'time': serializer.toJson<DateTime>(time),
+      'imuSensor': serializer.toJson<int>(imuSensor),
+      'magSensor': serializer.toJson<int>(magSensor),
+      'batteryMonitor': serializer.toJson<int>(batteryMonitor),
+    };
+  }
+
+  ErrorCodeEntityData copyWith(
+          {DateTime? time,
+          int? imuSensor,
+          int? magSensor,
+          int? batteryMonitor}) =>
+      ErrorCodeEntityData(
+        time: time ?? this.time,
+        imuSensor: imuSensor ?? this.imuSensor,
+        magSensor: magSensor ?? this.magSensor,
+        batteryMonitor: batteryMonitor ?? this.batteryMonitor,
+      );
+  ErrorCodeEntityData copyWithCompanion(ErrorCodeEntityCompanion data) {
+    return ErrorCodeEntityData(
+      time: data.time.present ? data.time.value : this.time,
+      imuSensor: data.imuSensor.present ? data.imuSensor.value : this.imuSensor,
+      magSensor: data.magSensor.present ? data.magSensor.value : this.magSensor,
+      batteryMonitor: data.batteryMonitor.present
+          ? data.batteryMonitor.value
+          : this.batteryMonitor,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ErrorCodeEntityData(')
+          ..write('time: $time, ')
+          ..write('imuSensor: $imuSensor, ')
+          ..write('magSensor: $magSensor, ')
+          ..write('batteryMonitor: $batteryMonitor')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(time, imuSensor, magSensor, batteryMonitor);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ErrorCodeEntityData &&
+          other.time == this.time &&
+          other.imuSensor == this.imuSensor &&
+          other.magSensor == this.magSensor &&
+          other.batteryMonitor == this.batteryMonitor);
+}
+
+class ErrorCodeEntityCompanion extends UpdateCompanion<ErrorCodeEntityData> {
+  final Value<DateTime> time;
+  final Value<int> imuSensor;
+  final Value<int> magSensor;
+  final Value<int> batteryMonitor;
+  final Value<int> rowid;
+  const ErrorCodeEntityCompanion({
+    this.time = const Value.absent(),
+    this.imuSensor = const Value.absent(),
+    this.magSensor = const Value.absent(),
+    this.batteryMonitor = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ErrorCodeEntityCompanion.insert({
+    required DateTime time,
+    required int imuSensor,
+    required int magSensor,
+    required int batteryMonitor,
+    this.rowid = const Value.absent(),
+  })  : time = Value(time),
+        imuSensor = Value(imuSensor),
+        magSensor = Value(magSensor),
+        batteryMonitor = Value(batteryMonitor);
+  static Insertable<ErrorCodeEntityData> custom({
+    Expression<DateTime>? time,
+    Expression<int>? imuSensor,
+    Expression<int>? magSensor,
+    Expression<int>? batteryMonitor,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (time != null) 'time': time,
+      if (imuSensor != null) 'imu_sensor': imuSensor,
+      if (magSensor != null) 'mag_sensor': magSensor,
+      if (batteryMonitor != null) 'battery_monitor': batteryMonitor,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ErrorCodeEntityCompanion copyWith(
+      {Value<DateTime>? time,
+      Value<int>? imuSensor,
+      Value<int>? magSensor,
+      Value<int>? batteryMonitor,
+      Value<int>? rowid}) {
+    return ErrorCodeEntityCompanion(
+      time: time ?? this.time,
+      imuSensor: imuSensor ?? this.imuSensor,
+      magSensor: magSensor ?? this.magSensor,
+      batteryMonitor: batteryMonitor ?? this.batteryMonitor,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (time.present) {
+      map['time'] = Variable<DateTime>(time.value);
+    }
+    if (imuSensor.present) {
+      map['imu_sensor'] = Variable<int>(imuSensor.value);
+    }
+    if (magSensor.present) {
+      map['mag_sensor'] = Variable<int>(magSensor.value);
+    }
+    if (batteryMonitor.present) {
+      map['battery_monitor'] = Variable<int>(batteryMonitor.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ErrorCodeEntityCompanion(')
+          ..write('time: $time, ')
+          ..write('imuSensor: $imuSensor, ')
+          ..write('magSensor: $magSensor, ')
+          ..write('batteryMonitor: $batteryMonitor, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $GyrosEntityTable extends GyrosEntity
+    with TableInfo<$GyrosEntityTable, GyrosEntityData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GyrosEntityTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _timeMeta = const VerificationMeta('time');
+  @override
+  late final GeneratedColumn<DateTime> time = GeneratedColumn<DateTime>(
+      'time', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _xMeta = const VerificationMeta('x');
+  @override
+  late final GeneratedColumn<int> x = GeneratedColumn<int>(
+      'x', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _yMeta = const VerificationMeta('y');
+  @override
+  late final GeneratedColumn<int> y = GeneratedColumn<int>(
+      'y', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _zMeta = const VerificationMeta('z');
+  @override
+  late final GeneratedColumn<int> z = GeneratedColumn<int>(
+      'z', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [time, x, y, z];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'gyros_entity';
+  @override
+  VerificationContext validateIntegrity(Insertable<GyrosEntityData> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('time')) {
+      context.handle(
+          _timeMeta, time.isAcceptableOrUnknown(data['time']!, _timeMeta));
+    } else if (isInserting) {
+      context.missing(_timeMeta);
+    }
+    if (data.containsKey('x')) {
+      context.handle(_xMeta, x.isAcceptableOrUnknown(data['x']!, _xMeta));
+    } else if (isInserting) {
+      context.missing(_xMeta);
+    }
+    if (data.containsKey('y')) {
+      context.handle(_yMeta, y.isAcceptableOrUnknown(data['y']!, _yMeta));
+    } else if (isInserting) {
+      context.missing(_yMeta);
+    }
+    if (data.containsKey('z')) {
+      context.handle(_zMeta, z.isAcceptableOrUnknown(data['z']!, _zMeta));
+    } else if (isInserting) {
+      context.missing(_zMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {time};
+  @override
+  GyrosEntityData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GyrosEntityData(
+      time: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}time'])!,
+      x: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}x'])!,
+      y: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}y'])!,
+      z: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}z'])!,
+    );
+  }
+
+  @override
+  $GyrosEntityTable createAlias(String alias) {
+    return $GyrosEntityTable(attachedDatabase, alias);
+  }
+}
+
+class GyrosEntityData extends DataClass implements Insertable<GyrosEntityData> {
+  final DateTime time;
+  final int x;
+  final int y;
+  final int z;
+  const GyrosEntityData(
+      {required this.time, required this.x, required this.y, required this.z});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['time'] = Variable<DateTime>(time);
+    map['x'] = Variable<int>(x);
+    map['y'] = Variable<int>(y);
+    map['z'] = Variable<int>(z);
+    return map;
+  }
+
+  GyrosEntityCompanion toCompanion(bool nullToAbsent) {
+    return GyrosEntityCompanion(
+      time: Value(time),
+      x: Value(x),
+      y: Value(y),
+      z: Value(z),
+    );
+  }
+
+  factory GyrosEntityData.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GyrosEntityData(
+      time: serializer.fromJson<DateTime>(json['time']),
+      x: serializer.fromJson<int>(json['x']),
+      y: serializer.fromJson<int>(json['y']),
+      z: serializer.fromJson<int>(json['z']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'time': serializer.toJson<DateTime>(time),
+      'x': serializer.toJson<int>(x),
+      'y': serializer.toJson<int>(y),
+      'z': serializer.toJson<int>(z),
+    };
+  }
+
+  GyrosEntityData copyWith({DateTime? time, int? x, int? y, int? z}) =>
+      GyrosEntityData(
+        time: time ?? this.time,
+        x: x ?? this.x,
+        y: y ?? this.y,
+        z: z ?? this.z,
+      );
+  GyrosEntityData copyWithCompanion(GyrosEntityCompanion data) {
+    return GyrosEntityData(
+      time: data.time.present ? data.time.value : this.time,
+      x: data.x.present ? data.x.value : this.x,
+      y: data.y.present ? data.y.value : this.y,
+      z: data.z.present ? data.z.value : this.z,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GyrosEntityData(')
+          ..write('time: $time, ')
+          ..write('x: $x, ')
+          ..write('y: $y, ')
+          ..write('z: $z')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(time, x, y, z);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GyrosEntityData &&
+          other.time == this.time &&
+          other.x == this.x &&
+          other.y == this.y &&
+          other.z == this.z);
+}
+
+class GyrosEntityCompanion extends UpdateCompanion<GyrosEntityData> {
+  final Value<DateTime> time;
+  final Value<int> x;
+  final Value<int> y;
+  final Value<int> z;
+  final Value<int> rowid;
+  const GyrosEntityCompanion({
+    this.time = const Value.absent(),
+    this.x = const Value.absent(),
+    this.y = const Value.absent(),
+    this.z = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  GyrosEntityCompanion.insert({
+    required DateTime time,
+    required int x,
+    required int y,
+    required int z,
+    this.rowid = const Value.absent(),
+  })  : time = Value(time),
+        x = Value(x),
+        y = Value(y),
+        z = Value(z);
+  static Insertable<GyrosEntityData> custom({
+    Expression<DateTime>? time,
+    Expression<int>? x,
+    Expression<int>? y,
+    Expression<int>? z,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (time != null) 'time': time,
+      if (x != null) 'x': x,
+      if (y != null) 'y': y,
+      if (z != null) 'z': z,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  GyrosEntityCompanion copyWith(
+      {Value<DateTime>? time,
+      Value<int>? x,
+      Value<int>? y,
+      Value<int>? z,
+      Value<int>? rowid}) {
+    return GyrosEntityCompanion(
+      time: time ?? this.time,
+      x: x ?? this.x,
+      y: y ?? this.y,
+      z: z ?? this.z,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (time.present) {
+      map['time'] = Variable<DateTime>(time.value);
+    }
+    if (x.present) {
+      map['x'] = Variable<int>(x.value);
+    }
+    if (y.present) {
+      map['y'] = Variable<int>(y.value);
+    }
+    if (z.present) {
+      map['z'] = Variable<int>(z.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GyrosEntityCompanion(')
+          ..write('time: $time, ')
+          ..write('x: $x, ')
+          ..write('y: $y, ')
+          ..write('z: $z, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MagneticEntityTable extends MagneticEntity
+    with TableInfo<$MagneticEntityTable, MagneticEntityData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MagneticEntityTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _timeMeta = const VerificationMeta('time');
+  @override
+  late final GeneratedColumn<DateTime> time = GeneratedColumn<DateTime>(
+      'time', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _xMeta = const VerificationMeta('x');
+  @override
+  late final GeneratedColumn<int> x = GeneratedColumn<int>(
+      'x', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _yMeta = const VerificationMeta('y');
+  @override
+  late final GeneratedColumn<int> y = GeneratedColumn<int>(
+      'y', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _zMeta = const VerificationMeta('z');
+  @override
+  late final GeneratedColumn<int> z = GeneratedColumn<int>(
+      'z', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [time, x, y, z];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'magnetic_entity';
+  @override
+  VerificationContext validateIntegrity(Insertable<MagneticEntityData> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('time')) {
+      context.handle(
+          _timeMeta, time.isAcceptableOrUnknown(data['time']!, _timeMeta));
+    } else if (isInserting) {
+      context.missing(_timeMeta);
+    }
+    if (data.containsKey('x')) {
+      context.handle(_xMeta, x.isAcceptableOrUnknown(data['x']!, _xMeta));
+    } else if (isInserting) {
+      context.missing(_xMeta);
+    }
+    if (data.containsKey('y')) {
+      context.handle(_yMeta, y.isAcceptableOrUnknown(data['y']!, _yMeta));
+    } else if (isInserting) {
+      context.missing(_yMeta);
+    }
+    if (data.containsKey('z')) {
+      context.handle(_zMeta, z.isAcceptableOrUnknown(data['z']!, _zMeta));
+    } else if (isInserting) {
+      context.missing(_zMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {time};
+  @override
+  MagneticEntityData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MagneticEntityData(
+      time: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}time'])!,
+      x: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}x'])!,
+      y: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}y'])!,
+      z: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}z'])!,
+    );
+  }
+
+  @override
+  $MagneticEntityTable createAlias(String alias) {
+    return $MagneticEntityTable(attachedDatabase, alias);
+  }
+}
+
+class MagneticEntityData extends DataClass
+    implements Insertable<MagneticEntityData> {
+  final DateTime time;
+  final int x;
+  final int y;
+  final int z;
+  const MagneticEntityData(
+      {required this.time, required this.x, required this.y, required this.z});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['time'] = Variable<DateTime>(time);
+    map['x'] = Variable<int>(x);
+    map['y'] = Variable<int>(y);
+    map['z'] = Variable<int>(z);
+    return map;
+  }
+
+  MagneticEntityCompanion toCompanion(bool nullToAbsent) {
+    return MagneticEntityCompanion(
+      time: Value(time),
+      x: Value(x),
+      y: Value(y),
+      z: Value(z),
+    );
+  }
+
+  factory MagneticEntityData.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MagneticEntityData(
+      time: serializer.fromJson<DateTime>(json['time']),
+      x: serializer.fromJson<int>(json['x']),
+      y: serializer.fromJson<int>(json['y']),
+      z: serializer.fromJson<int>(json['z']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'time': serializer.toJson<DateTime>(time),
+      'x': serializer.toJson<int>(x),
+      'y': serializer.toJson<int>(y),
+      'z': serializer.toJson<int>(z),
+    };
+  }
+
+  MagneticEntityData copyWith({DateTime? time, int? x, int? y, int? z}) =>
+      MagneticEntityData(
+        time: time ?? this.time,
+        x: x ?? this.x,
+        y: y ?? this.y,
+        z: z ?? this.z,
+      );
+  MagneticEntityData copyWithCompanion(MagneticEntityCompanion data) {
+    return MagneticEntityData(
+      time: data.time.present ? data.time.value : this.time,
+      x: data.x.present ? data.x.value : this.x,
+      y: data.y.present ? data.y.value : this.y,
+      z: data.z.present ? data.z.value : this.z,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MagneticEntityData(')
+          ..write('time: $time, ')
+          ..write('x: $x, ')
+          ..write('y: $y, ')
+          ..write('z: $z')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(time, x, y, z);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MagneticEntityData &&
+          other.time == this.time &&
+          other.x == this.x &&
+          other.y == this.y &&
+          other.z == this.z);
+}
+
+class MagneticEntityCompanion extends UpdateCompanion<MagneticEntityData> {
+  final Value<DateTime> time;
+  final Value<int> x;
+  final Value<int> y;
+  final Value<int> z;
+  final Value<int> rowid;
+  const MagneticEntityCompanion({
+    this.time = const Value.absent(),
+    this.x = const Value.absent(),
+    this.y = const Value.absent(),
+    this.z = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MagneticEntityCompanion.insert({
+    required DateTime time,
+    required int x,
+    required int y,
+    required int z,
+    this.rowid = const Value.absent(),
+  })  : time = Value(time),
+        x = Value(x),
+        y = Value(y),
+        z = Value(z);
+  static Insertable<MagneticEntityData> custom({
+    Expression<DateTime>? time,
+    Expression<int>? x,
+    Expression<int>? y,
+    Expression<int>? z,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (time != null) 'time': time,
+      if (x != null) 'x': x,
+      if (y != null) 'y': y,
+      if (z != null) 'z': z,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MagneticEntityCompanion copyWith(
+      {Value<DateTime>? time,
+      Value<int>? x,
+      Value<int>? y,
+      Value<int>? z,
+      Value<int>? rowid}) {
+    return MagneticEntityCompanion(
+      time: time ?? this.time,
+      x: x ?? this.x,
+      y: y ?? this.y,
+      z: z ?? this.z,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (time.present) {
+      map['time'] = Variable<DateTime>(time.value);
+    }
+    if (x.present) {
+      map['x'] = Variable<int>(x.value);
+    }
+    if (y.present) {
+      map['y'] = Variable<int>(y.value);
+    }
+    if (z.present) {
+      map['z'] = Variable<int>(z.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MagneticEntityCompanion(')
+          ..write('time: $time, ')
+          ..write('x: $x, ')
+          ..write('y: $y, ')
+          ..write('z: $z, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RollPitchYawEntityTable extends RollPitchYawEntity
+    with TableInfo<$RollPitchYawEntityTable, RollPitchYawEntityData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RollPitchYawEntityTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _timeMeta = const VerificationMeta('time');
+  @override
+  late final GeneratedColumn<DateTime> time = GeneratedColumn<DateTime>(
+      'time', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _rollMeta = const VerificationMeta('roll');
+  @override
+  late final GeneratedColumn<double> roll = GeneratedColumn<double>(
+      'roll', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _pitchMeta = const VerificationMeta('pitch');
+  @override
+  late final GeneratedColumn<double> pitch = GeneratedColumn<double>(
+      'pitch', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _yawMeta = const VerificationMeta('yaw');
+  @override
+  late final GeneratedColumn<double> yaw = GeneratedColumn<double>(
+      'yaw', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [time, roll, pitch, yaw];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'roll_pitch_yaw_entity';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<RollPitchYawEntityData> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('time')) {
+      context.handle(
+          _timeMeta, time.isAcceptableOrUnknown(data['time']!, _timeMeta));
+    } else if (isInserting) {
+      context.missing(_timeMeta);
+    }
+    if (data.containsKey('roll')) {
+      context.handle(
+          _rollMeta, roll.isAcceptableOrUnknown(data['roll']!, _rollMeta));
+    } else if (isInserting) {
+      context.missing(_rollMeta);
+    }
+    if (data.containsKey('pitch')) {
+      context.handle(
+          _pitchMeta, pitch.isAcceptableOrUnknown(data['pitch']!, _pitchMeta));
+    } else if (isInserting) {
+      context.missing(_pitchMeta);
+    }
+    if (data.containsKey('yaw')) {
+      context.handle(
+          _yawMeta, yaw.isAcceptableOrUnknown(data['yaw']!, _yawMeta));
+    } else if (isInserting) {
+      context.missing(_yawMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {time};
+  @override
+  RollPitchYawEntityData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RollPitchYawEntityData(
+      time: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}time'])!,
+      roll: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}roll'])!,
+      pitch: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}pitch'])!,
+      yaw: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}yaw'])!,
+    );
+  }
+
+  @override
+  $RollPitchYawEntityTable createAlias(String alias) {
+    return $RollPitchYawEntityTable(attachedDatabase, alias);
+  }
+}
+
+class RollPitchYawEntityData extends DataClass
+    implements Insertable<RollPitchYawEntityData> {
+  final DateTime time;
+  final double roll;
+  final double pitch;
+  final double yaw;
+  const RollPitchYawEntityData(
+      {required this.time,
+      required this.roll,
+      required this.pitch,
+      required this.yaw});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['time'] = Variable<DateTime>(time);
+    map['roll'] = Variable<double>(roll);
+    map['pitch'] = Variable<double>(pitch);
+    map['yaw'] = Variable<double>(yaw);
+    return map;
+  }
+
+  RollPitchYawEntityCompanion toCompanion(bool nullToAbsent) {
+    return RollPitchYawEntityCompanion(
+      time: Value(time),
+      roll: Value(roll),
+      pitch: Value(pitch),
+      yaw: Value(yaw),
+    );
+  }
+
+  factory RollPitchYawEntityData.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RollPitchYawEntityData(
+      time: serializer.fromJson<DateTime>(json['time']),
+      roll: serializer.fromJson<double>(json['roll']),
+      pitch: serializer.fromJson<double>(json['pitch']),
+      yaw: serializer.fromJson<double>(json['yaw']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'time': serializer.toJson<DateTime>(time),
+      'roll': serializer.toJson<double>(roll),
+      'pitch': serializer.toJson<double>(pitch),
+      'yaw': serializer.toJson<double>(yaw),
+    };
+  }
+
+  RollPitchYawEntityData copyWith(
+          {DateTime? time, double? roll, double? pitch, double? yaw}) =>
+      RollPitchYawEntityData(
+        time: time ?? this.time,
+        roll: roll ?? this.roll,
+        pitch: pitch ?? this.pitch,
+        yaw: yaw ?? this.yaw,
+      );
+  RollPitchYawEntityData copyWithCompanion(RollPitchYawEntityCompanion data) {
+    return RollPitchYawEntityData(
+      time: data.time.present ? data.time.value : this.time,
+      roll: data.roll.present ? data.roll.value : this.roll,
+      pitch: data.pitch.present ? data.pitch.value : this.pitch,
+      yaw: data.yaw.present ? data.yaw.value : this.yaw,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RollPitchYawEntityData(')
+          ..write('time: $time, ')
+          ..write('roll: $roll, ')
+          ..write('pitch: $pitch, ')
+          ..write('yaw: $yaw')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(time, roll, pitch, yaw);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RollPitchYawEntityData &&
+          other.time == this.time &&
+          other.roll == this.roll &&
+          other.pitch == this.pitch &&
+          other.yaw == this.yaw);
+}
+
+class RollPitchYawEntityCompanion
+    extends UpdateCompanion<RollPitchYawEntityData> {
+  final Value<DateTime> time;
+  final Value<double> roll;
+  final Value<double> pitch;
+  final Value<double> yaw;
+  final Value<int> rowid;
+  const RollPitchYawEntityCompanion({
+    this.time = const Value.absent(),
+    this.roll = const Value.absent(),
+    this.pitch = const Value.absent(),
+    this.yaw = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RollPitchYawEntityCompanion.insert({
+    required DateTime time,
+    required double roll,
+    required double pitch,
+    required double yaw,
+    this.rowid = const Value.absent(),
+  })  : time = Value(time),
+        roll = Value(roll),
+        pitch = Value(pitch),
+        yaw = Value(yaw);
+  static Insertable<RollPitchYawEntityData> custom({
+    Expression<DateTime>? time,
+    Expression<double>? roll,
+    Expression<double>? pitch,
+    Expression<double>? yaw,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (time != null) 'time': time,
+      if (roll != null) 'roll': roll,
+      if (pitch != null) 'pitch': pitch,
+      if (yaw != null) 'yaw': yaw,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RollPitchYawEntityCompanion copyWith(
+      {Value<DateTime>? time,
+      Value<double>? roll,
+      Value<double>? pitch,
+      Value<double>? yaw,
+      Value<int>? rowid}) {
+    return RollPitchYawEntityCompanion(
+      time: time ?? this.time,
+      roll: roll ?? this.roll,
+      pitch: pitch ?? this.pitch,
+      yaw: yaw ?? this.yaw,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (time.present) {
+      map['time'] = Variable<DateTime>(time.value);
+    }
+    if (roll.present) {
+      map['roll'] = Variable<double>(roll.value);
+    }
+    if (pitch.present) {
+      map['pitch'] = Variable<double>(pitch.value);
+    }
+    if (yaw.present) {
+      map['yaw'] = Variable<double>(yaw.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RollPitchYawEntityCompanion(')
+          ..write('time: $time, ')
+          ..write('roll: $roll, ')
+          ..write('pitch: $pitch, ')
+          ..write('yaw: $yaw, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TimestampEntityTable extends TimestampEntity
+    with TableInfo<$TimestampEntityTable, TimestampEntityData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TimestampEntityTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _timeMeta = const VerificationMeta('time');
+  @override
+  late final GeneratedColumn<DateTime> time = GeneratedColumn<DateTime>(
+      'time', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _timeValueMeta =
+      const VerificationMeta('timeValue');
+  @override
+  late final GeneratedColumn<DateTime> timeValue = GeneratedColumn<DateTime>(
+      'time_value', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [time, timeValue];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'timestamp_entity';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<TimestampEntityData> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('time')) {
+      context.handle(
+          _timeMeta, time.isAcceptableOrUnknown(data['time']!, _timeMeta));
+    } else if (isInserting) {
+      context.missing(_timeMeta);
+    }
+    if (data.containsKey('time_value')) {
+      context.handle(_timeValueMeta,
+          timeValue.isAcceptableOrUnknown(data['time_value']!, _timeValueMeta));
+    } else if (isInserting) {
+      context.missing(_timeValueMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {time};
+  @override
+  TimestampEntityData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TimestampEntityData(
+      time: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}time'])!,
+      timeValue: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}time_value'])!,
+    );
+  }
+
+  @override
+  $TimestampEntityTable createAlias(String alias) {
+    return $TimestampEntityTable(attachedDatabase, alias);
+  }
+}
+
+class TimestampEntityData extends DataClass
+    implements Insertable<TimestampEntityData> {
+  final DateTime time;
+  final DateTime timeValue;
+  const TimestampEntityData({required this.time, required this.timeValue});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['time'] = Variable<DateTime>(time);
+    map['time_value'] = Variable<DateTime>(timeValue);
+    return map;
+  }
+
+  TimestampEntityCompanion toCompanion(bool nullToAbsent) {
+    return TimestampEntityCompanion(
+      time: Value(time),
+      timeValue: Value(timeValue),
+    );
+  }
+
+  factory TimestampEntityData.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TimestampEntityData(
+      time: serializer.fromJson<DateTime>(json['time']),
+      timeValue: serializer.fromJson<DateTime>(json['timeValue']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'time': serializer.toJson<DateTime>(time),
+      'timeValue': serializer.toJson<DateTime>(timeValue),
+    };
+  }
+
+  TimestampEntityData copyWith({DateTime? time, DateTime? timeValue}) =>
+      TimestampEntityData(
+        time: time ?? this.time,
+        timeValue: timeValue ?? this.timeValue,
+      );
+  TimestampEntityData copyWithCompanion(TimestampEntityCompanion data) {
+    return TimestampEntityData(
+      time: data.time.present ? data.time.value : this.time,
+      timeValue: data.timeValue.present ? data.timeValue.value : this.timeValue,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TimestampEntityData(')
+          ..write('time: $time, ')
+          ..write('timeValue: $timeValue')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(time, timeValue);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TimestampEntityData &&
+          other.time == this.time &&
+          other.timeValue == this.timeValue);
+}
+
+class TimestampEntityCompanion extends UpdateCompanion<TimestampEntityData> {
+  final Value<DateTime> time;
+  final Value<DateTime> timeValue;
+  final Value<int> rowid;
+  const TimestampEntityCompanion({
+    this.time = const Value.absent(),
+    this.timeValue = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TimestampEntityCompanion.insert({
+    required DateTime time,
+    required DateTime timeValue,
+    this.rowid = const Value.absent(),
+  })  : time = Value(time),
+        timeValue = Value(timeValue);
+  static Insertable<TimestampEntityData> custom({
+    Expression<DateTime>? time,
+    Expression<DateTime>? timeValue,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (time != null) 'time': time,
+      if (timeValue != null) 'time_value': timeValue,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TimestampEntityCompanion copyWith(
+      {Value<DateTime>? time, Value<DateTime>? timeValue, Value<int>? rowid}) {
+    return TimestampEntityCompanion(
+      time: time ?? this.time,
+      timeValue: timeValue ?? this.timeValue,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (time.present) {
+      map['time'] = Variable<DateTime>(time.value);
+    }
+    if (timeValue.present) {
+      map['time_value'] = Variable<DateTime>(timeValue.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TimestampEntityCompanion(')
+          ..write('time: $time, ')
+          ..write('timeValue: $timeValue, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+abstract class _$AppDatabase extends GeneratedDatabase {
+  _$AppDatabase(QueryExecutor e) : super(e);
+  $AppDatabaseManager get managers => $AppDatabaseManager(this);
+  late final $AccelEntityTable accelEntity = $AccelEntityTable(this);
+  late final $BatteryInfoEntityTable batteryInfoEntity =
+      $BatteryInfoEntityTable(this);
+  late final $DeviceInfoEntityTable deviceInfoEntity =
+      $DeviceInfoEntityTable(this);
+  late final $ErrorCodeEntityTable errorCodeEntity =
+      $ErrorCodeEntityTable(this);
+  late final $GyrosEntityTable gyrosEntity = $GyrosEntityTable(this);
+  late final $MagneticEntityTable magneticEntity = $MagneticEntityTable(this);
+  late final $RollPitchYawEntityTable rollPitchYawEntity =
+      $RollPitchYawEntityTable(this);
+  late final $TimestampEntityTable timestampEntity =
+      $TimestampEntityTable(this);
+  @override
+  Iterable<TableInfo<Table, Object?>> get allTables =>
+      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  @override
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+        accelEntity,
+        batteryInfoEntity,
+        deviceInfoEntity,
+        errorCodeEntity,
+        gyrosEntity,
+        magneticEntity,
+        rollPitchYawEntity,
+        timestampEntity
+      ];
+}
+
+typedef $$AccelEntityTableCreateCompanionBuilder = AccelEntityCompanion
+    Function({
+  required DateTime time,
+  required int x,
+  required int y,
+  required int z,
+  Value<int> rowid,
+});
+typedef $$AccelEntityTableUpdateCompanionBuilder = AccelEntityCompanion
+    Function({
+  Value<DateTime> time,
+  Value<int> x,
+  Value<int> y,
+  Value<int> z,
+  Value<int> rowid,
+});
+
+class $$AccelEntityTableFilterComposer
+    extends Composer<_$AppDatabase, $AccelEntityTable> {
+  $$AccelEntityTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get x => $composableBuilder(
+      column: $table.x, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get y => $composableBuilder(
+      column: $table.y, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get z => $composableBuilder(
+      column: $table.z, builder: (column) => ColumnFilters(column));
+}
+
+class $$AccelEntityTableOrderingComposer
+    extends Composer<_$AppDatabase, $AccelEntityTable> {
+  $$AccelEntityTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get x => $composableBuilder(
+      column: $table.x, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get y => $composableBuilder(
+      column: $table.y, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get z => $composableBuilder(
+      column: $table.z, builder: (column) => ColumnOrderings(column));
+}
+
+class $$AccelEntityTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AccelEntityTable> {
+  $$AccelEntityTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<DateTime> get time =>
+      $composableBuilder(column: $table.time, builder: (column) => column);
+
+  GeneratedColumn<int> get x =>
+      $composableBuilder(column: $table.x, builder: (column) => column);
+
+  GeneratedColumn<int> get y =>
+      $composableBuilder(column: $table.y, builder: (column) => column);
+
+  GeneratedColumn<int> get z =>
+      $composableBuilder(column: $table.z, builder: (column) => column);
+}
+
+class $$AccelEntityTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $AccelEntityTable,
+    AccelEntityData,
+    $$AccelEntityTableFilterComposer,
+    $$AccelEntityTableOrderingComposer,
+    $$AccelEntityTableAnnotationComposer,
+    $$AccelEntityTableCreateCompanionBuilder,
+    $$AccelEntityTableUpdateCompanionBuilder,
+    (
+      AccelEntityData,
+      BaseReferences<_$AppDatabase, $AccelEntityTable, AccelEntityData>
+    ),
+    AccelEntityData,
+    PrefetchHooks Function()> {
+  $$AccelEntityTableTableManager(_$AppDatabase db, $AccelEntityTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AccelEntityTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AccelEntityTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AccelEntityTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<DateTime> time = const Value.absent(),
+            Value<int> x = const Value.absent(),
+            Value<int> y = const Value.absent(),
+            Value<int> z = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              AccelEntityCompanion(
+            time: time,
+            x: x,
+            y: y,
+            z: z,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required DateTime time,
+            required int x,
+            required int y,
+            required int z,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              AccelEntityCompanion.insert(
+            time: time,
+            x: x,
+            y: y,
+            z: z,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$AccelEntityTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $AccelEntityTable,
+    AccelEntityData,
+    $$AccelEntityTableFilterComposer,
+    $$AccelEntityTableOrderingComposer,
+    $$AccelEntityTableAnnotationComposer,
+    $$AccelEntityTableCreateCompanionBuilder,
+    $$AccelEntityTableUpdateCompanionBuilder,
+    (
+      AccelEntityData,
+      BaseReferences<_$AppDatabase, $AccelEntityTable, AccelEntityData>
+    ),
+    AccelEntityData,
+    PrefetchHooks Function()>;
+typedef $$BatteryInfoEntityTableCreateCompanionBuilder
+    = BatteryInfoEntityCompanion Function({
+  required DateTime time,
+  required int level,
+  required bool isCharging,
+  required double voltage,
+  Value<int> rowid,
+});
+typedef $$BatteryInfoEntityTableUpdateCompanionBuilder
+    = BatteryInfoEntityCompanion Function({
+  Value<DateTime> time,
+  Value<int> level,
+  Value<bool> isCharging,
+  Value<double> voltage,
+  Value<int> rowid,
+});
+
+class $$BatteryInfoEntityTableFilterComposer
+    extends Composer<_$AppDatabase, $BatteryInfoEntityTable> {
+  $$BatteryInfoEntityTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get level => $composableBuilder(
+      column: $table.level, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get isCharging => $composableBuilder(
+      column: $table.isCharging, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get voltage => $composableBuilder(
+      column: $table.voltage, builder: (column) => ColumnFilters(column));
+}
+
+class $$BatteryInfoEntityTableOrderingComposer
+    extends Composer<_$AppDatabase, $BatteryInfoEntityTable> {
+  $$BatteryInfoEntityTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get level => $composableBuilder(
+      column: $table.level, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get isCharging => $composableBuilder(
+      column: $table.isCharging, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get voltage => $composableBuilder(
+      column: $table.voltage, builder: (column) => ColumnOrderings(column));
+}
+
+class $$BatteryInfoEntityTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BatteryInfoEntityTable> {
+  $$BatteryInfoEntityTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<DateTime> get time =>
+      $composableBuilder(column: $table.time, builder: (column) => column);
+
+  GeneratedColumn<int> get level =>
+      $composableBuilder(column: $table.level, builder: (column) => column);
+
+  GeneratedColumn<bool> get isCharging => $composableBuilder(
+      column: $table.isCharging, builder: (column) => column);
+
+  GeneratedColumn<double> get voltage =>
+      $composableBuilder(column: $table.voltage, builder: (column) => column);
+}
+
+class $$BatteryInfoEntityTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $BatteryInfoEntityTable,
+    BatteryInfoEntityData,
+    $$BatteryInfoEntityTableFilterComposer,
+    $$BatteryInfoEntityTableOrderingComposer,
+    $$BatteryInfoEntityTableAnnotationComposer,
+    $$BatteryInfoEntityTableCreateCompanionBuilder,
+    $$BatteryInfoEntityTableUpdateCompanionBuilder,
+    (
+      BatteryInfoEntityData,
+      BaseReferences<_$AppDatabase, $BatteryInfoEntityTable,
+          BatteryInfoEntityData>
+    ),
+    BatteryInfoEntityData,
+    PrefetchHooks Function()> {
+  $$BatteryInfoEntityTableTableManager(
+      _$AppDatabase db, $BatteryInfoEntityTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BatteryInfoEntityTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BatteryInfoEntityTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BatteryInfoEntityTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<DateTime> time = const Value.absent(),
+            Value<int> level = const Value.absent(),
+            Value<bool> isCharging = const Value.absent(),
+            Value<double> voltage = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              BatteryInfoEntityCompanion(
+            time: time,
+            level: level,
+            isCharging: isCharging,
+            voltage: voltage,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required DateTime time,
+            required int level,
+            required bool isCharging,
+            required double voltage,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              BatteryInfoEntityCompanion.insert(
+            time: time,
+            level: level,
+            isCharging: isCharging,
+            voltage: voltage,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$BatteryInfoEntityTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $BatteryInfoEntityTable,
+    BatteryInfoEntityData,
+    $$BatteryInfoEntityTableFilterComposer,
+    $$BatteryInfoEntityTableOrderingComposer,
+    $$BatteryInfoEntityTableAnnotationComposer,
+    $$BatteryInfoEntityTableCreateCompanionBuilder,
+    $$BatteryInfoEntityTableUpdateCompanionBuilder,
+    (
+      BatteryInfoEntityData,
+      BaseReferences<_$AppDatabase, $BatteryInfoEntityTable,
+          BatteryInfoEntityData>
+    ),
+    BatteryInfoEntityData,
+    PrefetchHooks Function()>;
+typedef $$DeviceInfoEntityTableCreateCompanionBuilder
+    = DeviceInfoEntityCompanion Function({
+  required DateTime time,
+  required String deviceName,
+  required String deviceAddress,
+  required String hwVersion,
+  required String fwVersion,
+  Value<int> rowid,
+});
+typedef $$DeviceInfoEntityTableUpdateCompanionBuilder
+    = DeviceInfoEntityCompanion Function({
+  Value<DateTime> time,
+  Value<String> deviceName,
+  Value<String> deviceAddress,
+  Value<String> hwVersion,
+  Value<String> fwVersion,
+  Value<int> rowid,
+});
+
+class $$DeviceInfoEntityTableFilterComposer
+    extends Composer<_$AppDatabase, $DeviceInfoEntityTable> {
+  $$DeviceInfoEntityTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get deviceName => $composableBuilder(
+      column: $table.deviceName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get hwVersion => $composableBuilder(
+      column: $table.hwVersion, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get fwVersion => $composableBuilder(
+      column: $table.fwVersion, builder: (column) => ColumnFilters(column));
+}
+
+class $$DeviceInfoEntityTableOrderingComposer
+    extends Composer<_$AppDatabase, $DeviceInfoEntityTable> {
+  $$DeviceInfoEntityTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get deviceName => $composableBuilder(
+      column: $table.deviceName, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get hwVersion => $composableBuilder(
+      column: $table.hwVersion, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get fwVersion => $composableBuilder(
+      column: $table.fwVersion, builder: (column) => ColumnOrderings(column));
+}
+
+class $$DeviceInfoEntityTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DeviceInfoEntityTable> {
+  $$DeviceInfoEntityTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<DateTime> get time =>
+      $composableBuilder(column: $table.time, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceName => $composableBuilder(
+      column: $table.deviceName, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => column);
+
+  GeneratedColumn<String> get hwVersion =>
+      $composableBuilder(column: $table.hwVersion, builder: (column) => column);
+
+  GeneratedColumn<String> get fwVersion =>
+      $composableBuilder(column: $table.fwVersion, builder: (column) => column);
+}
+
+class $$DeviceInfoEntityTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $DeviceInfoEntityTable,
+    DeviceInfoEntityData,
+    $$DeviceInfoEntityTableFilterComposer,
+    $$DeviceInfoEntityTableOrderingComposer,
+    $$DeviceInfoEntityTableAnnotationComposer,
+    $$DeviceInfoEntityTableCreateCompanionBuilder,
+    $$DeviceInfoEntityTableUpdateCompanionBuilder,
+    (
+      DeviceInfoEntityData,
+      BaseReferences<_$AppDatabase, $DeviceInfoEntityTable,
+          DeviceInfoEntityData>
+    ),
+    DeviceInfoEntityData,
+    PrefetchHooks Function()> {
+  $$DeviceInfoEntityTableTableManager(
+      _$AppDatabase db, $DeviceInfoEntityTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DeviceInfoEntityTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DeviceInfoEntityTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DeviceInfoEntityTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<DateTime> time = const Value.absent(),
+            Value<String> deviceName = const Value.absent(),
+            Value<String> deviceAddress = const Value.absent(),
+            Value<String> hwVersion = const Value.absent(),
+            Value<String> fwVersion = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              DeviceInfoEntityCompanion(
+            time: time,
+            deviceName: deviceName,
+            deviceAddress: deviceAddress,
+            hwVersion: hwVersion,
+            fwVersion: fwVersion,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required DateTime time,
+            required String deviceName,
+            required String deviceAddress,
+            required String hwVersion,
+            required String fwVersion,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              DeviceInfoEntityCompanion.insert(
+            time: time,
+            deviceName: deviceName,
+            deviceAddress: deviceAddress,
+            hwVersion: hwVersion,
+            fwVersion: fwVersion,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$DeviceInfoEntityTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $DeviceInfoEntityTable,
+    DeviceInfoEntityData,
+    $$DeviceInfoEntityTableFilterComposer,
+    $$DeviceInfoEntityTableOrderingComposer,
+    $$DeviceInfoEntityTableAnnotationComposer,
+    $$DeviceInfoEntityTableCreateCompanionBuilder,
+    $$DeviceInfoEntityTableUpdateCompanionBuilder,
+    (
+      DeviceInfoEntityData,
+      BaseReferences<_$AppDatabase, $DeviceInfoEntityTable,
+          DeviceInfoEntityData>
+    ),
+    DeviceInfoEntityData,
+    PrefetchHooks Function()>;
+typedef $$ErrorCodeEntityTableCreateCompanionBuilder = ErrorCodeEntityCompanion
+    Function({
+  required DateTime time,
+  required int imuSensor,
+  required int magSensor,
+  required int batteryMonitor,
+  Value<int> rowid,
+});
+typedef $$ErrorCodeEntityTableUpdateCompanionBuilder = ErrorCodeEntityCompanion
+    Function({
+  Value<DateTime> time,
+  Value<int> imuSensor,
+  Value<int> magSensor,
+  Value<int> batteryMonitor,
+  Value<int> rowid,
+});
+
+class $$ErrorCodeEntityTableFilterComposer
+    extends Composer<_$AppDatabase, $ErrorCodeEntityTable> {
+  $$ErrorCodeEntityTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get imuSensor => $composableBuilder(
+      column: $table.imuSensor, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get magSensor => $composableBuilder(
+      column: $table.magSensor, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get batteryMonitor => $composableBuilder(
+      column: $table.batteryMonitor,
+      builder: (column) => ColumnFilters(column));
+}
+
+class $$ErrorCodeEntityTableOrderingComposer
+    extends Composer<_$AppDatabase, $ErrorCodeEntityTable> {
+  $$ErrorCodeEntityTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get imuSensor => $composableBuilder(
+      column: $table.imuSensor, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get magSensor => $composableBuilder(
+      column: $table.magSensor, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get batteryMonitor => $composableBuilder(
+      column: $table.batteryMonitor,
+      builder: (column) => ColumnOrderings(column));
+}
+
+class $$ErrorCodeEntityTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ErrorCodeEntityTable> {
+  $$ErrorCodeEntityTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<DateTime> get time =>
+      $composableBuilder(column: $table.time, builder: (column) => column);
+
+  GeneratedColumn<int> get imuSensor =>
+      $composableBuilder(column: $table.imuSensor, builder: (column) => column);
+
+  GeneratedColumn<int> get magSensor =>
+      $composableBuilder(column: $table.magSensor, builder: (column) => column);
+
+  GeneratedColumn<int> get batteryMonitor => $composableBuilder(
+      column: $table.batteryMonitor, builder: (column) => column);
+}
+
+class $$ErrorCodeEntityTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $ErrorCodeEntityTable,
+    ErrorCodeEntityData,
+    $$ErrorCodeEntityTableFilterComposer,
+    $$ErrorCodeEntityTableOrderingComposer,
+    $$ErrorCodeEntityTableAnnotationComposer,
+    $$ErrorCodeEntityTableCreateCompanionBuilder,
+    $$ErrorCodeEntityTableUpdateCompanionBuilder,
+    (
+      ErrorCodeEntityData,
+      BaseReferences<_$AppDatabase, $ErrorCodeEntityTable, ErrorCodeEntityData>
+    ),
+    ErrorCodeEntityData,
+    PrefetchHooks Function()> {
+  $$ErrorCodeEntityTableTableManager(
+      _$AppDatabase db, $ErrorCodeEntityTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ErrorCodeEntityTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ErrorCodeEntityTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ErrorCodeEntityTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<DateTime> time = const Value.absent(),
+            Value<int> imuSensor = const Value.absent(),
+            Value<int> magSensor = const Value.absent(),
+            Value<int> batteryMonitor = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              ErrorCodeEntityCompanion(
+            time: time,
+            imuSensor: imuSensor,
+            magSensor: magSensor,
+            batteryMonitor: batteryMonitor,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required DateTime time,
+            required int imuSensor,
+            required int magSensor,
+            required int batteryMonitor,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              ErrorCodeEntityCompanion.insert(
+            time: time,
+            imuSensor: imuSensor,
+            magSensor: magSensor,
+            batteryMonitor: batteryMonitor,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$ErrorCodeEntityTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $ErrorCodeEntityTable,
+    ErrorCodeEntityData,
+    $$ErrorCodeEntityTableFilterComposer,
+    $$ErrorCodeEntityTableOrderingComposer,
+    $$ErrorCodeEntityTableAnnotationComposer,
+    $$ErrorCodeEntityTableCreateCompanionBuilder,
+    $$ErrorCodeEntityTableUpdateCompanionBuilder,
+    (
+      ErrorCodeEntityData,
+      BaseReferences<_$AppDatabase, $ErrorCodeEntityTable, ErrorCodeEntityData>
+    ),
+    ErrorCodeEntityData,
+    PrefetchHooks Function()>;
+typedef $$GyrosEntityTableCreateCompanionBuilder = GyrosEntityCompanion
+    Function({
+  required DateTime time,
+  required int x,
+  required int y,
+  required int z,
+  Value<int> rowid,
+});
+typedef $$GyrosEntityTableUpdateCompanionBuilder = GyrosEntityCompanion
+    Function({
+  Value<DateTime> time,
+  Value<int> x,
+  Value<int> y,
+  Value<int> z,
+  Value<int> rowid,
+});
+
+class $$GyrosEntityTableFilterComposer
+    extends Composer<_$AppDatabase, $GyrosEntityTable> {
+  $$GyrosEntityTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get x => $composableBuilder(
+      column: $table.x, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get y => $composableBuilder(
+      column: $table.y, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get z => $composableBuilder(
+      column: $table.z, builder: (column) => ColumnFilters(column));
+}
+
+class $$GyrosEntityTableOrderingComposer
+    extends Composer<_$AppDatabase, $GyrosEntityTable> {
+  $$GyrosEntityTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get x => $composableBuilder(
+      column: $table.x, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get y => $composableBuilder(
+      column: $table.y, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get z => $composableBuilder(
+      column: $table.z, builder: (column) => ColumnOrderings(column));
+}
+
+class $$GyrosEntityTableAnnotationComposer
+    extends Composer<_$AppDatabase, $GyrosEntityTable> {
+  $$GyrosEntityTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<DateTime> get time =>
+      $composableBuilder(column: $table.time, builder: (column) => column);
+
+  GeneratedColumn<int> get x =>
+      $composableBuilder(column: $table.x, builder: (column) => column);
+
+  GeneratedColumn<int> get y =>
+      $composableBuilder(column: $table.y, builder: (column) => column);
+
+  GeneratedColumn<int> get z =>
+      $composableBuilder(column: $table.z, builder: (column) => column);
+}
+
+class $$GyrosEntityTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $GyrosEntityTable,
+    GyrosEntityData,
+    $$GyrosEntityTableFilterComposer,
+    $$GyrosEntityTableOrderingComposer,
+    $$GyrosEntityTableAnnotationComposer,
+    $$GyrosEntityTableCreateCompanionBuilder,
+    $$GyrosEntityTableUpdateCompanionBuilder,
+    (
+      GyrosEntityData,
+      BaseReferences<_$AppDatabase, $GyrosEntityTable, GyrosEntityData>
+    ),
+    GyrosEntityData,
+    PrefetchHooks Function()> {
+  $$GyrosEntityTableTableManager(_$AppDatabase db, $GyrosEntityTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$GyrosEntityTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$GyrosEntityTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$GyrosEntityTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<DateTime> time = const Value.absent(),
+            Value<int> x = const Value.absent(),
+            Value<int> y = const Value.absent(),
+            Value<int> z = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              GyrosEntityCompanion(
+            time: time,
+            x: x,
+            y: y,
+            z: z,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required DateTime time,
+            required int x,
+            required int y,
+            required int z,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              GyrosEntityCompanion.insert(
+            time: time,
+            x: x,
+            y: y,
+            z: z,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$GyrosEntityTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $GyrosEntityTable,
+    GyrosEntityData,
+    $$GyrosEntityTableFilterComposer,
+    $$GyrosEntityTableOrderingComposer,
+    $$GyrosEntityTableAnnotationComposer,
+    $$GyrosEntityTableCreateCompanionBuilder,
+    $$GyrosEntityTableUpdateCompanionBuilder,
+    (
+      GyrosEntityData,
+      BaseReferences<_$AppDatabase, $GyrosEntityTable, GyrosEntityData>
+    ),
+    GyrosEntityData,
+    PrefetchHooks Function()>;
+typedef $$MagneticEntityTableCreateCompanionBuilder = MagneticEntityCompanion
+    Function({
+  required DateTime time,
+  required int x,
+  required int y,
+  required int z,
+  Value<int> rowid,
+});
+typedef $$MagneticEntityTableUpdateCompanionBuilder = MagneticEntityCompanion
+    Function({
+  Value<DateTime> time,
+  Value<int> x,
+  Value<int> y,
+  Value<int> z,
+  Value<int> rowid,
+});
+
+class $$MagneticEntityTableFilterComposer
+    extends Composer<_$AppDatabase, $MagneticEntityTable> {
+  $$MagneticEntityTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get x => $composableBuilder(
+      column: $table.x, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get y => $composableBuilder(
+      column: $table.y, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get z => $composableBuilder(
+      column: $table.z, builder: (column) => ColumnFilters(column));
+}
+
+class $$MagneticEntityTableOrderingComposer
+    extends Composer<_$AppDatabase, $MagneticEntityTable> {
+  $$MagneticEntityTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get x => $composableBuilder(
+      column: $table.x, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get y => $composableBuilder(
+      column: $table.y, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get z => $composableBuilder(
+      column: $table.z, builder: (column) => ColumnOrderings(column));
+}
+
+class $$MagneticEntityTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MagneticEntityTable> {
+  $$MagneticEntityTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<DateTime> get time =>
+      $composableBuilder(column: $table.time, builder: (column) => column);
+
+  GeneratedColumn<int> get x =>
+      $composableBuilder(column: $table.x, builder: (column) => column);
+
+  GeneratedColumn<int> get y =>
+      $composableBuilder(column: $table.y, builder: (column) => column);
+
+  GeneratedColumn<int> get z =>
+      $composableBuilder(column: $table.z, builder: (column) => column);
+}
+
+class $$MagneticEntityTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $MagneticEntityTable,
+    MagneticEntityData,
+    $$MagneticEntityTableFilterComposer,
+    $$MagneticEntityTableOrderingComposer,
+    $$MagneticEntityTableAnnotationComposer,
+    $$MagneticEntityTableCreateCompanionBuilder,
+    $$MagneticEntityTableUpdateCompanionBuilder,
+    (
+      MagneticEntityData,
+      BaseReferences<_$AppDatabase, $MagneticEntityTable, MagneticEntityData>
+    ),
+    MagneticEntityData,
+    PrefetchHooks Function()> {
+  $$MagneticEntityTableTableManager(
+      _$AppDatabase db, $MagneticEntityTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MagneticEntityTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MagneticEntityTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MagneticEntityTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<DateTime> time = const Value.absent(),
+            Value<int> x = const Value.absent(),
+            Value<int> y = const Value.absent(),
+            Value<int> z = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              MagneticEntityCompanion(
+            time: time,
+            x: x,
+            y: y,
+            z: z,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required DateTime time,
+            required int x,
+            required int y,
+            required int z,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              MagneticEntityCompanion.insert(
+            time: time,
+            x: x,
+            y: y,
+            z: z,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$MagneticEntityTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $MagneticEntityTable,
+    MagneticEntityData,
+    $$MagneticEntityTableFilterComposer,
+    $$MagneticEntityTableOrderingComposer,
+    $$MagneticEntityTableAnnotationComposer,
+    $$MagneticEntityTableCreateCompanionBuilder,
+    $$MagneticEntityTableUpdateCompanionBuilder,
+    (
+      MagneticEntityData,
+      BaseReferences<_$AppDatabase, $MagneticEntityTable, MagneticEntityData>
+    ),
+    MagneticEntityData,
+    PrefetchHooks Function()>;
+typedef $$RollPitchYawEntityTableCreateCompanionBuilder
+    = RollPitchYawEntityCompanion Function({
+  required DateTime time,
+  required double roll,
+  required double pitch,
+  required double yaw,
+  Value<int> rowid,
+});
+typedef $$RollPitchYawEntityTableUpdateCompanionBuilder
+    = RollPitchYawEntityCompanion Function({
+  Value<DateTime> time,
+  Value<double> roll,
+  Value<double> pitch,
+  Value<double> yaw,
+  Value<int> rowid,
+});
+
+class $$RollPitchYawEntityTableFilterComposer
+    extends Composer<_$AppDatabase, $RollPitchYawEntityTable> {
+  $$RollPitchYawEntityTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get roll => $composableBuilder(
+      column: $table.roll, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get pitch => $composableBuilder(
+      column: $table.pitch, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get yaw => $composableBuilder(
+      column: $table.yaw, builder: (column) => ColumnFilters(column));
+}
+
+class $$RollPitchYawEntityTableOrderingComposer
+    extends Composer<_$AppDatabase, $RollPitchYawEntityTable> {
+  $$RollPitchYawEntityTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get roll => $composableBuilder(
+      column: $table.roll, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get pitch => $composableBuilder(
+      column: $table.pitch, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get yaw => $composableBuilder(
+      column: $table.yaw, builder: (column) => ColumnOrderings(column));
+}
+
+class $$RollPitchYawEntityTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RollPitchYawEntityTable> {
+  $$RollPitchYawEntityTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<DateTime> get time =>
+      $composableBuilder(column: $table.time, builder: (column) => column);
+
+  GeneratedColumn<double> get roll =>
+      $composableBuilder(column: $table.roll, builder: (column) => column);
+
+  GeneratedColumn<double> get pitch =>
+      $composableBuilder(column: $table.pitch, builder: (column) => column);
+
+  GeneratedColumn<double> get yaw =>
+      $composableBuilder(column: $table.yaw, builder: (column) => column);
+}
+
+class $$RollPitchYawEntityTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $RollPitchYawEntityTable,
+    RollPitchYawEntityData,
+    $$RollPitchYawEntityTableFilterComposer,
+    $$RollPitchYawEntityTableOrderingComposer,
+    $$RollPitchYawEntityTableAnnotationComposer,
+    $$RollPitchYawEntityTableCreateCompanionBuilder,
+    $$RollPitchYawEntityTableUpdateCompanionBuilder,
+    (
+      RollPitchYawEntityData,
+      BaseReferences<_$AppDatabase, $RollPitchYawEntityTable,
+          RollPitchYawEntityData>
+    ),
+    RollPitchYawEntityData,
+    PrefetchHooks Function()> {
+  $$RollPitchYawEntityTableTableManager(
+      _$AppDatabase db, $RollPitchYawEntityTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RollPitchYawEntityTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RollPitchYawEntityTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RollPitchYawEntityTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<DateTime> time = const Value.absent(),
+            Value<double> roll = const Value.absent(),
+            Value<double> pitch = const Value.absent(),
+            Value<double> yaw = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              RollPitchYawEntityCompanion(
+            time: time,
+            roll: roll,
+            pitch: pitch,
+            yaw: yaw,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required DateTime time,
+            required double roll,
+            required double pitch,
+            required double yaw,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              RollPitchYawEntityCompanion.insert(
+            time: time,
+            roll: roll,
+            pitch: pitch,
+            yaw: yaw,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$RollPitchYawEntityTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $RollPitchYawEntityTable,
+    RollPitchYawEntityData,
+    $$RollPitchYawEntityTableFilterComposer,
+    $$RollPitchYawEntityTableOrderingComposer,
+    $$RollPitchYawEntityTableAnnotationComposer,
+    $$RollPitchYawEntityTableCreateCompanionBuilder,
+    $$RollPitchYawEntityTableUpdateCompanionBuilder,
+    (
+      RollPitchYawEntityData,
+      BaseReferences<_$AppDatabase, $RollPitchYawEntityTable,
+          RollPitchYawEntityData>
+    ),
+    RollPitchYawEntityData,
+    PrefetchHooks Function()>;
+typedef $$TimestampEntityTableCreateCompanionBuilder = TimestampEntityCompanion
+    Function({
+  required DateTime time,
+  required DateTime timeValue,
+  Value<int> rowid,
+});
+typedef $$TimestampEntityTableUpdateCompanionBuilder = TimestampEntityCompanion
+    Function({
+  Value<DateTime> time,
+  Value<DateTime> timeValue,
+  Value<int> rowid,
+});
+
+class $$TimestampEntityTableFilterComposer
+    extends Composer<_$AppDatabase, $TimestampEntityTable> {
+  $$TimestampEntityTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get timeValue => $composableBuilder(
+      column: $table.timeValue, builder: (column) => ColumnFilters(column));
+}
+
+class $$TimestampEntityTableOrderingComposer
+    extends Composer<_$AppDatabase, $TimestampEntityTable> {
+  $$TimestampEntityTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get timeValue => $composableBuilder(
+      column: $table.timeValue, builder: (column) => ColumnOrderings(column));
+}
+
+class $$TimestampEntityTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TimestampEntityTable> {
+  $$TimestampEntityTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<DateTime> get time =>
+      $composableBuilder(column: $table.time, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get timeValue =>
+      $composableBuilder(column: $table.timeValue, builder: (column) => column);
+}
+
+class $$TimestampEntityTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $TimestampEntityTable,
+    TimestampEntityData,
+    $$TimestampEntityTableFilterComposer,
+    $$TimestampEntityTableOrderingComposer,
+    $$TimestampEntityTableAnnotationComposer,
+    $$TimestampEntityTableCreateCompanionBuilder,
+    $$TimestampEntityTableUpdateCompanionBuilder,
+    (
+      TimestampEntityData,
+      BaseReferences<_$AppDatabase, $TimestampEntityTable, TimestampEntityData>
+    ),
+    TimestampEntityData,
+    PrefetchHooks Function()> {
+  $$TimestampEntityTableTableManager(
+      _$AppDatabase db, $TimestampEntityTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TimestampEntityTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TimestampEntityTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TimestampEntityTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<DateTime> time = const Value.absent(),
+            Value<DateTime> timeValue = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              TimestampEntityCompanion(
+            time: time,
+            timeValue: timeValue,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required DateTime time,
+            required DateTime timeValue,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              TimestampEntityCompanion.insert(
+            time: time,
+            timeValue: timeValue,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$TimestampEntityTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $TimestampEntityTable,
+    TimestampEntityData,
+    $$TimestampEntityTableFilterComposer,
+    $$TimestampEntityTableOrderingComposer,
+    $$TimestampEntityTableAnnotationComposer,
+    $$TimestampEntityTableCreateCompanionBuilder,
+    $$TimestampEntityTableUpdateCompanionBuilder,
+    (
+      TimestampEntityData,
+      BaseReferences<_$AppDatabase, $TimestampEntityTable, TimestampEntityData>
+    ),
+    TimestampEntityData,
+    PrefetchHooks Function()>;
+
+class $AppDatabaseManager {
+  final _$AppDatabase _db;
+  $AppDatabaseManager(this._db);
+  $$AccelEntityTableTableManager get accelEntity =>
+      $$AccelEntityTableTableManager(_db, _db.accelEntity);
+  $$BatteryInfoEntityTableTableManager get batteryInfoEntity =>
+      $$BatteryInfoEntityTableTableManager(_db, _db.batteryInfoEntity);
+  $$DeviceInfoEntityTableTableManager get deviceInfoEntity =>
+      $$DeviceInfoEntityTableTableManager(_db, _db.deviceInfoEntity);
+  $$ErrorCodeEntityTableTableManager get errorCodeEntity =>
+      $$ErrorCodeEntityTableTableManager(_db, _db.errorCodeEntity);
+  $$GyrosEntityTableTableManager get gyrosEntity =>
+      $$GyrosEntityTableTableManager(_db, _db.gyrosEntity);
+  $$MagneticEntityTableTableManager get magneticEntity =>
+      $$MagneticEntityTableTableManager(_db, _db.magneticEntity);
+  $$RollPitchYawEntityTableTableManager get rollPitchYawEntity =>
+      $$RollPitchYawEntityTableTableManager(_db, _db.rollPitchYawEntity);
+  $$TimestampEntityTableTableManager get timestampEntity =>
+      $$TimestampEntityTableTableManager(_db, _db.timestampEntity);
+}
