@@ -1,10 +1,12 @@
 import 'package:drift/drift.dart';
 
-class AccelEntity extends Table {
+class GyrosEntity extends Table {
   DateTimeColumn get time => dateTime()();
   IntColumn get x => integer()();
   IntColumn get y => integer()();
   IntColumn get z => integer()();
+
+  TextColumn get deviceAddress => text()();
 
   @override
   Set<Column> get primaryKey => {time};

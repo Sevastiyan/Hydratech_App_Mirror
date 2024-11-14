@@ -1,12 +1,13 @@
 import 'dart:async';
 
 import 'package:flex_sense/application/base_bloc/base_cubit.dart';
+import 'package:flex_sense/data/di/service_locator.dart';
+import 'package:flex_sense/data/repository/accel_repo/accel_repo.dart';
+import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo.dart';
 import 'package:flex_sense/plugin/device_core/device_core_plugin.dart';
 import 'package:flex_sense/plugin/device_core/device_event_task.dart';
 import 'package:flex_sense/plugin/device_core/enum/event_enum.dart';
-import 'package:flex_sense/plugin/device_core/models/accel.dart';
 import 'package:flex_sense/plugin/device_core/models/connected_device.dart';
-import 'package:flex_sense/plugin/device_core/models/timestamp.dart';
 import 'package:flex_sense/presentation/screens/device_detail/bloc/device_detail_state.dart';
 
 class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
@@ -54,6 +55,7 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
   }
 
   void _setupDeviceEventListener() async {
+    
     _deviceEventListener?.cancel();
     _deviceEventListener = DeviceCorePlugin.listenEvent().listen((task) {
       if (task.data['address'] != state.device!.address) {
@@ -71,7 +73,7 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
           _updateErrorCode(task);
           break;
         case EventEnum.onBatteryInfoRsp:
-          _updateBatteryInfo(task);
+          // _updateBatteryInfo(task);
           break;
         case EventEnum.onAccNotified:
           _updateAccel(task);
@@ -111,6 +113,7 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
 
   void _updateAccel(DeviceEventTask task) {
     final newAccelList = task.toAccList();
+
     final accList = [...state.accelList, ...newAccelList];
 
     // Ensure the list does not exceed the maximum size
@@ -121,6 +124,10 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
     }
 
     emit(state.copyWith(accelList: accList));
+
+    final newAccelEntities = newAccelList.map((e) => e.toAccelEntityData()).toList();
+
+    serviceLocator.get<AccelRepo>().insertAccelDataList(newAccelEntities);
   }
 
   void _updateGyros(DeviceEventTask task) {
@@ -163,5 +170,8 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
     }
 
     emit(state.copyWith(magneticList: magneticList));
+
+    final newMagneticEntities = newMagneticList.map((e) => e.toMagneticEntityData()).toList();
+    serviceLocator.get<MagneticRepo>().insertMagneticDataList(newMagneticEntities);
   }
 }

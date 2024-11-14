@@ -6,6 +6,8 @@ class ErrorCodeEntity extends Table {
   IntColumn get magSensor => integer()();
   IntColumn get batteryMonitor => integer()();
 
+  TextColumn get deviceAddress => text()();
+
   @override
   Set<Column> get primaryKey => {time};
 }

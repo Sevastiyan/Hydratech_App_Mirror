@@ -68,6 +68,7 @@ dependencies:
   # Local Database
   drift: 2.21.0
   path_provider: 2.1.5
+  sqlite3_flutter_libs: 0.5.26
   
 
 dev_dependencies:

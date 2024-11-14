@@ -6,6 +6,8 @@ class RollPitchYawEntity extends Table {
   RealColumn get pitch => real()();
   RealColumn get yaw => real()();
 
+  TextColumn get deviceAddress => text()();
+
   @override
   Set<Column> get primaryKey => {time};
 }

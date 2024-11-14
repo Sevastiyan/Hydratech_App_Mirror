@@ -6,6 +6,8 @@ class BatteryInfoEntity extends Table {
   BoolColumn get isCharging => boolean()();
   RealColumn get voltage => real()();
 
+  TextColumn get deviceAddress => text()();
+
   @override
   Set<Column> get primaryKey => {time};
 }

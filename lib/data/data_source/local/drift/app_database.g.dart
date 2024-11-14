@@ -29,8 +29,14 @@ class $AccelEntityTable extends AccelEntity
   late final GeneratedColumn<int> z = GeneratedColumn<int>(
       'z', aliasedName, false,
       type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _deviceAddressMeta =
+      const VerificationMeta('deviceAddress');
   @override
-  List<GeneratedColumn> get $columns => [time, x, y, z];
+  late final GeneratedColumn<String> deviceAddress = GeneratedColumn<String>(
+      'device_address', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [time, x, y, z, deviceAddress];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -62,6 +68,14 @@ class $AccelEntityTable extends AccelEntity
     } else if (isInserting) {
       context.missing(_zMeta);
     }
+    if (data.containsKey('device_address')) {
+      context.handle(
+          _deviceAddressMeta,
+          deviceAddress.isAcceptableOrUnknown(
+              data['device_address']!, _deviceAddressMeta));
+    } else if (isInserting) {
+      context.missing(_deviceAddressMeta);
+    }
     return context;
   }
 
@@ -79,6 +93,8 @@ class $AccelEntityTable extends AccelEntity
           .read(DriftSqlType.int, data['${effectivePrefix}y'])!,
       z: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}z'])!,
+      deviceAddress: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}device_address'])!,
     );
   }
 
@@ -93,8 +109,13 @@ class AccelEntityData extends DataClass implements Insertable<AccelEntityData> {
   final int x;
   final int y;
   final int z;
+  final String deviceAddress;
   const AccelEntityData(
-      {required this.time, required this.x, required this.y, required this.z});
+      {required this.time,
+      required this.x,
+      required this.y,
+      required this.z,
+      required this.deviceAddress});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -102,6 +123,7 @@ class AccelEntityData extends DataClass implements Insertable<AccelEntityData> {
     map['x'] = Variable<int>(x);
     map['y'] = Variable<int>(y);
     map['z'] = Variable<int>(z);
+    map['device_address'] = Variable<String>(deviceAddress);
     return map;
   }
 
@@ -111,6 +133,7 @@ class AccelEntityData extends DataClass implements Insertable<AccelEntityData> {
       x: Value(x),
       y: Value(y),
       z: Value(z),
+      deviceAddress: Value(deviceAddress),
     );
   }
 
@@ -122,6 +145,7 @@ class AccelEntityData extends DataClass implements Insertable<AccelEntityData> {
       x: serializer.fromJson<int>(json['x']),
       y: serializer.fromJson<int>(json['y']),
       z: serializer.fromJson<int>(json['z']),
+      deviceAddress: serializer.fromJson<String>(json['deviceAddress']),
     );
   }
   @override
@@ -132,15 +156,18 @@ class AccelEntityData extends DataClass implements Insertable<AccelEntityData> {
       'x': serializer.toJson<int>(x),
       'y': serializer.toJson<int>(y),
       'z': serializer.toJson<int>(z),
+      'deviceAddress': serializer.toJson<String>(deviceAddress),
     };
   }
 
-  AccelEntityData copyWith({DateTime? time, int? x, int? y, int? z}) =>
+  AccelEntityData copyWith(
+          {DateTime? time, int? x, int? y, int? z, String? deviceAddress}) =>
       AccelEntityData(
         time: time ?? this.time,
         x: x ?? this.x,
         y: y ?? this.y,
         z: z ?? this.z,
+        deviceAddress: deviceAddress ?? this.deviceAddress,
       );
   AccelEntityData copyWithCompanion(AccelEntityCompanion data) {
     return AccelEntityData(
@@ -148,6 +175,9 @@ class AccelEntityData extends DataClass implements Insertable<AccelEntityData> {
       x: data.x.present ? data.x.value : this.x,
       y: data.y.present ? data.y.value : this.y,
       z: data.z.present ? data.z.value : this.z,
+      deviceAddress: data.deviceAddress.present
+          ? data.deviceAddress.value
+          : this.deviceAddress,
     );
   }
 
@@ -157,13 +187,14 @@ class AccelEntityData extends DataClass implements Insertable<AccelEntityData> {
           ..write('time: $time, ')
           ..write('x: $x, ')
           ..write('y: $y, ')
-          ..write('z: $z')
+          ..write('z: $z, ')
+          ..write('deviceAddress: $deviceAddress')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(time, x, y, z);
+  int get hashCode => Object.hash(time, x, y, z, deviceAddress);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -171,7 +202,8 @@ class AccelEntityData extends DataClass implements Insertable<AccelEntityData> {
           other.time == this.time &&
           other.x == this.x &&
           other.y == this.y &&
-          other.z == this.z);
+          other.z == this.z &&
+          other.deviceAddress == this.deviceAddress);
 }
 
 class AccelEntityCompanion extends UpdateCompanion<AccelEntityData> {
@@ -179,12 +211,14 @@ class AccelEntityCompanion extends UpdateCompanion<AccelEntityData> {
   final Value<int> x;
   final Value<int> y;
   final Value<int> z;
+  final Value<String> deviceAddress;
   final Value<int> rowid;
   const AccelEntityCompanion({
     this.time = const Value.absent(),
     this.x = const Value.absent(),
     this.y = const Value.absent(),
     this.z = const Value.absent(),
+    this.deviceAddress = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   AccelEntityCompanion.insert({
@@ -192,16 +226,19 @@ class AccelEntityCompanion extends UpdateCompanion<AccelEntityData> {
     required int x,
     required int y,
     required int z,
+    required String deviceAddress,
     this.rowid = const Value.absent(),
   })  : time = Value(time),
         x = Value(x),
         y = Value(y),
-        z = Value(z);
+        z = Value(z),
+        deviceAddress = Value(deviceAddress);
   static Insertable<AccelEntityData> custom({
     Expression<DateTime>? time,
     Expression<int>? x,
     Expression<int>? y,
     Expression<int>? z,
+    Expression<String>? deviceAddress,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -209,6 +246,7 @@ class AccelEntityCompanion extends UpdateCompanion<AccelEntityData> {
       if (x != null) 'x': x,
       if (y != null) 'y': y,
       if (z != null) 'z': z,
+      if (deviceAddress != null) 'device_address': deviceAddress,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -218,12 +256,14 @@ class AccelEntityCompanion extends UpdateCompanion<AccelEntityData> {
       Value<int>? x,
       Value<int>? y,
       Value<int>? z,
+      Value<String>? deviceAddress,
       Value<int>? rowid}) {
     return AccelEntityCompanion(
       time: time ?? this.time,
       x: x ?? this.x,
       y: y ?? this.y,
       z: z ?? this.z,
+      deviceAddress: deviceAddress ?? this.deviceAddress,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -243,6 +283,9 @@ class AccelEntityCompanion extends UpdateCompanion<AccelEntityData> {
     if (z.present) {
       map['z'] = Variable<int>(z.value);
     }
+    if (deviceAddress.present) {
+      map['device_address'] = Variable<String>(deviceAddress.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -256,6 +299,7 @@ class AccelEntityCompanion extends UpdateCompanion<AccelEntityData> {
           ..write('x: $x, ')
           ..write('y: $y, ')
           ..write('z: $z, ')
+          ..write('deviceAddress: $deviceAddress, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -293,8 +337,15 @@ class $BatteryInfoEntityTable extends BatteryInfoEntity
   late final GeneratedColumn<double> voltage = GeneratedColumn<double>(
       'voltage', aliasedName, false,
       type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _deviceAddressMeta =
+      const VerificationMeta('deviceAddress');
   @override
-  List<GeneratedColumn> get $columns => [time, level, isCharging, voltage];
+  late final GeneratedColumn<String> deviceAddress = GeneratedColumn<String>(
+      'device_address', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [time, level, isCharging, voltage, deviceAddress];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -332,6 +383,14 @@ class $BatteryInfoEntityTable extends BatteryInfoEntity
     } else if (isInserting) {
       context.missing(_voltageMeta);
     }
+    if (data.containsKey('device_address')) {
+      context.handle(
+          _deviceAddressMeta,
+          deviceAddress.isAcceptableOrUnknown(
+              data['device_address']!, _deviceAddressMeta));
+    } else if (isInserting) {
+      context.missing(_deviceAddressMeta);
+    }
     return context;
   }
 
@@ -349,6 +408,8 @@ class $BatteryInfoEntityTable extends BatteryInfoEntity
           .read(DriftSqlType.bool, data['${effectivePrefix}is_charging'])!,
       voltage: attachedDatabase.typeMapping
           .read(DriftSqlType.double, data['${effectivePrefix}voltage'])!,
+      deviceAddress: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}device_address'])!,
     );
   }
 
@@ -364,11 +425,13 @@ class BatteryInfoEntityData extends DataClass
   final int level;
   final bool isCharging;
   final double voltage;
+  final String deviceAddress;
   const BatteryInfoEntityData(
       {required this.time,
       required this.level,
       required this.isCharging,
-      required this.voltage});
+      required this.voltage,
+      required this.deviceAddress});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -376,6 +439,7 @@ class BatteryInfoEntityData extends DataClass
     map['level'] = Variable<int>(level);
     map['is_charging'] = Variable<bool>(isCharging);
     map['voltage'] = Variable<double>(voltage);
+    map['device_address'] = Variable<String>(deviceAddress);
     return map;
   }
 
@@ -385,6 +449,7 @@ class BatteryInfoEntityData extends DataClass
       level: Value(level),
       isCharging: Value(isCharging),
       voltage: Value(voltage),
+      deviceAddress: Value(deviceAddress),
     );
   }
 
@@ -396,6 +461,7 @@ class BatteryInfoEntityData extends DataClass
       level: serializer.fromJson<int>(json['level']),
       isCharging: serializer.fromJson<bool>(json['isCharging']),
       voltage: serializer.fromJson<double>(json['voltage']),
+      deviceAddress: serializer.fromJson<String>(json['deviceAddress']),
     );
   }
   @override
@@ -406,16 +472,22 @@ class BatteryInfoEntityData extends DataClass
       'level': serializer.toJson<int>(level),
       'isCharging': serializer.toJson<bool>(isCharging),
       'voltage': serializer.toJson<double>(voltage),
+      'deviceAddress': serializer.toJson<String>(deviceAddress),
     };
   }
 
   BatteryInfoEntityData copyWith(
-          {DateTime? time, int? level, bool? isCharging, double? voltage}) =>
+          {DateTime? time,
+          int? level,
+          bool? isCharging,
+          double? voltage,
+          String? deviceAddress}) =>
       BatteryInfoEntityData(
         time: time ?? this.time,
         level: level ?? this.level,
         isCharging: isCharging ?? this.isCharging,
         voltage: voltage ?? this.voltage,
+        deviceAddress: deviceAddress ?? this.deviceAddress,
       );
   BatteryInfoEntityData copyWithCompanion(BatteryInfoEntityCompanion data) {
     return BatteryInfoEntityData(
@@ -424,6 +496,9 @@ class BatteryInfoEntityData extends DataClass
       isCharging:
           data.isCharging.present ? data.isCharging.value : this.isCharging,
       voltage: data.voltage.present ? data.voltage.value : this.voltage,
+      deviceAddress: data.deviceAddress.present
+          ? data.deviceAddress.value
+          : this.deviceAddress,
     );
   }
 
@@ -433,13 +508,15 @@ class BatteryInfoEntityData extends DataClass
           ..write('time: $time, ')
           ..write('level: $level, ')
           ..write('isCharging: $isCharging, ')
-          ..write('voltage: $voltage')
+          ..write('voltage: $voltage, ')
+          ..write('deviceAddress: $deviceAddress')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(time, level, isCharging, voltage);
+  int get hashCode =>
+      Object.hash(time, level, isCharging, voltage, deviceAddress);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -447,7 +524,8 @@ class BatteryInfoEntityData extends DataClass
           other.time == this.time &&
           other.level == this.level &&
           other.isCharging == this.isCharging &&
-          other.voltage == this.voltage);
+          other.voltage == this.voltage &&
+          other.deviceAddress == this.deviceAddress);
 }
 
 class BatteryInfoEntityCompanion
@@ -456,12 +534,14 @@ class BatteryInfoEntityCompanion
   final Value<int> level;
   final Value<bool> isCharging;
   final Value<double> voltage;
+  final Value<String> deviceAddress;
   final Value<int> rowid;
   const BatteryInfoEntityCompanion({
     this.time = const Value.absent(),
     this.level = const Value.absent(),
     this.isCharging = const Value.absent(),
     this.voltage = const Value.absent(),
+    this.deviceAddress = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   BatteryInfoEntityCompanion.insert({
@@ -469,16 +549,19 @@ class BatteryInfoEntityCompanion
     required int level,
     required bool isCharging,
     required double voltage,
+    required String deviceAddress,
     this.rowid = const Value.absent(),
   })  : time = Value(time),
         level = Value(level),
         isCharging = Value(isCharging),
-        voltage = Value(voltage);
+        voltage = Value(voltage),
+        deviceAddress = Value(deviceAddress);
   static Insertable<BatteryInfoEntityData> custom({
     Expression<DateTime>? time,
     Expression<int>? level,
     Expression<bool>? isCharging,
     Expression<double>? voltage,
+    Expression<String>? deviceAddress,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -486,6 +569,7 @@ class BatteryInfoEntityCompanion
       if (level != null) 'level': level,
       if (isCharging != null) 'is_charging': isCharging,
       if (voltage != null) 'voltage': voltage,
+      if (deviceAddress != null) 'device_address': deviceAddress,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -495,12 +579,14 @@ class BatteryInfoEntityCompanion
       Value<int>? level,
       Value<bool>? isCharging,
       Value<double>? voltage,
+      Value<String>? deviceAddress,
       Value<int>? rowid}) {
     return BatteryInfoEntityCompanion(
       time: time ?? this.time,
       level: level ?? this.level,
       isCharging: isCharging ?? this.isCharging,
       voltage: voltage ?? this.voltage,
+      deviceAddress: deviceAddress ?? this.deviceAddress,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -520,6 +606,9 @@ class BatteryInfoEntityCompanion
     if (voltage.present) {
       map['voltage'] = Variable<double>(voltage.value);
     }
+    if (deviceAddress.present) {
+      map['device_address'] = Variable<String>(deviceAddress.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -533,6 +622,7 @@ class BatteryInfoEntityCompanion
           ..write('level: $level, ')
           ..write('isCharging: $isCharging, ')
           ..write('voltage: $voltage, ')
+          ..write('deviceAddress: $deviceAddress, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -888,9 +978,15 @@ class $ErrorCodeEntityTable extends ErrorCodeEntity
   late final GeneratedColumn<int> batteryMonitor = GeneratedColumn<int>(
       'battery_monitor', aliasedName, false,
       type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _deviceAddressMeta =
+      const VerificationMeta('deviceAddress');
+  @override
+  late final GeneratedColumn<String> deviceAddress = GeneratedColumn<String>(
+      'device_address', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
   @override
   List<GeneratedColumn> get $columns =>
-      [time, imuSensor, magSensor, batteryMonitor];
+      [time, imuSensor, magSensor, batteryMonitor, deviceAddress];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -928,6 +1024,14 @@ class $ErrorCodeEntityTable extends ErrorCodeEntity
     } else if (isInserting) {
       context.missing(_batteryMonitorMeta);
     }
+    if (data.containsKey('device_address')) {
+      context.handle(
+          _deviceAddressMeta,
+          deviceAddress.isAcceptableOrUnknown(
+              data['device_address']!, _deviceAddressMeta));
+    } else if (isInserting) {
+      context.missing(_deviceAddressMeta);
+    }
     return context;
   }
 
@@ -945,6 +1049,8 @@ class $ErrorCodeEntityTable extends ErrorCodeEntity
           .read(DriftSqlType.int, data['${effectivePrefix}mag_sensor'])!,
       batteryMonitor: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}battery_monitor'])!,
+      deviceAddress: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}device_address'])!,
     );
   }
 
@@ -960,11 +1066,13 @@ class ErrorCodeEntityData extends DataClass
   final int imuSensor;
   final int magSensor;
   final int batteryMonitor;
+  final String deviceAddress;
   const ErrorCodeEntityData(
       {required this.time,
       required this.imuSensor,
       required this.magSensor,
-      required this.batteryMonitor});
+      required this.batteryMonitor,
+      required this.deviceAddress});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -972,6 +1080,7 @@ class ErrorCodeEntityData extends DataClass
     map['imu_sensor'] = Variable<int>(imuSensor);
     map['mag_sensor'] = Variable<int>(magSensor);
     map['battery_monitor'] = Variable<int>(batteryMonitor);
+    map['device_address'] = Variable<String>(deviceAddress);
     return map;
   }
 
@@ -981,6 +1090,7 @@ class ErrorCodeEntityData extends DataClass
       imuSensor: Value(imuSensor),
       magSensor: Value(magSensor),
       batteryMonitor: Value(batteryMonitor),
+      deviceAddress: Value(deviceAddress),
     );
   }
 
@@ -992,6 +1102,7 @@ class ErrorCodeEntityData extends DataClass
       imuSensor: serializer.fromJson<int>(json['imuSensor']),
       magSensor: serializer.fromJson<int>(json['magSensor']),
       batteryMonitor: serializer.fromJson<int>(json['batteryMonitor']),
+      deviceAddress: serializer.fromJson<String>(json['deviceAddress']),
     );
   }
   @override
@@ -1002,6 +1113,7 @@ class ErrorCodeEntityData extends DataClass
       'imuSensor': serializer.toJson<int>(imuSensor),
       'magSensor': serializer.toJson<int>(magSensor),
       'batteryMonitor': serializer.toJson<int>(batteryMonitor),
+      'deviceAddress': serializer.toJson<String>(deviceAddress),
     };
   }
 
@@ -1009,12 +1121,14 @@ class ErrorCodeEntityData extends DataClass
           {DateTime? time,
           int? imuSensor,
           int? magSensor,
-          int? batteryMonitor}) =>
+          int? batteryMonitor,
+          String? deviceAddress}) =>
       ErrorCodeEntityData(
         time: time ?? this.time,
         imuSensor: imuSensor ?? this.imuSensor,
         magSensor: magSensor ?? this.magSensor,
         batteryMonitor: batteryMonitor ?? this.batteryMonitor,
+        deviceAddress: deviceAddress ?? this.deviceAddress,
       );
   ErrorCodeEntityData copyWithCompanion(ErrorCodeEntityCompanion data) {
     return ErrorCodeEntityData(
@@ -1024,6 +1138,9 @@ class ErrorCodeEntityData extends DataClass
       batteryMonitor: data.batteryMonitor.present
           ? data.batteryMonitor.value
           : this.batteryMonitor,
+      deviceAddress: data.deviceAddress.present
+          ? data.deviceAddress.value
+          : this.deviceAddress,
     );
   }
 
@@ -1033,13 +1150,15 @@ class ErrorCodeEntityData extends DataClass
           ..write('time: $time, ')
           ..write('imuSensor: $imuSensor, ')
           ..write('magSensor: $magSensor, ')
-          ..write('batteryMonitor: $batteryMonitor')
+          ..write('batteryMonitor: $batteryMonitor, ')
+          ..write('deviceAddress: $deviceAddress')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(time, imuSensor, magSensor, batteryMonitor);
+  int get hashCode =>
+      Object.hash(time, imuSensor, magSensor, batteryMonitor, deviceAddress);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1047,7 +1166,8 @@ class ErrorCodeEntityData extends DataClass
           other.time == this.time &&
           other.imuSensor == this.imuSensor &&
           other.magSensor == this.magSensor &&
-          other.batteryMonitor == this.batteryMonitor);
+          other.batteryMonitor == this.batteryMonitor &&
+          other.deviceAddress == this.deviceAddress);
 }
 
 class ErrorCodeEntityCompanion extends UpdateCompanion<ErrorCodeEntityData> {
@@ -1055,12 +1175,14 @@ class ErrorCodeEntityCompanion extends UpdateCompanion<ErrorCodeEntityData> {
   final Value<int> imuSensor;
   final Value<int> magSensor;
   final Value<int> batteryMonitor;
+  final Value<String> deviceAddress;
   final Value<int> rowid;
   const ErrorCodeEntityCompanion({
     this.time = const Value.absent(),
     this.imuSensor = const Value.absent(),
     this.magSensor = const Value.absent(),
     this.batteryMonitor = const Value.absent(),
+    this.deviceAddress = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ErrorCodeEntityCompanion.insert({
@@ -1068,16 +1190,19 @@ class ErrorCodeEntityCompanion extends UpdateCompanion<ErrorCodeEntityData> {
     required int imuSensor,
     required int magSensor,
     required int batteryMonitor,
+    required String deviceAddress,
     this.rowid = const Value.absent(),
   })  : time = Value(time),
         imuSensor = Value(imuSensor),
         magSensor = Value(magSensor),
-        batteryMonitor = Value(batteryMonitor);
+        batteryMonitor = Value(batteryMonitor),
+        deviceAddress = Value(deviceAddress);
   static Insertable<ErrorCodeEntityData> custom({
     Expression<DateTime>? time,
     Expression<int>? imuSensor,
     Expression<int>? magSensor,
     Expression<int>? batteryMonitor,
+    Expression<String>? deviceAddress,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1085,6 +1210,7 @@ class ErrorCodeEntityCompanion extends UpdateCompanion<ErrorCodeEntityData> {
       if (imuSensor != null) 'imu_sensor': imuSensor,
       if (magSensor != null) 'mag_sensor': magSensor,
       if (batteryMonitor != null) 'battery_monitor': batteryMonitor,
+      if (deviceAddress != null) 'device_address': deviceAddress,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1094,12 +1220,14 @@ class ErrorCodeEntityCompanion extends UpdateCompanion<ErrorCodeEntityData> {
       Value<int>? imuSensor,
       Value<int>? magSensor,
       Value<int>? batteryMonitor,
+      Value<String>? deviceAddress,
       Value<int>? rowid}) {
     return ErrorCodeEntityCompanion(
       time: time ?? this.time,
       imuSensor: imuSensor ?? this.imuSensor,
       magSensor: magSensor ?? this.magSensor,
       batteryMonitor: batteryMonitor ?? this.batteryMonitor,
+      deviceAddress: deviceAddress ?? this.deviceAddress,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1119,6 +1247,9 @@ class ErrorCodeEntityCompanion extends UpdateCompanion<ErrorCodeEntityData> {
     if (batteryMonitor.present) {
       map['battery_monitor'] = Variable<int>(batteryMonitor.value);
     }
+    if (deviceAddress.present) {
+      map['device_address'] = Variable<String>(deviceAddress.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1132,6 +1263,7 @@ class ErrorCodeEntityCompanion extends UpdateCompanion<ErrorCodeEntityData> {
           ..write('imuSensor: $imuSensor, ')
           ..write('magSensor: $magSensor, ')
           ..write('batteryMonitor: $batteryMonitor, ')
+          ..write('deviceAddress: $deviceAddress, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1164,8 +1296,14 @@ class $GyrosEntityTable extends GyrosEntity
   late final GeneratedColumn<int> z = GeneratedColumn<int>(
       'z', aliasedName, false,
       type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _deviceAddressMeta =
+      const VerificationMeta('deviceAddress');
   @override
-  List<GeneratedColumn> get $columns => [time, x, y, z];
+  late final GeneratedColumn<String> deviceAddress = GeneratedColumn<String>(
+      'device_address', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [time, x, y, z, deviceAddress];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -1197,6 +1335,14 @@ class $GyrosEntityTable extends GyrosEntity
     } else if (isInserting) {
       context.missing(_zMeta);
     }
+    if (data.containsKey('device_address')) {
+      context.handle(
+          _deviceAddressMeta,
+          deviceAddress.isAcceptableOrUnknown(
+              data['device_address']!, _deviceAddressMeta));
+    } else if (isInserting) {
+      context.missing(_deviceAddressMeta);
+    }
     return context;
   }
 
@@ -1214,6 +1360,8 @@ class $GyrosEntityTable extends GyrosEntity
           .read(DriftSqlType.int, data['${effectivePrefix}y'])!,
       z: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}z'])!,
+      deviceAddress: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}device_address'])!,
     );
   }
 
@@ -1228,8 +1376,13 @@ class GyrosEntityData extends DataClass implements Insertable<GyrosEntityData> {
   final int x;
   final int y;
   final int z;
+  final String deviceAddress;
   const GyrosEntityData(
-      {required this.time, required this.x, required this.y, required this.z});
+      {required this.time,
+      required this.x,
+      required this.y,
+      required this.z,
+      required this.deviceAddress});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -1237,6 +1390,7 @@ class GyrosEntityData extends DataClass implements Insertable<GyrosEntityData> {
     map['x'] = Variable<int>(x);
     map['y'] = Variable<int>(y);
     map['z'] = Variable<int>(z);
+    map['device_address'] = Variable<String>(deviceAddress);
     return map;
   }
 
@@ -1246,6 +1400,7 @@ class GyrosEntityData extends DataClass implements Insertable<GyrosEntityData> {
       x: Value(x),
       y: Value(y),
       z: Value(z),
+      deviceAddress: Value(deviceAddress),
     );
   }
 
@@ -1257,6 +1412,7 @@ class GyrosEntityData extends DataClass implements Insertable<GyrosEntityData> {
       x: serializer.fromJson<int>(json['x']),
       y: serializer.fromJson<int>(json['y']),
       z: serializer.fromJson<int>(json['z']),
+      deviceAddress: serializer.fromJson<String>(json['deviceAddress']),
     );
   }
   @override
@@ -1267,15 +1423,18 @@ class GyrosEntityData extends DataClass implements Insertable<GyrosEntityData> {
       'x': serializer.toJson<int>(x),
       'y': serializer.toJson<int>(y),
       'z': serializer.toJson<int>(z),
+      'deviceAddress': serializer.toJson<String>(deviceAddress),
     };
   }
 
-  GyrosEntityData copyWith({DateTime? time, int? x, int? y, int? z}) =>
+  GyrosEntityData copyWith(
+          {DateTime? time, int? x, int? y, int? z, String? deviceAddress}) =>
       GyrosEntityData(
         time: time ?? this.time,
         x: x ?? this.x,
         y: y ?? this.y,
         z: z ?? this.z,
+        deviceAddress: deviceAddress ?? this.deviceAddress,
       );
   GyrosEntityData copyWithCompanion(GyrosEntityCompanion data) {
     return GyrosEntityData(
@@ -1283,6 +1442,9 @@ class GyrosEntityData extends DataClass implements Insertable<GyrosEntityData> {
       x: data.x.present ? data.x.value : this.x,
       y: data.y.present ? data.y.value : this.y,
       z: data.z.present ? data.z.value : this.z,
+      deviceAddress: data.deviceAddress.present
+          ? data.deviceAddress.value
+          : this.deviceAddress,
     );
   }
 
@@ -1292,13 +1454,14 @@ class GyrosEntityData extends DataClass implements Insertable<GyrosEntityData> {
           ..write('time: $time, ')
           ..write('x: $x, ')
           ..write('y: $y, ')
-          ..write('z: $z')
+          ..write('z: $z, ')
+          ..write('deviceAddress: $deviceAddress')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(time, x, y, z);
+  int get hashCode => Object.hash(time, x, y, z, deviceAddress);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1306,7 +1469,8 @@ class GyrosEntityData extends DataClass implements Insertable<GyrosEntityData> {
           other.time == this.time &&
           other.x == this.x &&
           other.y == this.y &&
-          other.z == this.z);
+          other.z == this.z &&
+          other.deviceAddress == this.deviceAddress);
 }
 
 class GyrosEntityCompanion extends UpdateCompanion<GyrosEntityData> {
@@ -1314,12 +1478,14 @@ class GyrosEntityCompanion extends UpdateCompanion<GyrosEntityData> {
   final Value<int> x;
   final Value<int> y;
   final Value<int> z;
+  final Value<String> deviceAddress;
   final Value<int> rowid;
   const GyrosEntityCompanion({
     this.time = const Value.absent(),
     this.x = const Value.absent(),
     this.y = const Value.absent(),
     this.z = const Value.absent(),
+    this.deviceAddress = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   GyrosEntityCompanion.insert({
@@ -1327,16 +1493,19 @@ class GyrosEntityCompanion extends UpdateCompanion<GyrosEntityData> {
     required int x,
     required int y,
     required int z,
+    required String deviceAddress,
     this.rowid = const Value.absent(),
   })  : time = Value(time),
         x = Value(x),
         y = Value(y),
-        z = Value(z);
+        z = Value(z),
+        deviceAddress = Value(deviceAddress);
   static Insertable<GyrosEntityData> custom({
     Expression<DateTime>? time,
     Expression<int>? x,
     Expression<int>? y,
     Expression<int>? z,
+    Expression<String>? deviceAddress,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1344,6 +1513,7 @@ class GyrosEntityCompanion extends UpdateCompanion<GyrosEntityData> {
       if (x != null) 'x': x,
       if (y != null) 'y': y,
       if (z != null) 'z': z,
+      if (deviceAddress != null) 'device_address': deviceAddress,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1353,12 +1523,14 @@ class GyrosEntityCompanion extends UpdateCompanion<GyrosEntityData> {
       Value<int>? x,
       Value<int>? y,
       Value<int>? z,
+      Value<String>? deviceAddress,
       Value<int>? rowid}) {
     return GyrosEntityCompanion(
       time: time ?? this.time,
       x: x ?? this.x,
       y: y ?? this.y,
       z: z ?? this.z,
+      deviceAddress: deviceAddress ?? this.deviceAddress,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1378,6 +1550,9 @@ class GyrosEntityCompanion extends UpdateCompanion<GyrosEntityData> {
     if (z.present) {
       map['z'] = Variable<int>(z.value);
     }
+    if (deviceAddress.present) {
+      map['device_address'] = Variable<String>(deviceAddress.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1391,6 +1566,7 @@ class GyrosEntityCompanion extends UpdateCompanion<GyrosEntityData> {
           ..write('x: $x, ')
           ..write('y: $y, ')
           ..write('z: $z, ')
+          ..write('deviceAddress: $deviceAddress, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1423,8 +1599,14 @@ class $MagneticEntityTable extends MagneticEntity
   late final GeneratedColumn<int> z = GeneratedColumn<int>(
       'z', aliasedName, false,
       type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _deviceAddressMeta =
+      const VerificationMeta('deviceAddress');
   @override
-  List<GeneratedColumn> get $columns => [time, x, y, z];
+  late final GeneratedColumn<String> deviceAddress = GeneratedColumn<String>(
+      'device_address', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [time, x, y, z, deviceAddress];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -1456,6 +1638,14 @@ class $MagneticEntityTable extends MagneticEntity
     } else if (isInserting) {
       context.missing(_zMeta);
     }
+    if (data.containsKey('device_address')) {
+      context.handle(
+          _deviceAddressMeta,
+          deviceAddress.isAcceptableOrUnknown(
+              data['device_address']!, _deviceAddressMeta));
+    } else if (isInserting) {
+      context.missing(_deviceAddressMeta);
+    }
     return context;
   }
 
@@ -1473,6 +1663,8 @@ class $MagneticEntityTable extends MagneticEntity
           .read(DriftSqlType.int, data['${effectivePrefix}y'])!,
       z: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}z'])!,
+      deviceAddress: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}device_address'])!,
     );
   }
 
@@ -1488,8 +1680,13 @@ class MagneticEntityData extends DataClass
   final int x;
   final int y;
   final int z;
+  final String deviceAddress;
   const MagneticEntityData(
-      {required this.time, required this.x, required this.y, required this.z});
+      {required this.time,
+      required this.x,
+      required this.y,
+      required this.z,
+      required this.deviceAddress});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -1497,6 +1694,7 @@ class MagneticEntityData extends DataClass
     map['x'] = Variable<int>(x);
     map['y'] = Variable<int>(y);
     map['z'] = Variable<int>(z);
+    map['device_address'] = Variable<String>(deviceAddress);
     return map;
   }
 
@@ -1506,6 +1704,7 @@ class MagneticEntityData extends DataClass
       x: Value(x),
       y: Value(y),
       z: Value(z),
+      deviceAddress: Value(deviceAddress),
     );
   }
 
@@ -1517,6 +1716,7 @@ class MagneticEntityData extends DataClass
       x: serializer.fromJson<int>(json['x']),
       y: serializer.fromJson<int>(json['y']),
       z: serializer.fromJson<int>(json['z']),
+      deviceAddress: serializer.fromJson<String>(json['deviceAddress']),
     );
   }
   @override
@@ -1527,15 +1727,18 @@ class MagneticEntityData extends DataClass
       'x': serializer.toJson<int>(x),
       'y': serializer.toJson<int>(y),
       'z': serializer.toJson<int>(z),
+      'deviceAddress': serializer.toJson<String>(deviceAddress),
     };
   }
 
-  MagneticEntityData copyWith({DateTime? time, int? x, int? y, int? z}) =>
+  MagneticEntityData copyWith(
+          {DateTime? time, int? x, int? y, int? z, String? deviceAddress}) =>
       MagneticEntityData(
         time: time ?? this.time,
         x: x ?? this.x,
         y: y ?? this.y,
         z: z ?? this.z,
+        deviceAddress: deviceAddress ?? this.deviceAddress,
       );
   MagneticEntityData copyWithCompanion(MagneticEntityCompanion data) {
     return MagneticEntityData(
@@ -1543,6 +1746,9 @@ class MagneticEntityData extends DataClass
       x: data.x.present ? data.x.value : this.x,
       y: data.y.present ? data.y.value : this.y,
       z: data.z.present ? data.z.value : this.z,
+      deviceAddress: data.deviceAddress.present
+          ? data.deviceAddress.value
+          : this.deviceAddress,
     );
   }
 
@@ -1552,13 +1758,14 @@ class MagneticEntityData extends DataClass
           ..write('time: $time, ')
           ..write('x: $x, ')
           ..write('y: $y, ')
-          ..write('z: $z')
+          ..write('z: $z, ')
+          ..write('deviceAddress: $deviceAddress')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(time, x, y, z);
+  int get hashCode => Object.hash(time, x, y, z, deviceAddress);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1566,7 +1773,8 @@ class MagneticEntityData extends DataClass
           other.time == this.time &&
           other.x == this.x &&
           other.y == this.y &&
-          other.z == this.z);
+          other.z == this.z &&
+          other.deviceAddress == this.deviceAddress);
 }
 
 class MagneticEntityCompanion extends UpdateCompanion<MagneticEntityData> {
@@ -1574,12 +1782,14 @@ class MagneticEntityCompanion extends UpdateCompanion<MagneticEntityData> {
   final Value<int> x;
   final Value<int> y;
   final Value<int> z;
+  final Value<String> deviceAddress;
   final Value<int> rowid;
   const MagneticEntityCompanion({
     this.time = const Value.absent(),
     this.x = const Value.absent(),
     this.y = const Value.absent(),
     this.z = const Value.absent(),
+    this.deviceAddress = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   MagneticEntityCompanion.insert({
@@ -1587,16 +1797,19 @@ class MagneticEntityCompanion extends UpdateCompanion<MagneticEntityData> {
     required int x,
     required int y,
     required int z,
+    required String deviceAddress,
     this.rowid = const Value.absent(),
   })  : time = Value(time),
         x = Value(x),
         y = Value(y),
-        z = Value(z);
+        z = Value(z),
+        deviceAddress = Value(deviceAddress);
   static Insertable<MagneticEntityData> custom({
     Expression<DateTime>? time,
     Expression<int>? x,
     Expression<int>? y,
     Expression<int>? z,
+    Expression<String>? deviceAddress,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1604,6 +1817,7 @@ class MagneticEntityCompanion extends UpdateCompanion<MagneticEntityData> {
       if (x != null) 'x': x,
       if (y != null) 'y': y,
       if (z != null) 'z': z,
+      if (deviceAddress != null) 'device_address': deviceAddress,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1613,12 +1827,14 @@ class MagneticEntityCompanion extends UpdateCompanion<MagneticEntityData> {
       Value<int>? x,
       Value<int>? y,
       Value<int>? z,
+      Value<String>? deviceAddress,
       Value<int>? rowid}) {
     return MagneticEntityCompanion(
       time: time ?? this.time,
       x: x ?? this.x,
       y: y ?? this.y,
       z: z ?? this.z,
+      deviceAddress: deviceAddress ?? this.deviceAddress,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1638,6 +1854,9 @@ class MagneticEntityCompanion extends UpdateCompanion<MagneticEntityData> {
     if (z.present) {
       map['z'] = Variable<int>(z.value);
     }
+    if (deviceAddress.present) {
+      map['device_address'] = Variable<String>(deviceAddress.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1651,6 +1870,7 @@ class MagneticEntityCompanion extends UpdateCompanion<MagneticEntityData> {
           ..write('x: $x, ')
           ..write('y: $y, ')
           ..write('z: $z, ')
+          ..write('deviceAddress: $deviceAddress, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1683,8 +1903,14 @@ class $RollPitchYawEntityTable extends RollPitchYawEntity
   late final GeneratedColumn<double> yaw = GeneratedColumn<double>(
       'yaw', aliasedName, false,
       type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _deviceAddressMeta =
+      const VerificationMeta('deviceAddress');
   @override
-  List<GeneratedColumn> get $columns => [time, roll, pitch, yaw];
+  late final GeneratedColumn<String> deviceAddress = GeneratedColumn<String>(
+      'device_address', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [time, roll, pitch, yaw, deviceAddress];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -1720,6 +1946,14 @@ class $RollPitchYawEntityTable extends RollPitchYawEntity
     } else if (isInserting) {
       context.missing(_yawMeta);
     }
+    if (data.containsKey('device_address')) {
+      context.handle(
+          _deviceAddressMeta,
+          deviceAddress.isAcceptableOrUnknown(
+              data['device_address']!, _deviceAddressMeta));
+    } else if (isInserting) {
+      context.missing(_deviceAddressMeta);
+    }
     return context;
   }
 
@@ -1737,6 +1971,8 @@ class $RollPitchYawEntityTable extends RollPitchYawEntity
           .read(DriftSqlType.double, data['${effectivePrefix}pitch'])!,
       yaw: attachedDatabase.typeMapping
           .read(DriftSqlType.double, data['${effectivePrefix}yaw'])!,
+      deviceAddress: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}device_address'])!,
     );
   }
 
@@ -1752,11 +1988,13 @@ class RollPitchYawEntityData extends DataClass
   final double roll;
   final double pitch;
   final double yaw;
+  final String deviceAddress;
   const RollPitchYawEntityData(
       {required this.time,
       required this.roll,
       required this.pitch,
-      required this.yaw});
+      required this.yaw,
+      required this.deviceAddress});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -1764,6 +2002,7 @@ class RollPitchYawEntityData extends DataClass
     map['roll'] = Variable<double>(roll);
     map['pitch'] = Variable<double>(pitch);
     map['yaw'] = Variable<double>(yaw);
+    map['device_address'] = Variable<String>(deviceAddress);
     return map;
   }
 
@@ -1773,6 +2012,7 @@ class RollPitchYawEntityData extends DataClass
       roll: Value(roll),
       pitch: Value(pitch),
       yaw: Value(yaw),
+      deviceAddress: Value(deviceAddress),
     );
   }
 
@@ -1784,6 +2024,7 @@ class RollPitchYawEntityData extends DataClass
       roll: serializer.fromJson<double>(json['roll']),
       pitch: serializer.fromJson<double>(json['pitch']),
       yaw: serializer.fromJson<double>(json['yaw']),
+      deviceAddress: serializer.fromJson<String>(json['deviceAddress']),
     );
   }
   @override
@@ -1794,16 +2035,22 @@ class RollPitchYawEntityData extends DataClass
       'roll': serializer.toJson<double>(roll),
       'pitch': serializer.toJson<double>(pitch),
       'yaw': serializer.toJson<double>(yaw),
+      'deviceAddress': serializer.toJson<String>(deviceAddress),
     };
   }
 
   RollPitchYawEntityData copyWith(
-          {DateTime? time, double? roll, double? pitch, double? yaw}) =>
+          {DateTime? time,
+          double? roll,
+          double? pitch,
+          double? yaw,
+          String? deviceAddress}) =>
       RollPitchYawEntityData(
         time: time ?? this.time,
         roll: roll ?? this.roll,
         pitch: pitch ?? this.pitch,
         yaw: yaw ?? this.yaw,
+        deviceAddress: deviceAddress ?? this.deviceAddress,
       );
   RollPitchYawEntityData copyWithCompanion(RollPitchYawEntityCompanion data) {
     return RollPitchYawEntityData(
@@ -1811,6 +2058,9 @@ class RollPitchYawEntityData extends DataClass
       roll: data.roll.present ? data.roll.value : this.roll,
       pitch: data.pitch.present ? data.pitch.value : this.pitch,
       yaw: data.yaw.present ? data.yaw.value : this.yaw,
+      deviceAddress: data.deviceAddress.present
+          ? data.deviceAddress.value
+          : this.deviceAddress,
     );
   }
 
@@ -1820,13 +2070,14 @@ class RollPitchYawEntityData extends DataClass
           ..write('time: $time, ')
           ..write('roll: $roll, ')
           ..write('pitch: $pitch, ')
-          ..write('yaw: $yaw')
+          ..write('yaw: $yaw, ')
+          ..write('deviceAddress: $deviceAddress')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(time, roll, pitch, yaw);
+  int get hashCode => Object.hash(time, roll, pitch, yaw, deviceAddress);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1834,7 +2085,8 @@ class RollPitchYawEntityData extends DataClass
           other.time == this.time &&
           other.roll == this.roll &&
           other.pitch == this.pitch &&
-          other.yaw == this.yaw);
+          other.yaw == this.yaw &&
+          other.deviceAddress == this.deviceAddress);
 }
 
 class RollPitchYawEntityCompanion
@@ -1843,12 +2095,14 @@ class RollPitchYawEntityCompanion
   final Value<double> roll;
   final Value<double> pitch;
   final Value<double> yaw;
+  final Value<String> deviceAddress;
   final Value<int> rowid;
   const RollPitchYawEntityCompanion({
     this.time = const Value.absent(),
     this.roll = const Value.absent(),
     this.pitch = const Value.absent(),
     this.yaw = const Value.absent(),
+    this.deviceAddress = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   RollPitchYawEntityCompanion.insert({
@@ -1856,16 +2110,19 @@ class RollPitchYawEntityCompanion
     required double roll,
     required double pitch,
     required double yaw,
+    required String deviceAddress,
     this.rowid = const Value.absent(),
   })  : time = Value(time),
         roll = Value(roll),
         pitch = Value(pitch),
-        yaw = Value(yaw);
+        yaw = Value(yaw),
+        deviceAddress = Value(deviceAddress);
   static Insertable<RollPitchYawEntityData> custom({
     Expression<DateTime>? time,
     Expression<double>? roll,
     Expression<double>? pitch,
     Expression<double>? yaw,
+    Expression<String>? deviceAddress,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1873,6 +2130,7 @@ class RollPitchYawEntityCompanion
       if (roll != null) 'roll': roll,
       if (pitch != null) 'pitch': pitch,
       if (yaw != null) 'yaw': yaw,
+      if (deviceAddress != null) 'device_address': deviceAddress,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1882,12 +2140,14 @@ class RollPitchYawEntityCompanion
       Value<double>? roll,
       Value<double>? pitch,
       Value<double>? yaw,
+      Value<String>? deviceAddress,
       Value<int>? rowid}) {
     return RollPitchYawEntityCompanion(
       time: time ?? this.time,
       roll: roll ?? this.roll,
       pitch: pitch ?? this.pitch,
       yaw: yaw ?? this.yaw,
+      deviceAddress: deviceAddress ?? this.deviceAddress,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1907,6 +2167,9 @@ class RollPitchYawEntityCompanion
     if (yaw.present) {
       map['yaw'] = Variable<double>(yaw.value);
     }
+    if (deviceAddress.present) {
+      map['device_address'] = Variable<String>(deviceAddress.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1920,6 +2183,7 @@ class RollPitchYawEntityCompanion
           ..write('roll: $roll, ')
           ..write('pitch: $pitch, ')
           ..write('yaw: $yaw, ')
+          ..write('deviceAddress: $deviceAddress, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1943,8 +2207,14 @@ class $TimestampEntityTable extends TimestampEntity
   late final GeneratedColumn<DateTime> timeValue = GeneratedColumn<DateTime>(
       'time_value', aliasedName, false,
       type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _deviceAddressMeta =
+      const VerificationMeta('deviceAddress');
   @override
-  List<GeneratedColumn> get $columns => [time, timeValue];
+  late final GeneratedColumn<String> deviceAddress = GeneratedColumn<String>(
+      'device_address', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [time, timeValue, deviceAddress];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -1968,6 +2238,14 @@ class $TimestampEntityTable extends TimestampEntity
     } else if (isInserting) {
       context.missing(_timeValueMeta);
     }
+    if (data.containsKey('device_address')) {
+      context.handle(
+          _deviceAddressMeta,
+          deviceAddress.isAcceptableOrUnknown(
+              data['device_address']!, _deviceAddressMeta));
+    } else if (isInserting) {
+      context.missing(_deviceAddressMeta);
+    }
     return context;
   }
 
@@ -1981,6 +2259,8 @@ class $TimestampEntityTable extends TimestampEntity
           .read(DriftSqlType.dateTime, data['${effectivePrefix}time'])!,
       timeValue: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}time_value'])!,
+      deviceAddress: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}device_address'])!,
     );
   }
 
@@ -1994,12 +2274,17 @@ class TimestampEntityData extends DataClass
     implements Insertable<TimestampEntityData> {
   final DateTime time;
   final DateTime timeValue;
-  const TimestampEntityData({required this.time, required this.timeValue});
+  final String deviceAddress;
+  const TimestampEntityData(
+      {required this.time,
+      required this.timeValue,
+      required this.deviceAddress});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['time'] = Variable<DateTime>(time);
     map['time_value'] = Variable<DateTime>(timeValue);
+    map['device_address'] = Variable<String>(deviceAddress);
     return map;
   }
 
@@ -2007,6 +2292,7 @@ class TimestampEntityData extends DataClass
     return TimestampEntityCompanion(
       time: Value(time),
       timeValue: Value(timeValue),
+      deviceAddress: Value(deviceAddress),
     );
   }
 
@@ -2016,6 +2302,7 @@ class TimestampEntityData extends DataClass
     return TimestampEntityData(
       time: serializer.fromJson<DateTime>(json['time']),
       timeValue: serializer.fromJson<DateTime>(json['timeValue']),
+      deviceAddress: serializer.fromJson<String>(json['deviceAddress']),
     );
   }
   @override
@@ -2024,18 +2311,24 @@ class TimestampEntityData extends DataClass
     return <String, dynamic>{
       'time': serializer.toJson<DateTime>(time),
       'timeValue': serializer.toJson<DateTime>(timeValue),
+      'deviceAddress': serializer.toJson<String>(deviceAddress),
     };
   }
 
-  TimestampEntityData copyWith({DateTime? time, DateTime? timeValue}) =>
+  TimestampEntityData copyWith(
+          {DateTime? time, DateTime? timeValue, String? deviceAddress}) =>
       TimestampEntityData(
         time: time ?? this.time,
         timeValue: timeValue ?? this.timeValue,
+        deviceAddress: deviceAddress ?? this.deviceAddress,
       );
   TimestampEntityData copyWithCompanion(TimestampEntityCompanion data) {
     return TimestampEntityData(
       time: data.time.present ? data.time.value : this.time,
       timeValue: data.timeValue.present ? data.timeValue.value : this.timeValue,
+      deviceAddress: data.deviceAddress.present
+          ? data.deviceAddress.value
+          : this.deviceAddress,
     );
   }
 
@@ -2043,53 +2336,65 @@ class TimestampEntityData extends DataClass
   String toString() {
     return (StringBuffer('TimestampEntityData(')
           ..write('time: $time, ')
-          ..write('timeValue: $timeValue')
+          ..write('timeValue: $timeValue, ')
+          ..write('deviceAddress: $deviceAddress')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(time, timeValue);
+  int get hashCode => Object.hash(time, timeValue, deviceAddress);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is TimestampEntityData &&
           other.time == this.time &&
-          other.timeValue == this.timeValue);
+          other.timeValue == this.timeValue &&
+          other.deviceAddress == this.deviceAddress);
 }
 
 class TimestampEntityCompanion extends UpdateCompanion<TimestampEntityData> {
   final Value<DateTime> time;
   final Value<DateTime> timeValue;
+  final Value<String> deviceAddress;
   final Value<int> rowid;
   const TimestampEntityCompanion({
     this.time = const Value.absent(),
     this.timeValue = const Value.absent(),
+    this.deviceAddress = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   TimestampEntityCompanion.insert({
     required DateTime time,
     required DateTime timeValue,
+    required String deviceAddress,
     this.rowid = const Value.absent(),
   })  : time = Value(time),
-        timeValue = Value(timeValue);
+        timeValue = Value(timeValue),
+        deviceAddress = Value(deviceAddress);
   static Insertable<TimestampEntityData> custom({
     Expression<DateTime>? time,
     Expression<DateTime>? timeValue,
+    Expression<String>? deviceAddress,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (time != null) 'time': time,
       if (timeValue != null) 'time_value': timeValue,
+      if (deviceAddress != null) 'device_address': deviceAddress,
       if (rowid != null) 'rowid': rowid,
     });
   }
 
   TimestampEntityCompanion copyWith(
-      {Value<DateTime>? time, Value<DateTime>? timeValue, Value<int>? rowid}) {
+      {Value<DateTime>? time,
+      Value<DateTime>? timeValue,
+      Value<String>? deviceAddress,
+      Value<int>? rowid}) {
     return TimestampEntityCompanion(
       time: time ?? this.time,
       timeValue: timeValue ?? this.timeValue,
+      deviceAddress: deviceAddress ?? this.deviceAddress,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2103,6 +2408,9 @@ class TimestampEntityCompanion extends UpdateCompanion<TimestampEntityData> {
     if (timeValue.present) {
       map['time_value'] = Variable<DateTime>(timeValue.value);
     }
+    if (deviceAddress.present) {
+      map['device_address'] = Variable<String>(deviceAddress.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2114,6 +2422,7 @@ class TimestampEntityCompanion extends UpdateCompanion<TimestampEntityData> {
     return (StringBuffer('TimestampEntityCompanion(')
           ..write('time: $time, ')
           ..write('timeValue: $timeValue, ')
+          ..write('deviceAddress: $deviceAddress, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2158,6 +2467,7 @@ typedef $$AccelEntityTableCreateCompanionBuilder = AccelEntityCompanion
   required int x,
   required int y,
   required int z,
+  required String deviceAddress,
   Value<int> rowid,
 });
 typedef $$AccelEntityTableUpdateCompanionBuilder = AccelEntityCompanion
@@ -2166,6 +2476,7 @@ typedef $$AccelEntityTableUpdateCompanionBuilder = AccelEntityCompanion
   Value<int> x,
   Value<int> y,
   Value<int> z,
+  Value<String> deviceAddress,
   Value<int> rowid,
 });
 
@@ -2189,6 +2500,9 @@ class $$AccelEntityTableFilterComposer
 
   ColumnFilters<int> get z => $composableBuilder(
       column: $table.z, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => ColumnFilters(column));
 }
 
 class $$AccelEntityTableOrderingComposer
@@ -2211,6 +2525,10 @@ class $$AccelEntityTableOrderingComposer
 
   ColumnOrderings<int> get z => $composableBuilder(
       column: $table.z, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress,
+      builder: (column) => ColumnOrderings(column));
 }
 
 class $$AccelEntityTableAnnotationComposer
@@ -2233,6 +2551,9 @@ class $$AccelEntityTableAnnotationComposer
 
   GeneratedColumn<int> get z =>
       $composableBuilder(column: $table.z, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => column);
 }
 
 class $$AccelEntityTableTableManager extends RootTableManager<
@@ -2265,6 +2586,7 @@ class $$AccelEntityTableTableManager extends RootTableManager<
             Value<int> x = const Value.absent(),
             Value<int> y = const Value.absent(),
             Value<int> z = const Value.absent(),
+            Value<String> deviceAddress = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               AccelEntityCompanion(
@@ -2272,6 +2594,7 @@ class $$AccelEntityTableTableManager extends RootTableManager<
             x: x,
             y: y,
             z: z,
+            deviceAddress: deviceAddress,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -2279,6 +2602,7 @@ class $$AccelEntityTableTableManager extends RootTableManager<
             required int x,
             required int y,
             required int z,
+            required String deviceAddress,
             Value<int> rowid = const Value.absent(),
           }) =>
               AccelEntityCompanion.insert(
@@ -2286,6 +2610,7 @@ class $$AccelEntityTableTableManager extends RootTableManager<
             x: x,
             y: y,
             z: z,
+            deviceAddress: deviceAddress,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -2316,6 +2641,7 @@ typedef $$BatteryInfoEntityTableCreateCompanionBuilder
   required int level,
   required bool isCharging,
   required double voltage,
+  required String deviceAddress,
   Value<int> rowid,
 });
 typedef $$BatteryInfoEntityTableUpdateCompanionBuilder
@@ -2324,6 +2650,7 @@ typedef $$BatteryInfoEntityTableUpdateCompanionBuilder
   Value<int> level,
   Value<bool> isCharging,
   Value<double> voltage,
+  Value<String> deviceAddress,
   Value<int> rowid,
 });
 
@@ -2347,6 +2674,9 @@ class $$BatteryInfoEntityTableFilterComposer
 
   ColumnFilters<double> get voltage => $composableBuilder(
       column: $table.voltage, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => ColumnFilters(column));
 }
 
 class $$BatteryInfoEntityTableOrderingComposer
@@ -2369,6 +2699,10 @@ class $$BatteryInfoEntityTableOrderingComposer
 
   ColumnOrderings<double> get voltage => $composableBuilder(
       column: $table.voltage, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress,
+      builder: (column) => ColumnOrderings(column));
 }
 
 class $$BatteryInfoEntityTableAnnotationComposer
@@ -2391,6 +2725,9 @@ class $$BatteryInfoEntityTableAnnotationComposer
 
   GeneratedColumn<double> get voltage =>
       $composableBuilder(column: $table.voltage, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => column);
 }
 
 class $$BatteryInfoEntityTableTableManager extends RootTableManager<
@@ -2426,6 +2763,7 @@ class $$BatteryInfoEntityTableTableManager extends RootTableManager<
             Value<int> level = const Value.absent(),
             Value<bool> isCharging = const Value.absent(),
             Value<double> voltage = const Value.absent(),
+            Value<String> deviceAddress = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               BatteryInfoEntityCompanion(
@@ -2433,6 +2771,7 @@ class $$BatteryInfoEntityTableTableManager extends RootTableManager<
             level: level,
             isCharging: isCharging,
             voltage: voltage,
+            deviceAddress: deviceAddress,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -2440,6 +2779,7 @@ class $$BatteryInfoEntityTableTableManager extends RootTableManager<
             required int level,
             required bool isCharging,
             required double voltage,
+            required String deviceAddress,
             Value<int> rowid = const Value.absent(),
           }) =>
               BatteryInfoEntityCompanion.insert(
@@ -2447,6 +2787,7 @@ class $$BatteryInfoEntityTableTableManager extends RootTableManager<
             level: level,
             isCharging: isCharging,
             voltage: voltage,
+            deviceAddress: deviceAddress,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -2655,6 +2996,7 @@ typedef $$ErrorCodeEntityTableCreateCompanionBuilder = ErrorCodeEntityCompanion
   required int imuSensor,
   required int magSensor,
   required int batteryMonitor,
+  required String deviceAddress,
   Value<int> rowid,
 });
 typedef $$ErrorCodeEntityTableUpdateCompanionBuilder = ErrorCodeEntityCompanion
@@ -2663,6 +3005,7 @@ typedef $$ErrorCodeEntityTableUpdateCompanionBuilder = ErrorCodeEntityCompanion
   Value<int> imuSensor,
   Value<int> magSensor,
   Value<int> batteryMonitor,
+  Value<String> deviceAddress,
   Value<int> rowid,
 });
 
@@ -2687,6 +3030,9 @@ class $$ErrorCodeEntityTableFilterComposer
   ColumnFilters<int> get batteryMonitor => $composableBuilder(
       column: $table.batteryMonitor,
       builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => ColumnFilters(column));
 }
 
 class $$ErrorCodeEntityTableOrderingComposer
@@ -2710,6 +3056,10 @@ class $$ErrorCodeEntityTableOrderingComposer
   ColumnOrderings<int> get batteryMonitor => $composableBuilder(
       column: $table.batteryMonitor,
       builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress,
+      builder: (column) => ColumnOrderings(column));
 }
 
 class $$ErrorCodeEntityTableAnnotationComposer
@@ -2732,6 +3082,9 @@ class $$ErrorCodeEntityTableAnnotationComposer
 
   GeneratedColumn<int> get batteryMonitor => $composableBuilder(
       column: $table.batteryMonitor, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => column);
 }
 
 class $$ErrorCodeEntityTableTableManager extends RootTableManager<
@@ -2765,6 +3118,7 @@ class $$ErrorCodeEntityTableTableManager extends RootTableManager<
             Value<int> imuSensor = const Value.absent(),
             Value<int> magSensor = const Value.absent(),
             Value<int> batteryMonitor = const Value.absent(),
+            Value<String> deviceAddress = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               ErrorCodeEntityCompanion(
@@ -2772,6 +3126,7 @@ class $$ErrorCodeEntityTableTableManager extends RootTableManager<
             imuSensor: imuSensor,
             magSensor: magSensor,
             batteryMonitor: batteryMonitor,
+            deviceAddress: deviceAddress,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -2779,6 +3134,7 @@ class $$ErrorCodeEntityTableTableManager extends RootTableManager<
             required int imuSensor,
             required int magSensor,
             required int batteryMonitor,
+            required String deviceAddress,
             Value<int> rowid = const Value.absent(),
           }) =>
               ErrorCodeEntityCompanion.insert(
@@ -2786,6 +3142,7 @@ class $$ErrorCodeEntityTableTableManager extends RootTableManager<
             imuSensor: imuSensor,
             magSensor: magSensor,
             batteryMonitor: batteryMonitor,
+            deviceAddress: deviceAddress,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -2816,6 +3173,7 @@ typedef $$GyrosEntityTableCreateCompanionBuilder = GyrosEntityCompanion
   required int x,
   required int y,
   required int z,
+  required String deviceAddress,
   Value<int> rowid,
 });
 typedef $$GyrosEntityTableUpdateCompanionBuilder = GyrosEntityCompanion
@@ -2824,6 +3182,7 @@ typedef $$GyrosEntityTableUpdateCompanionBuilder = GyrosEntityCompanion
   Value<int> x,
   Value<int> y,
   Value<int> z,
+  Value<String> deviceAddress,
   Value<int> rowid,
 });
 
@@ -2847,6 +3206,9 @@ class $$GyrosEntityTableFilterComposer
 
   ColumnFilters<int> get z => $composableBuilder(
       column: $table.z, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => ColumnFilters(column));
 }
 
 class $$GyrosEntityTableOrderingComposer
@@ -2869,6 +3231,10 @@ class $$GyrosEntityTableOrderingComposer
 
   ColumnOrderings<int> get z => $composableBuilder(
       column: $table.z, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress,
+      builder: (column) => ColumnOrderings(column));
 }
 
 class $$GyrosEntityTableAnnotationComposer
@@ -2891,6 +3257,9 @@ class $$GyrosEntityTableAnnotationComposer
 
   GeneratedColumn<int> get z =>
       $composableBuilder(column: $table.z, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => column);
 }
 
 class $$GyrosEntityTableTableManager extends RootTableManager<
@@ -2923,6 +3292,7 @@ class $$GyrosEntityTableTableManager extends RootTableManager<
             Value<int> x = const Value.absent(),
             Value<int> y = const Value.absent(),
             Value<int> z = const Value.absent(),
+            Value<String> deviceAddress = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               GyrosEntityCompanion(
@@ -2930,6 +3300,7 @@ class $$GyrosEntityTableTableManager extends RootTableManager<
             x: x,
             y: y,
             z: z,
+            deviceAddress: deviceAddress,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -2937,6 +3308,7 @@ class $$GyrosEntityTableTableManager extends RootTableManager<
             required int x,
             required int y,
             required int z,
+            required String deviceAddress,
             Value<int> rowid = const Value.absent(),
           }) =>
               GyrosEntityCompanion.insert(
@@ -2944,6 +3316,7 @@ class $$GyrosEntityTableTableManager extends RootTableManager<
             x: x,
             y: y,
             z: z,
+            deviceAddress: deviceAddress,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -2974,6 +3347,7 @@ typedef $$MagneticEntityTableCreateCompanionBuilder = MagneticEntityCompanion
   required int x,
   required int y,
   required int z,
+  required String deviceAddress,
   Value<int> rowid,
 });
 typedef $$MagneticEntityTableUpdateCompanionBuilder = MagneticEntityCompanion
@@ -2982,6 +3356,7 @@ typedef $$MagneticEntityTableUpdateCompanionBuilder = MagneticEntityCompanion
   Value<int> x,
   Value<int> y,
   Value<int> z,
+  Value<String> deviceAddress,
   Value<int> rowid,
 });
 
@@ -3005,6 +3380,9 @@ class $$MagneticEntityTableFilterComposer
 
   ColumnFilters<int> get z => $composableBuilder(
       column: $table.z, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => ColumnFilters(column));
 }
 
 class $$MagneticEntityTableOrderingComposer
@@ -3027,6 +3405,10 @@ class $$MagneticEntityTableOrderingComposer
 
   ColumnOrderings<int> get z => $composableBuilder(
       column: $table.z, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress,
+      builder: (column) => ColumnOrderings(column));
 }
 
 class $$MagneticEntityTableAnnotationComposer
@@ -3049,6 +3431,9 @@ class $$MagneticEntityTableAnnotationComposer
 
   GeneratedColumn<int> get z =>
       $composableBuilder(column: $table.z, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => column);
 }
 
 class $$MagneticEntityTableTableManager extends RootTableManager<
@@ -3082,6 +3467,7 @@ class $$MagneticEntityTableTableManager extends RootTableManager<
             Value<int> x = const Value.absent(),
             Value<int> y = const Value.absent(),
             Value<int> z = const Value.absent(),
+            Value<String> deviceAddress = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               MagneticEntityCompanion(
@@ -3089,6 +3475,7 @@ class $$MagneticEntityTableTableManager extends RootTableManager<
             x: x,
             y: y,
             z: z,
+            deviceAddress: deviceAddress,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -3096,6 +3483,7 @@ class $$MagneticEntityTableTableManager extends RootTableManager<
             required int x,
             required int y,
             required int z,
+            required String deviceAddress,
             Value<int> rowid = const Value.absent(),
           }) =>
               MagneticEntityCompanion.insert(
@@ -3103,6 +3491,7 @@ class $$MagneticEntityTableTableManager extends RootTableManager<
             x: x,
             y: y,
             z: z,
+            deviceAddress: deviceAddress,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -3133,6 +3522,7 @@ typedef $$RollPitchYawEntityTableCreateCompanionBuilder
   required double roll,
   required double pitch,
   required double yaw,
+  required String deviceAddress,
   Value<int> rowid,
 });
 typedef $$RollPitchYawEntityTableUpdateCompanionBuilder
@@ -3141,6 +3531,7 @@ typedef $$RollPitchYawEntityTableUpdateCompanionBuilder
   Value<double> roll,
   Value<double> pitch,
   Value<double> yaw,
+  Value<String> deviceAddress,
   Value<int> rowid,
 });
 
@@ -3164,6 +3555,9 @@ class $$RollPitchYawEntityTableFilterComposer
 
   ColumnFilters<double> get yaw => $composableBuilder(
       column: $table.yaw, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => ColumnFilters(column));
 }
 
 class $$RollPitchYawEntityTableOrderingComposer
@@ -3186,6 +3580,10 @@ class $$RollPitchYawEntityTableOrderingComposer
 
   ColumnOrderings<double> get yaw => $composableBuilder(
       column: $table.yaw, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress,
+      builder: (column) => ColumnOrderings(column));
 }
 
 class $$RollPitchYawEntityTableAnnotationComposer
@@ -3208,6 +3606,9 @@ class $$RollPitchYawEntityTableAnnotationComposer
 
   GeneratedColumn<double> get yaw =>
       $composableBuilder(column: $table.yaw, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => column);
 }
 
 class $$RollPitchYawEntityTableTableManager extends RootTableManager<
@@ -3243,6 +3644,7 @@ class $$RollPitchYawEntityTableTableManager extends RootTableManager<
             Value<double> roll = const Value.absent(),
             Value<double> pitch = const Value.absent(),
             Value<double> yaw = const Value.absent(),
+            Value<String> deviceAddress = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               RollPitchYawEntityCompanion(
@@ -3250,6 +3652,7 @@ class $$RollPitchYawEntityTableTableManager extends RootTableManager<
             roll: roll,
             pitch: pitch,
             yaw: yaw,
+            deviceAddress: deviceAddress,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -3257,6 +3660,7 @@ class $$RollPitchYawEntityTableTableManager extends RootTableManager<
             required double roll,
             required double pitch,
             required double yaw,
+            required String deviceAddress,
             Value<int> rowid = const Value.absent(),
           }) =>
               RollPitchYawEntityCompanion.insert(
@@ -3264,6 +3668,7 @@ class $$RollPitchYawEntityTableTableManager extends RootTableManager<
             roll: roll,
             pitch: pitch,
             yaw: yaw,
+            deviceAddress: deviceAddress,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -3293,12 +3698,14 @@ typedef $$TimestampEntityTableCreateCompanionBuilder = TimestampEntityCompanion
     Function({
   required DateTime time,
   required DateTime timeValue,
+  required String deviceAddress,
   Value<int> rowid,
 });
 typedef $$TimestampEntityTableUpdateCompanionBuilder = TimestampEntityCompanion
     Function({
   Value<DateTime> time,
   Value<DateTime> timeValue,
+  Value<String> deviceAddress,
   Value<int> rowid,
 });
 
@@ -3316,6 +3723,9 @@ class $$TimestampEntityTableFilterComposer
 
   ColumnFilters<DateTime> get timeValue => $composableBuilder(
       column: $table.timeValue, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => ColumnFilters(column));
 }
 
 class $$TimestampEntityTableOrderingComposer
@@ -3332,6 +3742,10 @@ class $$TimestampEntityTableOrderingComposer
 
   ColumnOrderings<DateTime> get timeValue => $composableBuilder(
       column: $table.timeValue, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress,
+      builder: (column) => ColumnOrderings(column));
 }
 
 class $$TimestampEntityTableAnnotationComposer
@@ -3348,6 +3762,9 @@ class $$TimestampEntityTableAnnotationComposer
 
   GeneratedColumn<DateTime> get timeValue =>
       $composableBuilder(column: $table.timeValue, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => column);
 }
 
 class $$TimestampEntityTableTableManager extends RootTableManager<
@@ -3379,21 +3796,25 @@ class $$TimestampEntityTableTableManager extends RootTableManager<
           updateCompanionCallback: ({
             Value<DateTime> time = const Value.absent(),
             Value<DateTime> timeValue = const Value.absent(),
+            Value<String> deviceAddress = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               TimestampEntityCompanion(
             time: time,
             timeValue: timeValue,
+            deviceAddress: deviceAddress,
             rowid: rowid,
           ),
           createCompanionCallback: ({
             required DateTime time,
             required DateTime timeValue,
+            required String deviceAddress,
             Value<int> rowid = const Value.absent(),
           }) =>
               TimestampEntityCompanion.insert(
             time: time,
             timeValue: timeValue,
+            deviceAddress: deviceAddress,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0

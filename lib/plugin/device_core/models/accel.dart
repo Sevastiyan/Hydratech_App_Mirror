@@ -1,9 +1,15 @@
+import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
+
 class Accel {
+  String address;
+  DateTime time;
   final int x;
   final int y;
   final int z;
 
   Accel({
+    required this.address,
+    required this.time,
     required this.x,
     required this.y,
     required this.z,
@@ -12,10 +18,26 @@ class Accel {
   static List<Accel> fromMapToAccList(dynamic map) {
     final List<Accel> accList = [];
     for (var i = 0; i < map['x'].length; i++) {
-      final acc = Accel(x: map['x'][i], y: map['y'][i], z: map['z'][i]);
+      final acc = Accel(
+        address: map['address'],
+        time: DateTime.now(),
+        x: map['x'][i],
+        y: map['y'][i],
+        z: map['z'][i],
+      );
       accList.add(acc);
     }
 
     return accList;
+  }
+
+  AccelEntityData toAccelEntityData() {
+    return AccelEntityData(
+      deviceAddress: address,
+      time: time,
+      x: x,
+      y: y,
+      z: z,
+    );
   }
 }

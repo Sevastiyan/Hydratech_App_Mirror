@@ -1,6 +1,11 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
+import 'package:flex_sense/data/repository/accel_repo/accel_repo.dart';
+import 'package:flex_sense/data/repository/accel_repo/accel_repo_impl.dart';
+import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo.dart';
+import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo_impl.dart';
 import 'package:flex_sense/presentation/globals/global_states/global/global_bloc.dart';
 import 'package:flex_sense/presentation/globals/global_states/system/system_bloc.dart';
 import 'package:flex_sense/presentation/screens/connect_device/bloc/connect_device_screen_bloc.dart';
@@ -13,7 +18,29 @@ import 'package:get_it/get_it.dart';
 final serviceLocator = GetIt.instance;
 
 FutureOr<void> injectDependencies() async {
+  _registerDataSources();
+  _registerRepositories();
   _registerStates();
+}
+
+void _registerDataSources() {
+  serviceLocator.registerLazySingleton<AppDatabase>(
+    () => AppDatabase(),
+  );
+}
+
+void _registerRepositories() {
+  serviceLocator.registerLazySingleton<AccelRepo>(
+    () => AccelRepoImpl(
+      serviceLocator.get<AppDatabase>(),
+    ),
+  );
+
+  serviceLocator.registerLazySingleton<MagneticRepo>(
+    () => MagneticRepoImpl(
+      serviceLocator.get<AppDatabase>(),
+    ),
+  );
 }
 
 void _registerStates() {
