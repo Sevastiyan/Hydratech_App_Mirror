@@ -2459,6 +2459,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         rollPitchYawEntity,
         timestampEntity
       ];
+  @override
+  DriftDatabaseOptions get options =>
+      const DriftDatabaseOptions(storeDateTimeAsText: true);
 }
 
 typedef $$AccelEntityTableCreateCompanionBuilder = AccelEntityCompanion

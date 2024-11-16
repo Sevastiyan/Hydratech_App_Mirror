@@ -58,4 +58,17 @@ class AccelRepoImpl extends AccelRepo {
       Log.e("Error deleting Accel data: $error");
     }
   }
+
+  @override
+  MultiSelectable<AccelEntityData> getLatest({int limit = 1}) {
+    final query = appDatabase.select(appDatabase.accelEntity);
+    query.orderBy([
+      (t) => OrderingTerm(
+            expression: t.time,
+            mode: OrderingMode.desc,
+          ),
+    ]);
+    query.limit(limit);
+    return query;
+  }
 }

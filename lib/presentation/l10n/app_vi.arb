@@ -48,5 +48,10 @@
   "liveGyrosData": "Live Gyros data",
   "liveRawPitchYawData": "Live Raw, Pitch, Yaw data",
   "liveMagneticData": "Live Magnetic data",
+  "viewStoredData": "View stored data",
+  "viewStoredAccel": "View stored Accel",
+  "viewStoredGyros": "View stored Gyros",
+  "viewStoredRollPitchYaw": "View stored Roll Pitch Yaw",
+  "viewStoredMagnetic": "View stored Magnetic",
   "pair": "Pair"
 }

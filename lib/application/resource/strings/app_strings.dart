@@ -28,8 +28,7 @@ class AppStrings {
   static String get disconnect => getLocalization().disconnect;
   static String get connecting => getLocalization().connecting;
   static String get yourDeviceIsBeingConnected => getLocalization().yourDeviceIsBeingConnected;
-  static String get scanningYourDevices =>
-      getLocalization().scanningYourDevices;
+  static String get scanningYourDevices => getLocalization().scanningYourDevices;
   static String get failedToConnect => getLocalization().failedToConnect;
   static String get makeSureDeviceIsTurnedOn => getLocalization().makeSureDeviceIsTurnedOn;
   static String get ok => getLocalization().ok;
@@ -63,5 +62,10 @@ class AppStrings {
   static String get liveGyrosData => getLocalization().liveGyrosData;
   static String get liveRawPitchYawData => getLocalization().liveRawPitchYawData;
   static String get liveMagneticData => getLocalization().liveMagneticData;
+  static String get viewStoredData => getLocalization().viewStoredData;
+  static String get viewStoredAccel => getLocalization().viewStoredAccel;
+  static String get viewStoredGyros => getLocalization().viewStoredGyros;
+  static String get viewStoredRollPitchYaw => getLocalization().viewStoredRollPitchYaw;
+  static String get viewStoredMagnetic => getLocalization().viewStoredMagnetic;
   static String get pair => getLocalization().pair;
 }

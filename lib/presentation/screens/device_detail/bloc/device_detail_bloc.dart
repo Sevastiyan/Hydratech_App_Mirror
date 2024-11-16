@@ -1,9 +1,12 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flex_sense/application/base_bloc/base_cubit.dart';
 import 'package:flex_sense/data/di/service_locator.dart';
 import 'package:flex_sense/data/repository/accel_repo/accel_repo.dart';
+import 'package:flex_sense/data/repository/gyros_repo/gyros_repo.dart';
 import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo.dart';
+import 'package:flex_sense/data/repository/roll_pitch_yaw_repo/roll_pitch_yaw_repo.dart';
 import 'package:flex_sense/plugin/device_core/device_core_plugin.dart';
 import 'package:flex_sense/plugin/device_core/device_event_task.dart';
 import 'package:flex_sense/plugin/device_core/enum/event_enum.dart';
@@ -55,7 +58,6 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
   }
 
   void _setupDeviceEventListener() async {
-    
     _deviceEventListener?.cancel();
     _deviceEventListener = DeviceCorePlugin.listenEvent().listen((task) {
       if (task.data['address'] != state.device!.address) {
@@ -124,10 +126,6 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
     }
 
     emit(state.copyWith(accelList: accList));
-
-    final newAccelEntities = newAccelList.map((e) => e.toAccelEntityData()).toList();
-
-    serviceLocator.get<AccelRepo>().insertAccelDataList(newAccelEntities);
   }
 
   void _updateGyros(DeviceEventTask task) {
@@ -170,8 +168,45 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
     }
 
     emit(state.copyWith(magneticList: magneticList));
+  }
 
-    final newMagneticEntities = newMagneticList.map((e) => e.toMagneticEntityData()).toList();
-    serviceLocator.get<MagneticRepo>().insertMagneticDataList(newMagneticEntities);
+  Future<List<dynamic>> onPressViewStoredAccelData() async {
+    emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.accel));
+
+    final acc = await serviceLocator.get<AccelRepo>().getLatest(limit: 100).get();
+
+    emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.none));
+
+    return acc;
+  }
+
+  Future<List<dynamic>> onPressViewStoredGyrosData() async {
+    emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.gyros));
+
+    final gyros = await serviceLocator.get<GyrosRepo>().getLatest(limit: 100).get();
+
+    emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.none));
+
+    return gyros;
+  }
+
+  Future<List<dynamic>> onPressViewStoredRollPitchYawData() async {
+    emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.rollPitchYaw));
+
+    final rollPitchYaw = await serviceLocator.get<RollPitchYawRepo>().getLatest(limit: 100).get();
+
+    emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.none));
+
+    return rollPitchYaw;
+  }
+
+  Future<List<dynamic>> onPressViewStoredMagneticData() async {
+    emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.magnetic));
+
+    final magnetic = await serviceLocator.get<MagneticRepo>().getLatest(limit: 100).get();
+
+    emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.none));
+
+    return magnetic;
   }
 }

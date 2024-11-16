@@ -28,6 +28,7 @@ part 'app_database.g.dart';
   RollPitchYawEntity,
   TimestampEntity,
 ])
+
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(createDriftIsolateAndConnect().executor);
 

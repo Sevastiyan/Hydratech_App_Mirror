@@ -17,6 +17,7 @@ class Accel {
 
   static List<Accel> fromMapToAccList(dynamic map) {
     final List<Accel> accList = [];
+
     for (var i = 0; i < map['x'].length; i++) {
       final acc = Accel(
         address: map['address'],

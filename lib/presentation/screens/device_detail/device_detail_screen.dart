@@ -16,6 +16,7 @@ import 'package:flex_sense/application/resource/images/app_images.dart';
 import 'package:flex_sense/application/resource/strings/app_strings.dart';
 import 'package:flex_sense/application/resource/styles/app_text_style.dart';
 import 'package:flex_sense/application/resource/value_manager.dart';
+import 'package:flex_sense/presentation/widgets/specifics/stored_data_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -214,6 +215,14 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
             label: AppStrings.liveMagneticData,
             onPressed: _onPressLiveMagneticData,
           ),
+          const SizedBox(height: 16),
+          _buildViewStoredAccel(),
+          const SizedBox(height: 16),
+          _buildViewStoredGyros(),
+          const SizedBox(height: 16),
+          _buildViewStoredRollPitchYaw(),
+          const SizedBox(height: 16),
+          _buildViewStoredMagnetic(),
         ],
       ),
     );
@@ -315,6 +324,215 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
               data: data,
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildViewStoredAccel() {
+    return DeviceDetailViewStoredAccelSelector(
+      builder: (isLoading) => Stack(
+        children: [
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppColors.semanticGreen),
+            onPressed: _onPressViewStoredAccel,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(AppStrings.viewStoredAccel),
+                const SizedBox(width: 8),
+                const Icon(Icons.view_agenda),
+              ],
+            ),
+          ),
+          if (isLoading)
+            Positioned.fill(
+              child: Container(
+                color: AppColors.black1.withOpacity(0.5),
+                child: const Center(
+                  child: CircularProgressIndicator(),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  void _onPressViewStoredAccel() async {
+    final data = await _bloc.onPressViewStoredAccelData();
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+      builder: (_) => FractionallySizedBox(
+        heightFactor: 0.92,
+        child: StoredDataBottomSheet(
+          title: AppStrings.viewStoredAccel,
+          data: data,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildViewStoredGyros() {
+    return DeviceDetailViewStoredGyrosSelector(
+      builder: (isLoading) => Stack(
+        children: [
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppColors.semanticGreen),
+            onPressed: _onPressViewStoredGyros,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(AppStrings.viewStoredGyros),
+                const SizedBox(width: 8),
+                const Icon(Icons.view_agenda),
+              ],
+            ),
+          ),
+          if (isLoading)
+            Positioned.fill(
+              child: Container(
+                color: AppColors.black1.withOpacity(0.5),
+                child: const Center(
+                  child: CircularProgressIndicator(),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  void _onPressViewStoredGyros() async {
+    final data = await _bloc.onPressViewStoredGyrosData();
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+      builder: (_) => FractionallySizedBox(
+        heightFactor: 0.92,
+        child: StoredDataBottomSheet(
+          title: AppStrings.viewStoredGyros,
+          data: data,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildViewStoredRollPitchYaw() {
+    return DeviceDetailViewStoredRollPitchYawSelector(
+      builder: (isLoading) => Stack(
+        children: [
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppColors.semanticGreen),
+            onPressed: _onPressViewStoredRollPitchYaw,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(AppStrings.viewStoredRollPitchYaw),
+                const SizedBox(width: 8),
+                const Icon(Icons.view_agenda),
+              ],
+            ),
+          ),
+          if (isLoading)
+            Positioned.fill(
+              child: Container(
+                color: AppColors.black1.withOpacity(0.5),
+                child: const Center(
+                  child: CircularProgressIndicator(),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  void _onPressViewStoredRollPitchYaw() async {
+    final data = await _bloc.onPressViewStoredRollPitchYawData();
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+      builder: (_) => FractionallySizedBox(
+        heightFactor: 0.92,
+        child: StoredDataBottomSheet(
+          title: AppStrings.viewStoredRollPitchYaw,
+          isRollPitchYaw: true,
+          data: data,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildViewStoredMagnetic() {
+    return DeviceDetailViewStoredMagneticSelector(
+      builder: (isLoading) => Stack(
+        children: [
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppColors.semanticGreen),
+            onPressed: _onPressViewStoredMagnetic,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(AppStrings.viewStoredMagnetic),
+                const SizedBox(width: 8),
+                const Icon(Icons.view_agenda),
+              ],
+            ),
+          ),
+          if (isLoading)
+            Positioned.fill(
+              child: Container(
+                color: AppColors.black1.withOpacity(0.5),
+                child: const Center(
+                  child: CircularProgressIndicator(),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  void _onPressViewStoredMagnetic() async {
+    final data = await _bloc.onPressViewStoredMagneticData();
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+      builder: (_) => FractionallySizedBox(
+        heightFactor: 0.92,
+        child: StoredDataBottomSheet(
+          title: AppStrings.viewStoredMagnetic,
+          data: data,
         ),
       ),
     );

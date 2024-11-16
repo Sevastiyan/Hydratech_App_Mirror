@@ -84,6 +84,7 @@ object ImuNotifiedHandler {
             handler.callBack.onRollPitchYawNotified(rollPitchYaw, handler)
 
         } catch (e: Exception) {
+            println(e)
             e.printStackTrace()
         }
     }

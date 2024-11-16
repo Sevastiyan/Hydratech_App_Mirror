@@ -1,4 +1,5 @@
 import 'package:flex_sense/data/di/service_locator.dart';
+import 'package:flex_sense/presentation/globals/global_states/global/global_bloc.dart';
 import 'package:flex_sense/presentation/l10n/support_locales.dart';
 import 'package:flex_sense/plugin/ble_state/ble_state_plugin.dart';
 import 'package:flex_sense/plugin/device_core/device_core_plugin.dart';
@@ -18,6 +19,7 @@ void main() {
   // Register Flutter plugins
   BleStatePlugin.subscribeBluetoothStateEvents();
   DeviceCorePlugin.subscribeEvents();
+  serviceLocator.get<GlobalBloc>().subscribeDeviceEventListener();
 
   runApp(const MyApp());
 }

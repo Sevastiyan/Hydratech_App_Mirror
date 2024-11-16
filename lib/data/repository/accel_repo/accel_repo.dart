@@ -11,5 +11,9 @@ abstract class AccelRepo {
     DateTime? toTime,
   });
 
+  MultiSelectable<AccelEntityData> getLatest({
+    int limit = 1,
+  });
+
   Future<void> deleteAll();
 }

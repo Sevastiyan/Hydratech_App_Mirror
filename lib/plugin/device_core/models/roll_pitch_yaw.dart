@@ -1,10 +1,16 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
+
 class RollPitchYaw {
+  String address;
+  DateTime time;
   final double roll;
   final double pitch;
   final double yaw;
 
   RollPitchYaw({
+    required this.address,
+    required this.time,
     required this.roll,
     required this.pitch,
     required this.yaw,
@@ -12,11 +18,28 @@ class RollPitchYaw {
 
   static List<RollPitchYaw> fromMapToRollPitchYawList(dynamic map) {
     final List<RollPitchYaw> rollPitchYawList = [];
+    
     for (var i = 0; i < map['roll'].length; i++) {
-      final rollPitchYaw = RollPitchYaw(roll: map['roll'][i], pitch: map['pitch'][i], yaw: map['yaw'][i]);
+      final rollPitchYaw = RollPitchYaw(
+        address: map['address'],
+        time: DateTime.now(),
+        roll: map['roll'][i],
+        pitch: map['pitch'][i],
+        yaw: map['yaw'][i],
+      );
       rollPitchYawList.add(rollPitchYaw);
     }
 
     return rollPitchYawList;
+  }
+
+  RollPitchYawEntityData toRollPitchYawEntityData() {
+    return RollPitchYawEntityData(
+      deviceAddress: address,
+      time: time,
+      roll: roll,
+      pitch: pitch,
+      yaw: yaw,
+    );
   }
 }

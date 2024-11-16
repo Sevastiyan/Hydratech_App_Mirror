@@ -16,6 +16,7 @@ val TAG: String = ReceiveDataHandler::class.java.simpleName
 object ReceiveDataHandler {
 
     fun handle(packet: Packet, handler: DeviceHandler) {
+        Log.d(TAG, "handle: ${packet.header.commandCode}")
         when (packet.header.commandCode) {
 
             /** Responses */

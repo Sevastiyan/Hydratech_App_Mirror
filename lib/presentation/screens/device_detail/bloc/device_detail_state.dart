@@ -9,6 +9,14 @@ import 'package:flex_sense/plugin/device_core/models/magnetic.dart';
 import 'package:flex_sense/plugin/device_core/models/roll_pitch_yaw.dart';
 import 'package:flex_sense/plugin/device_core/models/timestamp.dart';
 
+enum DeviceDetailGettingLocalData {
+  none,
+  accel,
+  gyros,
+  rollPitchYaw,
+  magnetic,
+}
+
 class DeviceDetailState {
   ConnectedDevice? device;
   DeviceInfo? deviceInfo;
@@ -19,6 +27,7 @@ class DeviceDetailState {
   List<Gyros> gyrosList;
   List<RollPitchYaw> rollPitchYawList;
   List<Magnetic> magneticList;
+  DeviceDetailGettingLocalData gettingLocalData;
 
   DeviceDetailState({
     this.device,
@@ -30,6 +39,7 @@ class DeviceDetailState {
     required this.gyrosList,
     required this.rollPitchYawList,
     required this.magneticList,
+    this.gettingLocalData = DeviceDetailGettingLocalData.none,
   });
 
   DeviceDetailState copyWith({
@@ -42,6 +52,7 @@ class DeviceDetailState {
     List<Gyros>? gyrosList,
     List<RollPitchYaw>? rollPitchYawList,
     List<Magnetic>? magneticList,
+    DeviceDetailGettingLocalData? gettingLocalData,
   }) {
     return DeviceDetailState(
       device: device ?? this.device,
@@ -53,6 +64,7 @@ class DeviceDetailState {
       gyrosList: gyrosList ?? this.gyrosList,
       rollPitchYawList: rollPitchYawList ?? this.rollPitchYawList,
       magneticList: magneticList ?? this.magneticList,
+      gettingLocalData: gettingLocalData ?? this.gettingLocalData,
     );
   }
 }

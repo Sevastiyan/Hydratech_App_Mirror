@@ -50,3 +50,47 @@ class DeviceDetailMagneticSelector
           builder: (_, state) => builder(state),
         );
 }
+
+class DeviceDetailViewStoredAccelSelector
+    extends BlocSelector<DeviceDetailBloc, DeviceDetailState, bool> {
+  DeviceDetailViewStoredAccelSelector({
+    super.key,
+    required Widget Function(bool isLoading) builder,
+  }) : super(
+          selector: (state) => state.gettingLocalData == DeviceDetailGettingLocalData.accel,
+          builder: (_, state) => builder(state),
+        );
+}
+
+class DeviceDetailViewStoredGyrosSelector
+    extends BlocSelector<DeviceDetailBloc, DeviceDetailState, bool> {
+  DeviceDetailViewStoredGyrosSelector({
+    super.key,
+    required Widget Function(bool isLoading) builder,
+  }) : super(
+          selector: (state) => state.gettingLocalData == DeviceDetailGettingLocalData.gyros,
+          builder: (_, state) => builder(state),
+        );
+}
+
+class DeviceDetailViewStoredRollPitchYawSelector
+    extends BlocSelector<DeviceDetailBloc, DeviceDetailState, bool> {
+  DeviceDetailViewStoredRollPitchYawSelector({
+    super.key,
+    required Widget Function(bool isLoading) builder,
+  }) : super(
+          selector: (state) => state.gettingLocalData == DeviceDetailGettingLocalData.rollPitchYaw,
+          builder: (_, state) => builder(state),
+        );
+}
+
+class DeviceDetailViewStoredMagneticSelector
+    extends BlocSelector<DeviceDetailBloc, DeviceDetailState, bool> {
+  DeviceDetailViewStoredMagneticSelector({
+    super.key,
+    required Widget Function(bool isLoading) builder,
+  }) : super(
+          selector: (state) => state.gettingLocalData == DeviceDetailGettingLocalData.magnetic,
+          builder: (_, state) => builder(state),
+        );
+}

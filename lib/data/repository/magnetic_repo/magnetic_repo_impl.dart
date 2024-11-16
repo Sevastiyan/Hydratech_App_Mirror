@@ -43,7 +43,6 @@ class MagneticRepoImpl extends MagneticRepo {
 
   @override
   Future<void> insertMagneticDataList(List<MagneticEntityData> magneticEntityList) {
-    print('ínert magnetic data');
     return appDatabase.batch((batch) {
       for (final magneticEntity in magneticEntityList) {
         insertMagneticData(magneticEntity);
@@ -58,5 +57,18 @@ class MagneticRepoImpl extends MagneticRepo {
     } catch (error) {
       Log.e("Error deleting Magnetic data: $error");
     }
+  }
+
+  @override
+  MultiSelectable<MagneticEntityData> getLatest({int limit = 1}) {
+    final query = appDatabase.select(appDatabase.magneticEntity);
+    query.orderBy([
+      (t) => OrderingTerm(
+            expression: t.time,
+            mode: OrderingMode.desc,
+          ),
+    ]);
+    query.limit(limit);
+    return query;
   }
 }

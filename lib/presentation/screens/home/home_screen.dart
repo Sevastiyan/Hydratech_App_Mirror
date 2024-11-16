@@ -11,6 +11,7 @@ import 'package:flex_sense/application/resource/colors/app_colors.dart';
 import 'package:flex_sense/application/resource/images/app_images.dart';
 import 'package:flex_sense/application/resource/strings/app_strings.dart';
 import 'package:flex_sense/application/resource/styles/app_text_style.dart';
+import 'package:flex_sense/presentation/widgets/specifics/stored_data_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -59,6 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   },
                 ),
               ),
+              // _buildViewStoredAccel(),
               _buildAddDeviceBtn(),
             ],
           ),
@@ -119,6 +121,21 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _buildViewStoredAccel() {
+    return FilledButton(
+      style: FilledButton.styleFrom(backgroundColor: AppColors.semanticGreen),
+      onPressed: _onPressViewStoredAccel,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(AppStrings.viewStoredAccel),
+          const SizedBox(width: 8),
+          const Icon(Icons.view_agenda),
+        ],
+      ),
+    );
+  }
+
   Widget _buildAddDeviceBtn() {
     return FilledButton(
       style: FilledButton.styleFrom(backgroundColor: AppColors.primaryBase),
@@ -136,5 +153,27 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _onPressAddDevice() {
     AppNavigation.routeTo(context, AppRoutes.connectingDevice);
+  }
+
+  void _onPressViewStoredAccel() async {
+    final data = await _bloc.onPressViewStoredAccelData();
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+      builder: (_) => FractionallySizedBox(
+        heightFactor: 0.92,
+        child: StoredDataBottomSheet(
+          title: AppStrings.viewStoredData,
+          data: data,
+        ),
+      ),
+    );
   }
 }

@@ -12,4 +12,8 @@ abstract class MagneticRepo {
   });
 
   Future<void> deleteAll();
+
+  MultiSelectable<MagneticEntityData> getLatest({
+    int limit = 1,
+  });
 }
