@@ -5,13 +5,11 @@ import 'dart:ui';
 import 'package:drift/drift.dart';
 import 'package:drift/isolate.dart';
 import 'package:drift/native.dart';
-import 'package:flex_sense/data/data_source/local/drift/entities/accel_entity.dart';
 import 'package:flex_sense/data/data_source/local/drift/entities/battery_info_entity.dart';
 import 'package:flex_sense/data/data_source/local/drift/entities/device_info_entity.dart';
 import 'package:flex_sense/data/data_source/local/drift/entities/error_code_entity.dart';
-import 'package:flex_sense/data/data_source/local/drift/entities/gyros_entity.dart';
+import 'package:flex_sense/data/data_source/local/drift/entities/imu_entity.dart';
 import 'package:flex_sense/data/data_source/local/drift/entities/magnetic_entity.dart';
-import 'package:flex_sense/data/data_source/local/drift/entities/roll_pitch_yaw_entity.dart';
 import 'package:flex_sense/data/data_source/local/drift/entities/timestamp_entity.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -19,13 +17,11 @@ import 'package:path_provider/path_provider.dart';
 part 'app_database.g.dart';
 
 @DriftDatabase(tables: [
-  AccelEntity,
+  ImuEntity,
   BatteryInfoEntity,
   DeviceInfoEntity,
   ErrorCodeEntity,
-  GyrosEntity,
   MagneticEntity,
-  RollPitchYawEntity,
   TimestampEntity,
 ])
 

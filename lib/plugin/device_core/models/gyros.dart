@@ -1,4 +1,4 @@
-import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
+
 
 class Gyros {
   String address;
@@ -29,15 +29,5 @@ class Gyros {
     }
 
     return gyrosList;
-  }
-
-  GyrosEntityData toGyrosEntityData() {
-    return GyrosEntityData(
-      deviceAddress: address,
-      time: time,
-      x: x,
-      y: y,
-      z: z,
-    );
   }
 }

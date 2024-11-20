@@ -1,12 +1,10 @@
 import 'dart:async';
-import 'dart:math';
 
 import 'package:flex_sense/application/base_bloc/base_cubit.dart';
+import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
 import 'package:flex_sense/data/di/service_locator.dart';
-import 'package:flex_sense/data/repository/accel_repo/accel_repo.dart';
-import 'package:flex_sense/data/repository/gyros_repo/gyros_repo.dart';
+import 'package:flex_sense/data/repository/imu_repo/imu_repo.dart';
 import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo.dart';
-import 'package:flex_sense/data/repository/roll_pitch_yaw_repo/roll_pitch_yaw_repo.dart';
 import 'package:flex_sense/plugin/device_core/device_core_plugin.dart';
 import 'package:flex_sense/plugin/device_core/device_event_task.dart';
 import 'package:flex_sense/plugin/device_core/enum/event_enum.dart';
@@ -77,14 +75,8 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
         case EventEnum.onBatteryInfoRsp:
           // _updateBatteryInfo(task);
           break;
-        case EventEnum.onAccNotified:
-          _updateAccel(task);
-          break;
-        case EventEnum.onGyroNotified:
-          _updateGyros(task);
-          break;
-        case EventEnum.onRollPitchYawNotified:
-          _updateRollPitchYaw(task);
+        case EventEnum.onImuNotified:
+          _updateImu(task);
           break;
         case EventEnum.onMagNotified:
           _updateMagnetic(task);
@@ -113,10 +105,16 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
     emit(state.copyWith(batteryInfo: task.toBatteryInfo()));
   }
 
-  void _updateAccel(DeviceEventTask task) {
-    final newAccelList = task.toAccList();
+  void _updateImu(DeviceEventTask task) {
+    final newImuList = task.toImuList();
 
-    final accList = [...state.accelList, ...newAccelList];
+    final newAccList = newImuList.map((e) => e.accel).toList();
+    final newGyrosList = newImuList.map((e) => e.gyros).toList();
+    final newRollPitchYawList = newImuList.map((e) => e.rollPitchYaw).toList();
+
+    final accList = [...state.accelList, ...newAccList];
+    final gyrosList = [...state.gyrosList, ...newGyrosList];
+    final rollPitchYawList = [...state.rollPitchYawList, ...newRollPitchYawList];
 
     // Ensure the list does not exceed the maximum size
     if (accList.length > _maxDataSize) {
@@ -125,35 +123,23 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
       accList.removeRange(0, itemsToRemove);
     }
 
-    emit(state.copyWith(accelList: accList));
-  }
-
-  void _updateGyros(DeviceEventTask task) {
-    final newGyrosList = task.toGyrosList();
-    final gyrosList = [...state.gyrosList, ...newGyrosList];
-
-    // Ensure the list does not exceed the maximum size
     if (gyrosList.length > _maxDataSize) {
       // Remove elements from the beginning
       int itemsToRemove = gyrosList.length - _maxDataSize;
       gyrosList.removeRange(0, itemsToRemove);
     }
 
-    emit(state.copyWith(gyrosList: gyrosList));
-  }
-
-  void _updateRollPitchYaw(DeviceEventTask task) {
-    final newRollPitchYawList = task.toRollPitchYawList();
-    final rollPitchYawList = [...state.rollPitchYawList, ...newRollPitchYawList];
-
-    // Ensure the list does not exceed the maximum size
     if (rollPitchYawList.length > _maxDataSize) {
       // Remove elements from the beginning
       int itemsToRemove = rollPitchYawList.length - _maxDataSize;
       rollPitchYawList.removeRange(0, itemsToRemove);
     }
 
-    emit(state.copyWith(rollPitchYawList: rollPitchYawList));
+    emit(state.copyWith(
+      accelList: accList,
+      gyrosList: gyrosList,
+      rollPitchYawList: rollPitchYawList,
+    ));
   }
 
   void _updateMagnetic(DeviceEventTask task) {
@@ -170,34 +156,14 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
     emit(state.copyWith(magneticList: magneticList));
   }
 
-  Future<List<dynamic>> onPressViewStoredAccelData() async {
-    emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.accel));
+  Future<List<ImuEntityData>> onPressViewStoredImuData() async {
+    emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.imu));
 
-    final acc = await serviceLocator.get<AccelRepo>().getLatest(limit: 100).get();
-
-    emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.none));
-
-    return acc;
-  }
-
-  Future<List<dynamic>> onPressViewStoredGyrosData() async {
-    emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.gyros));
-
-    final gyros = await serviceLocator.get<GyrosRepo>().getLatest(limit: 100).get();
+    final imus = await serviceLocator.get<ImuRepo>().getLatest(limit: 100).get();
 
     emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.none));
 
-    return gyros;
-  }
-
-  Future<List<dynamic>> onPressViewStoredRollPitchYawData() async {
-    emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.rollPitchYaw));
-
-    final rollPitchYaw = await serviceLocator.get<RollPitchYawRepo>().getLatest(limit: 100).get();
-
-    emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.none));
-
-    return rollPitchYaw;
+    return imus;
   }
 
   Future<List<dynamic>> onPressViewStoredMagneticData() async {

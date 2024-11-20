@@ -12,6 +12,7 @@ import com.example.flex_sense.core.model.BatteryInfo
 import com.example.flex_sense.core.model.DeviceInfo
 import com.example.flex_sense.core.model.ErrorCode
 import com.example.flex_sense.core.model.GyroData
+import com.example.flex_sense.core.model.ImuData
 import com.example.flex_sense.core.model.MagneticData
 import com.example.flex_sense.core.model.RollPitchYaw
 import com.example.flex_sense.core.model.TimeStamp
@@ -121,37 +122,27 @@ class DeviceCoreEventPlugin : FlutterPlugin,
         eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_BATTERY_INFO_RSP.value, map))
     }
 
-    override fun onAccNotified(accelData: AccelData, handler: DeviceHandler) {
+    override fun onImuNotified(imuData: ImuData, handler: DeviceHandler) {
         val map = mapOf(
             "address" to handler.getDevice().getAddress(),
-            "x" to accelData.x,
-            "y" to accelData.y,
-            "z" to accelData.z
+            "accel" to mapOf(
+                "x" to imuData.accelData.x,
+                "y" to imuData.accelData.y,
+                "z" to imuData.accelData.z
+            ),
+            "gyros" to mapOf(
+                "x" to imuData.gyroData.x,
+                "y" to imuData.gyroData.y,
+                "z" to imuData.gyroData.z
+            ),
+            "rollPitchYaw" to mapOf(
+                "roll" to imuData.rollPitchYaw.roll,
+                "pitch" to imuData.rollPitchYaw.pitch,
+                "yaw" to imuData.rollPitchYaw.yaw
+            ),
         )
 
-        eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_ACC_NOTIFIED.value, map))
-    }
-
-    override fun onGyroNotified(gyroData: GyroData, handler: DeviceHandler) {
-        val map = mapOf(
-            "address" to handler.getDevice().getAddress(),
-            "x" to gyroData.x,
-            "y" to gyroData.y,
-            "z" to gyroData.z
-        )
-
-        eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_GYRO_NOTIFIED.value, map))
-    }
-
-    override fun onRollPitchYawNotified(rollPitchYaw: RollPitchYaw, handler: DeviceHandler) {
-        val map = mapOf(
-            "address" to handler.getDevice().getAddress(),
-            "roll" to rollPitchYaw.roll,
-            "pitch" to rollPitchYaw.pitch,
-            "yaw" to rollPitchYaw.yaw
-        )
-
-        eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_ROLL_PITCH_YAW_NOTIFIED.value, map))
+        eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_IMU_NOTIFIED.value, map))
     }
 
     override fun onMagNotified(magneticData: MagneticData, handler: DeviceHandler) {

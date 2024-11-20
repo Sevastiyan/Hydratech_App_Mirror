@@ -3,11 +3,10 @@ package com.example.flex_sense.core.handler.notify
 import com.example.flex_sense.core.handler.DeviceHandler
 import com.example.flex_sense.core.model.AccelData
 import com.example.flex_sense.core.model.GyroData
+import com.example.flex_sense.core.model.ImuData
 import com.example.flex_sense.core.model.RollPitchYaw
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-
-const val EXPECTED_SIZE = 240
 
 const val NUM_IMU_VALUES = 60   // Total number of int16_t values
 const val NUM_ROLL_PITCH_YAW_VALUES = 30  // Total number of float values
@@ -32,9 +31,9 @@ object ImuNotifiedHandler {
             buffer.order(ByteOrder.LITTLE_ENDIAN)
 
             // Parse IMU data (60 int16_t values)
-            val imuData = ShortArray(NUM_IMU_VALUES)
+            val rawImuData = ShortArray(NUM_IMU_VALUES)
             for (i in 0 until NUM_IMU_VALUES) {
-                imuData[i] = buffer.short
+                rawImuData[i] = buffer.short
             }
 
             // Parse quaternion data (30 float values)
@@ -49,12 +48,12 @@ object ImuNotifiedHandler {
                 val quatIdx = i * 3
 
                 // Extract accelerometer and gyroscope data
-                val accelX = imuData[imuIdx]
-                val accelY = imuData[imuIdx + 1]
-                val accelZ = imuData[imuIdx + 2]
-                val gyroX = imuData[imuIdx + 3]
-                val gyroY = imuData[imuIdx + 4]
-                val gyroZ = imuData[imuIdx + 5]
+                val accelX = rawImuData[imuIdx]
+                val accelY = rawImuData[imuIdx + 1]
+                val accelZ = rawImuData[imuIdx + 2]
+                val gyroX = rawImuData[imuIdx + 3]
+                val gyroY = rawImuData[imuIdx + 4]
+                val gyroZ = rawImuData[imuIdx + 5]
 
                 // Extract roll, pitch, yaw data
                 val roll = rollPitchYawData[quatIdx]
@@ -75,13 +74,11 @@ object ImuNotifiedHandler {
             }
 
             val accelData = AccelData(accelXs, accelYs, accelZs)
-            handler.callBack.onAccNotified(accelData, handler)
-
             val gyroData = GyroData(gyroXs, gyroYs, gyroZs)
-            handler.callBack.onGyroNotified(gyroData, handler)
-
             val rollPitchYaw = RollPitchYaw(rolls, pitches, yaws)
-            handler.callBack.onRollPitchYawNotified(rollPitchYaw, handler)
+            val imuData = ImuData(accelData, gyroData, rollPitchYaw)
+
+            handler.callBack.onImuNotified(imuData, handler)
 
         } catch (e: Exception) {
             println(e)

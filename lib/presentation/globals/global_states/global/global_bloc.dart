@@ -2,10 +2,8 @@ import 'dart:async';
 
 import 'package:flex_sense/application/base_bloc/base_cubit.dart';
 import 'package:flex_sense/data/di/service_locator.dart';
-import 'package:flex_sense/data/repository/accel_repo/accel_repo.dart';
-import 'package:flex_sense/data/repository/gyros_repo/gyros_repo.dart';
+import 'package:flex_sense/data/repository/imu_repo/imu_repo.dart';
 import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo.dart';
-import 'package:flex_sense/data/repository/roll_pitch_yaw_repo/roll_pitch_yaw_repo.dart';
 import 'package:flex_sense/plugin/device_core/device_core_plugin.dart';
 import 'package:flex_sense/plugin/device_core/device_event_task.dart';
 import 'package:flex_sense/plugin/device_core/enum/event_enum.dart';
@@ -37,14 +35,8 @@ class GlobalBloc extends BaseCubit<GlobalState> {
     _deviceEventListener?.cancel();
     _deviceEventListener = DeviceCorePlugin.listenEvent().listen((task) {
       switch (task.event) {
-        case EventEnum.onAccNotified:
-          _saveAccel(task);
-          break;
-        case EventEnum.onGyroNotified:
-          _saveGyros(task);
-          break;
-        case EventEnum.onRollPitchYawNotified:
-          _saveRollPitchYaw(task);
+        case EventEnum.onImuNotified:
+          _saveImu(task);
           break;
         case EventEnum.onMagNotified:
           _saveMagnetic(task);
@@ -57,25 +49,11 @@ class GlobalBloc extends BaseCubit<GlobalState> {
     });
   }
 
-  void _saveAccel(DeviceEventTask task) {
-    final newAccelList = task.toAccList();
-    final newAccelEntities = newAccelList.map((e) => e.toAccelEntityData()).toList();
+  void _saveImu(DeviceEventTask task) {
+    final newImuList = task.toImuList();
+    final newImuEntities = newImuList.map((e) => e.toImuEntityData()).toList();
 
-    serviceLocator.get<AccelRepo>().insertAccelDataList(newAccelEntities);
-  }
-
-  void _saveGyros(DeviceEventTask task) {
-    final newGyrosList = task.toGyrosList();
-    final newGyrosEntities = newGyrosList.map((e) => e.toGyrosEntityData()).toList();
-
-    serviceLocator.get<GyrosRepo>().insertGyrosDataList(newGyrosEntities);
-  }
-
-  void _saveRollPitchYaw(DeviceEventTask task) {
-    final newRollPitchYawList = task.toRollPitchYawList();
-    final newRollPitchYawEntities = newRollPitchYawList.map((e) => e.toRollPitchYawEntityData()).toList();
-
-    serviceLocator.get<RollPitchYawRepo>().insertRollPitchYawDataList(newRollPitchYawEntities);
+    serviceLocator.get<ImuRepo>().insertImuDataList(newImuEntities);
   }
 
   void _saveMagnetic(DeviceEventTask task) {

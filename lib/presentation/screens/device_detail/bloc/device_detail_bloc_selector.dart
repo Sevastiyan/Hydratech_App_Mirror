@@ -57,29 +57,7 @@ class DeviceDetailViewStoredAccelSelector
     super.key,
     required Widget Function(bool isLoading) builder,
   }) : super(
-          selector: (state) => state.gettingLocalData == DeviceDetailGettingLocalData.accel,
-          builder: (_, state) => builder(state),
-        );
-}
-
-class DeviceDetailViewStoredGyrosSelector
-    extends BlocSelector<DeviceDetailBloc, DeviceDetailState, bool> {
-  DeviceDetailViewStoredGyrosSelector({
-    super.key,
-    required Widget Function(bool isLoading) builder,
-  }) : super(
-          selector: (state) => state.gettingLocalData == DeviceDetailGettingLocalData.gyros,
-          builder: (_, state) => builder(state),
-        );
-}
-
-class DeviceDetailViewStoredRollPitchYawSelector
-    extends BlocSelector<DeviceDetailBloc, DeviceDetailState, bool> {
-  DeviceDetailViewStoredRollPitchYawSelector({
-    super.key,
-    required Widget Function(bool isLoading) builder,
-  }) : super(
-          selector: (state) => state.gettingLocalData == DeviceDetailGettingLocalData.rollPitchYaw,
+          selector: (state) => state.gettingLocalData == DeviceDetailGettingLocalData.imu,
           builder: (_, state) => builder(state),
         );
 }

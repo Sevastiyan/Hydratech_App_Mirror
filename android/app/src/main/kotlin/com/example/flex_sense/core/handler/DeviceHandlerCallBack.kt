@@ -1,12 +1,10 @@
 package com.example.flex_sense.core.handler
 
-import com.example.flex_sense.core.model.AccelData
 import com.example.flex_sense.core.model.BatteryInfo
 import com.example.flex_sense.core.model.DeviceInfo
 import com.example.flex_sense.core.model.ErrorCode
-import com.example.flex_sense.core.model.GyroData
+import com.example.flex_sense.core.model.ImuData
 import com.example.flex_sense.core.model.MagneticData
-import com.example.flex_sense.core.model.RollPitchYaw
 import com.example.flex_sense.core.model.TimeStamp
 
 interface DeviceHandlerCallBack {
@@ -21,9 +19,7 @@ interface DeviceHandlerCallBack {
     fun onBatteryInfoRsp(batteryInfo: BatteryInfo, handler: DeviceHandler)
 
     // Streaming data
-    fun onAccNotified(accelData: AccelData, handler: DeviceHandler)
-    fun onGyroNotified(gyroData: GyroData, handler: DeviceHandler)
-    fun onRollPitchYawNotified(rollPitchYaw: RollPitchYaw, handler: DeviceHandler)
+    fun onImuNotified(imuData: ImuData, handler: DeviceHandler)
     fun onMagNotified(magneticData: MagneticData, handler: DeviceHandler)
     fun onPressureNotified(handler: DeviceHandler)
 }

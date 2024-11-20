@@ -1,5 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
+
 
 class RollPitchYaw {
   String address;
@@ -31,15 +31,5 @@ class RollPitchYaw {
     }
 
     return rollPitchYawList;
-  }
-
-  RollPitchYawEntityData toRollPitchYawEntityData() {
-    return RollPitchYawEntityData(
-      deviceAddress: address,
-      time: time,
-      roll: roll,
-      pitch: pitch,
-      yaw: yaw,
-    );
   }
 }

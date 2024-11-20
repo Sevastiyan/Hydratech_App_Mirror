@@ -1,4 +1,4 @@
-import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
+
 
 class Accel {
   String address;
@@ -30,15 +30,5 @@ class Accel {
     }
 
     return accList;
-  }
-
-  AccelEntityData toAccelEntityData() {
-    return AccelEntityData(
-      deviceAddress: address,
-      time: time,
-      x: x,
-      y: y,
-      z: z,
-    );
   }
 }

@@ -11,9 +11,7 @@ import 'package:flex_sense/plugin/device_core/models/timestamp.dart';
 
 enum DeviceDetailGettingLocalData {
   none,
-  accel,
-  gyros,
-  rollPitchYaw,
+  imu,
   magnetic,
 }
 

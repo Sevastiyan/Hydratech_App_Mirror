@@ -2,14 +2,18 @@
 import 'package:flex_sense/application/resource/colors/app_colors.dart';
 import 'package:flex_sense/application/resource/fonts/app_font.dart';
 import 'package:flex_sense/application/resource/styles/app_text_style.dart';
+import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
+import 'package:flex_sense/data/di/service_locator.dart';
+import 'package:flex_sense/data/repository/imu_repo/imu_repo.dart';
 import 'package:flex_sense/presentation/navigation/app_navigation.dart';
 import 'package:flex_sense/presentation/widgets/commons/app_bar/custom_app_bar.dart';
+import 'package:flex_sense/presentation/widgets/commons/button/filled_button.dart';
 import 'package:flutter/material.dart';
 import 'package:to_csv/to_csv.dart' as exportCSV;
 
 class StoredDataBottomSheet extends StatefulWidget {
   final String? title;
-  final List<dynamic> data;
+  final List<ImuEntityData> data;
   final bool isRollPitchYaw;
 
   const StoredDataBottomSheet({
@@ -24,18 +28,39 @@ class StoredDataBottomSheet extends StatefulWidget {
 }
 
 class _StoredDataBottomSheetState extends State<StoredDataBottomSheet> {
-  final headers = ['Time', 'X', 'Y', 'Z'];
+  final headers = [
+    'Time',
+    'AccX',
+    'AccY',
+    'AccZ',
+    'GyrosX',
+    'GyrosY',
+    'GyrosZ',
+    'Roll',
+    'Pitch',
+    'Yaw',
+  ];
+  var _isDeleting = false;
+  var _isExportingAll = false;
 
-  void _setupListOfLists() async {
+  Future<void> _exportDataToExcel(List<ImuEntityData> data) async {
     List<List<String>> listOfLists = [];
-    for (var i = 0; i < widget.data.length; i++) {
-      final element = widget.data[i];
+    for (var i = 0; i < data.length; i++) {
+      final element = data[i];
+
       final list = [
         element.time.toString(),
-        widget.isRollPitchYaw ? element.roll.toString() : element.x.toString(),
-        widget.isRollPitchYaw ? element.pitch.toString() : element.y.toString(),
-        widget.isRollPitchYaw ? element.yaw.toString() : element.z.toString(),
+        element.accX.toString(),
+        element.accY.toString(),
+        element.accZ.toString(),
+        element.gyrosX.toString(),
+        element.gyrosY.toString(),
+        element.gyrosZ.toString(),
+        element.roll.toString(),
+        element.pitch.toString(),
+        element.yaw.toString(),
       ];
+
       listOfLists.add(list);
     }
 
@@ -45,6 +70,35 @@ class _StoredDataBottomSheetState extends State<StoredDataBottomSheet> {
       setHeadersInFirstRow: true,
     );
     print("exported");
+  }
+
+  void _exportAllData() async {
+    setState(() {
+      _isExportingAll = true;
+    });
+    final data = await serviceLocator.get<ImuRepo>().get().get();
+
+    await _exportDataToExcel(data);
+
+    setState(() {
+      _isExportingAll = false;
+    });
+  }
+
+  void _deleteAllData() async {
+    setState(() {
+      _isDeleting = true;
+    });
+    await serviceLocator.get<ImuRepo>().deleteAll();
+
+    setState(() {
+      _isDeleting = false;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Deleted all data'),
+      ),
+    );
   }
 
   @override
@@ -62,7 +116,7 @@ class _StoredDataBottomSheetState extends State<StoredDataBottomSheet> {
         actionButtons: [
           IconButton(
             icon: Icon(Icons.save_alt, color: AppColors.black1),
-            onPressed: _setupListOfLists,
+            onPressed: () => _exportDataToExcel(widget.data),
           ),
         ],
       ),
@@ -70,6 +124,26 @@ class _StoredDataBottomSheetState extends State<StoredDataBottomSheet> {
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: Column(
           children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: FilledButtonApp(
+                    label: "Export all data",
+                    isLoading: _isExportingAll,
+                    onPressed: _exportAllData,
+                  ),
+                ),
+                Expanded(
+                  child: FilledButtonApp(
+                    isLoading: _isDeleting,
+                    label: "Delete all data",
+                    color: AppColors.redBase,
+                    onPressed: _deleteAllData,
+                  ),
+                ),
+              ],
+            ),
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
@@ -81,12 +155,16 @@ class _StoredDataBottomSheetState extends State<StoredDataBottomSheet> {
               child: ListView.builder(
                 itemCount: widget.data.length,
                 itemBuilder: (context, index) {
-                  final element = widget.data[index];
+                  final imu = widget.data[index];
                   return ListTile(
                     title: Text(
-                      'Time: ${element.time}\nX: ${widget.isRollPitchYaw ? element.roll : element.x}, Y: ${widget.isRollPitchYaw ? element.pitch : element.y}, Z: ${widget.isRollPitchYaw ? element.yaw : element.z}',
-                      style:
-                          AppTextStyles.regular(color: AppColors.black1, fontSize: AppFontSize.s16),
+                      '''Time: ${imu.time}\nAccX: ${imu.accX}, AccY: ${imu.accY}, AccZ: ${imu.accZ},\nGyrosX: ${imu.gyrosX}, GyrosY: ${imu.gyrosY}, GyrosZ: ${imu.gyrosZ},\nRoll: ${imu.roll}\nPitch: ${imu.pitch}\nYaw: ${imu.yaw},
+                      ''',
+                      style: AppTextStyles.regular(
+                        color: AppColors.black1,
+                        fontSize: AppFontSize.s16,
+                      ),
+                      textAlign: TextAlign.left,
                     ),
                     shape: Border.all(color: AppColors.black1),
                   );

@@ -14,9 +14,7 @@ enum class DeviceCoreEvent(val value: String) {
     ON_BATTERY_INFO_RSP("onBatteryInfoRsp"),
 
     // Streaming data
-    ON_ACC_NOTIFIED("onAccNotified"),
-    ON_GYRO_NOTIFIED("onGyroNotified"),
-    ON_ROLL_PITCH_YAW_NOTIFIED("onRollPitchYawNotified"),
+    ON_IMU_NOTIFIED("onImuNotified"),
     ON_MAG_NOTIFIED("onMagNotified"),
     ON_PRESSURE_NOTIFIED("onPressureNotified"),
 }

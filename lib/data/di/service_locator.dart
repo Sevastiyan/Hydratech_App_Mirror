@@ -2,14 +2,10 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
-import 'package:flex_sense/data/repository/accel_repo/accel_repo.dart';
-import 'package:flex_sense/data/repository/accel_repo/accel_repo_impl.dart';
-import 'package:flex_sense/data/repository/gyros_repo/gyros_repo.dart';
-import 'package:flex_sense/data/repository/gyros_repo/gyros_repo_impl.dart';
+import 'package:flex_sense/data/repository/imu_repo/imu_repo.dart';
+import 'package:flex_sense/data/repository/imu_repo/imu_repo_impl.dart';
 import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo.dart';
 import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo_impl.dart';
-import 'package:flex_sense/data/repository/roll_pitch_yaw_repo/roll_pitch_yaw_repo.dart';
-import 'package:flex_sense/data/repository/roll_pitch_yaw_repo/roll_pitch_yaw_repo_impl.dart';
 import 'package:flex_sense/presentation/globals/global_states/global/global_bloc.dart';
 import 'package:flex_sense/presentation/globals/global_states/system/system_bloc.dart';
 import 'package:flex_sense/presentation/screens/connect_device/bloc/connect_device_screen_bloc.dart';
@@ -34,20 +30,8 @@ void _registerDataSources() {
 }
 
 void _registerRepositories() {
-  serviceLocator.registerLazySingleton<AccelRepo>(
-    () => AccelRepoImpl(
-      serviceLocator.get<AppDatabase>(),
-    ),
-  );
-
-  serviceLocator.registerLazySingleton<GyrosRepo>(
-    () => GyrosRepoImpl(
-      serviceLocator.get<AppDatabase>(),
-    ),
-  );
-
-  serviceLocator.registerLazySingleton<RollPitchYawRepo>(
-    () => RollPitchYawRepoImpl(
+  serviceLocator.registerLazySingleton<ImuRepo>(
+    () => ImuRepoImpl(
       serviceLocator.get<AppDatabase>(),
     ),
   );

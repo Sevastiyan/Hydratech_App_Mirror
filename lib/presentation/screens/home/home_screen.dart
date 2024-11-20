@@ -121,20 +121,20 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildViewStoredAccel() {
-    return FilledButton(
-      style: FilledButton.styleFrom(backgroundColor: AppColors.semanticGreen),
-      onPressed: _onPressViewStoredAccel,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(AppStrings.viewStoredAccel),
-          const SizedBox(width: 8),
-          const Icon(Icons.view_agenda),
-        ],
-      ),
-    );
-  }
+  // Widget _buildViewStoredAccel() {
+  //   return FilledButton(
+  //     style: FilledButton.styleFrom(backgroundColor: AppColors.semanticGreen),
+  //     onPressed: _onPressViewStoredAccel,
+  //     child: Row(
+  //       mainAxisSize: MainAxisSize.min,
+  //       children: [
+  //         Text(AppStrings.viewStoredAccel),
+  //         const SizedBox(width: 8),
+  //         const Icon(Icons.view_agenda),
+  //       ],
+  //     ),
+  //   );
+  // }
 
   Widget _buildAddDeviceBtn() {
     return FilledButton(
@@ -155,25 +155,25 @@ class _HomeScreenState extends State<HomeScreen> {
     AppNavigation.routeTo(context, AppRoutes.connectingDevice);
   }
 
-  void _onPressViewStoredAccel() async {
-    final data = await _bloc.onPressViewStoredAccelData();
+  // void _onPressViewStoredAccel() async {
+  //   final data = await _bloc.onPressViewStoredAccelData();
 
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(20),
-          topRight: Radius.circular(20),
-        ),
-      ),
-      builder: (_) => FractionallySizedBox(
-        heightFactor: 0.92,
-        child: StoredDataBottomSheet(
-          title: AppStrings.viewStoredData,
-          data: data,
-        ),
-      ),
-    );
-  }
+  //   showModalBottomSheet(
+  //     context: context,
+  //     isScrollControlled: true,
+  //     shape: const RoundedRectangleBorder(
+  //       borderRadius: BorderRadius.only(
+  //         topLeft: Radius.circular(20),
+  //         topRight: Radius.circular(20),
+  //       ),
+  //     ),
+  //     builder: (_) => FractionallySizedBox(
+  //       heightFactor: 0.92,
+  //       child: StoredDataBottomSheet(
+  //         title: AppStrings.viewStoredData,
+  //         data: data,
+  //       ),
+  //     ),
+  //   );
+  // }
 }

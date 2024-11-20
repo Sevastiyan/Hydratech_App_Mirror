@@ -11,13 +11,11 @@ import com.example.flex_sense.ble.BleScanner
 import com.example.flex_sense.ble.BleStateController
 import com.example.flex_sense.core.handler.DeviceHandler
 import com.example.flex_sense.core.handler.DeviceHandlerCallBack
-import com.example.flex_sense.core.model.AccelData
 import com.example.flex_sense.core.model.BatteryInfo
 import com.example.flex_sense.core.model.DeviceInfo
 import com.example.flex_sense.core.model.ErrorCode
-import com.example.flex_sense.core.model.GyroData
+import com.example.flex_sense.core.model.ImuData
 import com.example.flex_sense.core.model.MagneticData
-import com.example.flex_sense.core.model.RollPitchYaw
 import com.example.flex_sense.core.model.TimeStamp
 import com.example.flex_sense.util.SingletonHolder
 import java.util.Timer
@@ -26,6 +24,7 @@ import kotlin.concurrent.timerTask
 class CoreHandler private constructor(private val context: Context) : DeviceHandlerCallBack,
     BleStateController.BluetoothStateListener {
     private val tag = CoreHandler::class.java.simpleName
+
     companion object : SingletonHolder<CoreHandler, Context>(::CoreHandler)
 
     // Device properties
@@ -214,16 +213,8 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
         coreHandlerCallBack?.onBatteryInfoRsp(batteryInfo, handler)
     }
 
-    override fun onAccNotified(accelData: AccelData, handler: DeviceHandler) {
-        coreHandlerCallBack?.onAccNotified(accelData, handler)
-    }
-
-    override fun onGyroNotified(gyroData: GyroData, handler: DeviceHandler) {
-        coreHandlerCallBack?.onGyroNotified(gyroData, handler)
-    }
-
-    override fun onRollPitchYawNotified(rollPitchYaw: RollPitchYaw, handler: DeviceHandler) {
-        coreHandlerCallBack?.onRollPitchYawNotified(rollPitchYaw, handler)
+    override fun onImuNotified(imuData: ImuData, handler: DeviceHandler) {
+        coreHandlerCallBack?.onImuNotified(imuData, handler)
     }
 
     override fun onMagNotified(magneticData: MagneticData, handler: DeviceHandler) {

@@ -3,71 +3,92 @@
 part of 'app_database.dart';
 
 // ignore_for_file: type=lint
-class $AccelEntityTable extends AccelEntity
-    with TableInfo<$AccelEntityTable, AccelEntityData> {
+class $ImuEntityTable extends ImuEntity
+    with TableInfo<$ImuEntityTable, ImuEntityData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
-  $AccelEntityTable(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _timeMeta = const VerificationMeta('time');
-  @override
-  late final GeneratedColumn<DateTime> time = GeneratedColumn<DateTime>(
-      'time', aliasedName, false,
-      type: DriftSqlType.dateTime, requiredDuringInsert: true);
-  static const VerificationMeta _xMeta = const VerificationMeta('x');
-  @override
-  late final GeneratedColumn<int> x = GeneratedColumn<int>(
-      'x', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
-  static const VerificationMeta _yMeta = const VerificationMeta('y');
-  @override
-  late final GeneratedColumn<int> y = GeneratedColumn<int>(
-      'y', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
-  static const VerificationMeta _zMeta = const VerificationMeta('z');
-  @override
-  late final GeneratedColumn<int> z = GeneratedColumn<int>(
-      'z', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
+  $ImuEntityTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _deviceAddressMeta =
       const VerificationMeta('deviceAddress');
   @override
   late final GeneratedColumn<String> deviceAddress = GeneratedColumn<String>(
       'device_address', aliasedName, false,
       type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _timeMeta = const VerificationMeta('time');
   @override
-  List<GeneratedColumn> get $columns => [time, x, y, z, deviceAddress];
+  late final GeneratedColumn<DateTime> time = GeneratedColumn<DateTime>(
+      'time', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _accXMeta = const VerificationMeta('accX');
+  @override
+  late final GeneratedColumn<int> accX = GeneratedColumn<int>(
+      'acc_x', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _accYMeta = const VerificationMeta('accY');
+  @override
+  late final GeneratedColumn<int> accY = GeneratedColumn<int>(
+      'acc_y', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _accZMeta = const VerificationMeta('accZ');
+  @override
+  late final GeneratedColumn<int> accZ = GeneratedColumn<int>(
+      'acc_z', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _gyrosXMeta = const VerificationMeta('gyrosX');
+  @override
+  late final GeneratedColumn<int> gyrosX = GeneratedColumn<int>(
+      'gyros_x', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _gyrosYMeta = const VerificationMeta('gyrosY');
+  @override
+  late final GeneratedColumn<int> gyrosY = GeneratedColumn<int>(
+      'gyros_y', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _gyrosZMeta = const VerificationMeta('gyrosZ');
+  @override
+  late final GeneratedColumn<int> gyrosZ = GeneratedColumn<int>(
+      'gyros_z', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _rollMeta = const VerificationMeta('roll');
+  @override
+  late final GeneratedColumn<double> roll = GeneratedColumn<double>(
+      'roll', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _pitchMeta = const VerificationMeta('pitch');
+  @override
+  late final GeneratedColumn<double> pitch = GeneratedColumn<double>(
+      'pitch', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _yawMeta = const VerificationMeta('yaw');
+  @override
+  late final GeneratedColumn<double> yaw = GeneratedColumn<double>(
+      'yaw', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [
+        deviceAddress,
+        time,
+        accX,
+        accY,
+        accZ,
+        gyrosX,
+        gyrosY,
+        gyrosZ,
+        roll,
+        pitch,
+        yaw
+      ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
-  static const String $name = 'accel_entity';
+  static const String $name = 'imu_entity';
   @override
-  VerificationContext validateIntegrity(Insertable<AccelEntityData> instance,
+  VerificationContext validateIntegrity(Insertable<ImuEntityData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('time')) {
-      context.handle(
-          _timeMeta, time.isAcceptableOrUnknown(data['time']!, _timeMeta));
-    } else if (isInserting) {
-      context.missing(_timeMeta);
-    }
-    if (data.containsKey('x')) {
-      context.handle(_xMeta, x.isAcceptableOrUnknown(data['x']!, _xMeta));
-    } else if (isInserting) {
-      context.missing(_xMeta);
-    }
-    if (data.containsKey('y')) {
-      context.handle(_yMeta, y.isAcceptableOrUnknown(data['y']!, _yMeta));
-    } else if (isInserting) {
-      context.missing(_yMeta);
-    }
-    if (data.containsKey('z')) {
-      context.handle(_zMeta, z.isAcceptableOrUnknown(data['z']!, _zMeta));
-    } else if (isInserting) {
-      context.missing(_zMeta);
-    }
     if (data.containsKey('device_address')) {
       context.handle(
           _deviceAddressMeta,
@@ -76,194 +97,385 @@ class $AccelEntityTable extends AccelEntity
     } else if (isInserting) {
       context.missing(_deviceAddressMeta);
     }
+    if (data.containsKey('time')) {
+      context.handle(
+          _timeMeta, time.isAcceptableOrUnknown(data['time']!, _timeMeta));
+    } else if (isInserting) {
+      context.missing(_timeMeta);
+    }
+    if (data.containsKey('acc_x')) {
+      context.handle(
+          _accXMeta, accX.isAcceptableOrUnknown(data['acc_x']!, _accXMeta));
+    } else if (isInserting) {
+      context.missing(_accXMeta);
+    }
+    if (data.containsKey('acc_y')) {
+      context.handle(
+          _accYMeta, accY.isAcceptableOrUnknown(data['acc_y']!, _accYMeta));
+    } else if (isInserting) {
+      context.missing(_accYMeta);
+    }
+    if (data.containsKey('acc_z')) {
+      context.handle(
+          _accZMeta, accZ.isAcceptableOrUnknown(data['acc_z']!, _accZMeta));
+    } else if (isInserting) {
+      context.missing(_accZMeta);
+    }
+    if (data.containsKey('gyros_x')) {
+      context.handle(_gyrosXMeta,
+          gyrosX.isAcceptableOrUnknown(data['gyros_x']!, _gyrosXMeta));
+    } else if (isInserting) {
+      context.missing(_gyrosXMeta);
+    }
+    if (data.containsKey('gyros_y')) {
+      context.handle(_gyrosYMeta,
+          gyrosY.isAcceptableOrUnknown(data['gyros_y']!, _gyrosYMeta));
+    } else if (isInserting) {
+      context.missing(_gyrosYMeta);
+    }
+    if (data.containsKey('gyros_z')) {
+      context.handle(_gyrosZMeta,
+          gyrosZ.isAcceptableOrUnknown(data['gyros_z']!, _gyrosZMeta));
+    } else if (isInserting) {
+      context.missing(_gyrosZMeta);
+    }
+    if (data.containsKey('roll')) {
+      context.handle(
+          _rollMeta, roll.isAcceptableOrUnknown(data['roll']!, _rollMeta));
+    } else if (isInserting) {
+      context.missing(_rollMeta);
+    }
+    if (data.containsKey('pitch')) {
+      context.handle(
+          _pitchMeta, pitch.isAcceptableOrUnknown(data['pitch']!, _pitchMeta));
+    } else if (isInserting) {
+      context.missing(_pitchMeta);
+    }
+    if (data.containsKey('yaw')) {
+      context.handle(
+          _yawMeta, yaw.isAcceptableOrUnknown(data['yaw']!, _yawMeta));
+    } else if (isInserting) {
+      context.missing(_yawMeta);
+    }
     return context;
   }
 
   @override
   Set<GeneratedColumn> get $primaryKey => {time};
   @override
-  AccelEntityData map(Map<String, dynamic> data, {String? tablePrefix}) {
+  ImuEntityData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return AccelEntityData(
-      time: attachedDatabase.typeMapping
-          .read(DriftSqlType.dateTime, data['${effectivePrefix}time'])!,
-      x: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}x'])!,
-      y: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}y'])!,
-      z: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}z'])!,
+    return ImuEntityData(
       deviceAddress: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}device_address'])!,
+      time: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}time'])!,
+      accX: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}acc_x'])!,
+      accY: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}acc_y'])!,
+      accZ: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}acc_z'])!,
+      gyrosX: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}gyros_x'])!,
+      gyrosY: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}gyros_y'])!,
+      gyrosZ: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}gyros_z'])!,
+      roll: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}roll'])!,
+      pitch: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}pitch'])!,
+      yaw: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}yaw'])!,
     );
   }
 
   @override
-  $AccelEntityTable createAlias(String alias) {
-    return $AccelEntityTable(attachedDatabase, alias);
+  $ImuEntityTable createAlias(String alias) {
+    return $ImuEntityTable(attachedDatabase, alias);
   }
 }
 
-class AccelEntityData extends DataClass implements Insertable<AccelEntityData> {
-  final DateTime time;
-  final int x;
-  final int y;
-  final int z;
+class ImuEntityData extends DataClass implements Insertable<ImuEntityData> {
   final String deviceAddress;
-  const AccelEntityData(
-      {required this.time,
-      required this.x,
-      required this.y,
-      required this.z,
-      required this.deviceAddress});
+  final DateTime time;
+  final int accX;
+  final int accY;
+  final int accZ;
+  final int gyrosX;
+  final int gyrosY;
+  final int gyrosZ;
+  final double roll;
+  final double pitch;
+  final double yaw;
+  const ImuEntityData(
+      {required this.deviceAddress,
+      required this.time,
+      required this.accX,
+      required this.accY,
+      required this.accZ,
+      required this.gyrosX,
+      required this.gyrosY,
+      required this.gyrosZ,
+      required this.roll,
+      required this.pitch,
+      required this.yaw});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
-    map['time'] = Variable<DateTime>(time);
-    map['x'] = Variable<int>(x);
-    map['y'] = Variable<int>(y);
-    map['z'] = Variable<int>(z);
     map['device_address'] = Variable<String>(deviceAddress);
+    map['time'] = Variable<DateTime>(time);
+    map['acc_x'] = Variable<int>(accX);
+    map['acc_y'] = Variable<int>(accY);
+    map['acc_z'] = Variable<int>(accZ);
+    map['gyros_x'] = Variable<int>(gyrosX);
+    map['gyros_y'] = Variable<int>(gyrosY);
+    map['gyros_z'] = Variable<int>(gyrosZ);
+    map['roll'] = Variable<double>(roll);
+    map['pitch'] = Variable<double>(pitch);
+    map['yaw'] = Variable<double>(yaw);
     return map;
   }
 
-  AccelEntityCompanion toCompanion(bool nullToAbsent) {
-    return AccelEntityCompanion(
-      time: Value(time),
-      x: Value(x),
-      y: Value(y),
-      z: Value(z),
+  ImuEntityCompanion toCompanion(bool nullToAbsent) {
+    return ImuEntityCompanion(
       deviceAddress: Value(deviceAddress),
+      time: Value(time),
+      accX: Value(accX),
+      accY: Value(accY),
+      accZ: Value(accZ),
+      gyrosX: Value(gyrosX),
+      gyrosY: Value(gyrosY),
+      gyrosZ: Value(gyrosZ),
+      roll: Value(roll),
+      pitch: Value(pitch),
+      yaw: Value(yaw),
     );
   }
 
-  factory AccelEntityData.fromJson(Map<String, dynamic> json,
+  factory ImuEntityData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return AccelEntityData(
-      time: serializer.fromJson<DateTime>(json['time']),
-      x: serializer.fromJson<int>(json['x']),
-      y: serializer.fromJson<int>(json['y']),
-      z: serializer.fromJson<int>(json['z']),
+    return ImuEntityData(
       deviceAddress: serializer.fromJson<String>(json['deviceAddress']),
+      time: serializer.fromJson<DateTime>(json['time']),
+      accX: serializer.fromJson<int>(json['accX']),
+      accY: serializer.fromJson<int>(json['accY']),
+      accZ: serializer.fromJson<int>(json['accZ']),
+      gyrosX: serializer.fromJson<int>(json['gyrosX']),
+      gyrosY: serializer.fromJson<int>(json['gyrosY']),
+      gyrosZ: serializer.fromJson<int>(json['gyrosZ']),
+      roll: serializer.fromJson<double>(json['roll']),
+      pitch: serializer.fromJson<double>(json['pitch']),
+      yaw: serializer.fromJson<double>(json['yaw']),
     );
   }
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
-      'time': serializer.toJson<DateTime>(time),
-      'x': serializer.toJson<int>(x),
-      'y': serializer.toJson<int>(y),
-      'z': serializer.toJson<int>(z),
       'deviceAddress': serializer.toJson<String>(deviceAddress),
+      'time': serializer.toJson<DateTime>(time),
+      'accX': serializer.toJson<int>(accX),
+      'accY': serializer.toJson<int>(accY),
+      'accZ': serializer.toJson<int>(accZ),
+      'gyrosX': serializer.toJson<int>(gyrosX),
+      'gyrosY': serializer.toJson<int>(gyrosY),
+      'gyrosZ': serializer.toJson<int>(gyrosZ),
+      'roll': serializer.toJson<double>(roll),
+      'pitch': serializer.toJson<double>(pitch),
+      'yaw': serializer.toJson<double>(yaw),
     };
   }
 
-  AccelEntityData copyWith(
-          {DateTime? time, int? x, int? y, int? z, String? deviceAddress}) =>
-      AccelEntityData(
-        time: time ?? this.time,
-        x: x ?? this.x,
-        y: y ?? this.y,
-        z: z ?? this.z,
+  ImuEntityData copyWith(
+          {String? deviceAddress,
+          DateTime? time,
+          int? accX,
+          int? accY,
+          int? accZ,
+          int? gyrosX,
+          int? gyrosY,
+          int? gyrosZ,
+          double? roll,
+          double? pitch,
+          double? yaw}) =>
+      ImuEntityData(
         deviceAddress: deviceAddress ?? this.deviceAddress,
+        time: time ?? this.time,
+        accX: accX ?? this.accX,
+        accY: accY ?? this.accY,
+        accZ: accZ ?? this.accZ,
+        gyrosX: gyrosX ?? this.gyrosX,
+        gyrosY: gyrosY ?? this.gyrosY,
+        gyrosZ: gyrosZ ?? this.gyrosZ,
+        roll: roll ?? this.roll,
+        pitch: pitch ?? this.pitch,
+        yaw: yaw ?? this.yaw,
       );
-  AccelEntityData copyWithCompanion(AccelEntityCompanion data) {
-    return AccelEntityData(
-      time: data.time.present ? data.time.value : this.time,
-      x: data.x.present ? data.x.value : this.x,
-      y: data.y.present ? data.y.value : this.y,
-      z: data.z.present ? data.z.value : this.z,
+  ImuEntityData copyWithCompanion(ImuEntityCompanion data) {
+    return ImuEntityData(
       deviceAddress: data.deviceAddress.present
           ? data.deviceAddress.value
           : this.deviceAddress,
+      time: data.time.present ? data.time.value : this.time,
+      accX: data.accX.present ? data.accX.value : this.accX,
+      accY: data.accY.present ? data.accY.value : this.accY,
+      accZ: data.accZ.present ? data.accZ.value : this.accZ,
+      gyrosX: data.gyrosX.present ? data.gyrosX.value : this.gyrosX,
+      gyrosY: data.gyrosY.present ? data.gyrosY.value : this.gyrosY,
+      gyrosZ: data.gyrosZ.present ? data.gyrosZ.value : this.gyrosZ,
+      roll: data.roll.present ? data.roll.value : this.roll,
+      pitch: data.pitch.present ? data.pitch.value : this.pitch,
+      yaw: data.yaw.present ? data.yaw.value : this.yaw,
     );
   }
 
   @override
   String toString() {
-    return (StringBuffer('AccelEntityData(')
+    return (StringBuffer('ImuEntityData(')
+          ..write('deviceAddress: $deviceAddress, ')
           ..write('time: $time, ')
-          ..write('x: $x, ')
-          ..write('y: $y, ')
-          ..write('z: $z, ')
-          ..write('deviceAddress: $deviceAddress')
+          ..write('accX: $accX, ')
+          ..write('accY: $accY, ')
+          ..write('accZ: $accZ, ')
+          ..write('gyrosX: $gyrosX, ')
+          ..write('gyrosY: $gyrosY, ')
+          ..write('gyrosZ: $gyrosZ, ')
+          ..write('roll: $roll, ')
+          ..write('pitch: $pitch, ')
+          ..write('yaw: $yaw')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(time, x, y, z, deviceAddress);
+  int get hashCode => Object.hash(deviceAddress, time, accX, accY, accZ, gyrosX,
+      gyrosY, gyrosZ, roll, pitch, yaw);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is AccelEntityData &&
+      (other is ImuEntityData &&
+          other.deviceAddress == this.deviceAddress &&
           other.time == this.time &&
-          other.x == this.x &&
-          other.y == this.y &&
-          other.z == this.z &&
-          other.deviceAddress == this.deviceAddress);
+          other.accX == this.accX &&
+          other.accY == this.accY &&
+          other.accZ == this.accZ &&
+          other.gyrosX == this.gyrosX &&
+          other.gyrosY == this.gyrosY &&
+          other.gyrosZ == this.gyrosZ &&
+          other.roll == this.roll &&
+          other.pitch == this.pitch &&
+          other.yaw == this.yaw);
 }
 
-class AccelEntityCompanion extends UpdateCompanion<AccelEntityData> {
-  final Value<DateTime> time;
-  final Value<int> x;
-  final Value<int> y;
-  final Value<int> z;
+class ImuEntityCompanion extends UpdateCompanion<ImuEntityData> {
   final Value<String> deviceAddress;
+  final Value<DateTime> time;
+  final Value<int> accX;
+  final Value<int> accY;
+  final Value<int> accZ;
+  final Value<int> gyrosX;
+  final Value<int> gyrosY;
+  final Value<int> gyrosZ;
+  final Value<double> roll;
+  final Value<double> pitch;
+  final Value<double> yaw;
   final Value<int> rowid;
-  const AccelEntityCompanion({
-    this.time = const Value.absent(),
-    this.x = const Value.absent(),
-    this.y = const Value.absent(),
-    this.z = const Value.absent(),
+  const ImuEntityCompanion({
     this.deviceAddress = const Value.absent(),
+    this.time = const Value.absent(),
+    this.accX = const Value.absent(),
+    this.accY = const Value.absent(),
+    this.accZ = const Value.absent(),
+    this.gyrosX = const Value.absent(),
+    this.gyrosY = const Value.absent(),
+    this.gyrosZ = const Value.absent(),
+    this.roll = const Value.absent(),
+    this.pitch = const Value.absent(),
+    this.yaw = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  AccelEntityCompanion.insert({
-    required DateTime time,
-    required int x,
-    required int y,
-    required int z,
+  ImuEntityCompanion.insert({
     required String deviceAddress,
+    required DateTime time,
+    required int accX,
+    required int accY,
+    required int accZ,
+    required int gyrosX,
+    required int gyrosY,
+    required int gyrosZ,
+    required double roll,
+    required double pitch,
+    required double yaw,
     this.rowid = const Value.absent(),
-  })  : time = Value(time),
-        x = Value(x),
-        y = Value(y),
-        z = Value(z),
-        deviceAddress = Value(deviceAddress);
-  static Insertable<AccelEntityData> custom({
-    Expression<DateTime>? time,
-    Expression<int>? x,
-    Expression<int>? y,
-    Expression<int>? z,
+  })  : deviceAddress = Value(deviceAddress),
+        time = Value(time),
+        accX = Value(accX),
+        accY = Value(accY),
+        accZ = Value(accZ),
+        gyrosX = Value(gyrosX),
+        gyrosY = Value(gyrosY),
+        gyrosZ = Value(gyrosZ),
+        roll = Value(roll),
+        pitch = Value(pitch),
+        yaw = Value(yaw);
+  static Insertable<ImuEntityData> custom({
     Expression<String>? deviceAddress,
+    Expression<DateTime>? time,
+    Expression<int>? accX,
+    Expression<int>? accY,
+    Expression<int>? accZ,
+    Expression<int>? gyrosX,
+    Expression<int>? gyrosY,
+    Expression<int>? gyrosZ,
+    Expression<double>? roll,
+    Expression<double>? pitch,
+    Expression<double>? yaw,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
-      if (time != null) 'time': time,
-      if (x != null) 'x': x,
-      if (y != null) 'y': y,
-      if (z != null) 'z': z,
       if (deviceAddress != null) 'device_address': deviceAddress,
+      if (time != null) 'time': time,
+      if (accX != null) 'acc_x': accX,
+      if (accY != null) 'acc_y': accY,
+      if (accZ != null) 'acc_z': accZ,
+      if (gyrosX != null) 'gyros_x': gyrosX,
+      if (gyrosY != null) 'gyros_y': gyrosY,
+      if (gyrosZ != null) 'gyros_z': gyrosZ,
+      if (roll != null) 'roll': roll,
+      if (pitch != null) 'pitch': pitch,
+      if (yaw != null) 'yaw': yaw,
       if (rowid != null) 'rowid': rowid,
     });
   }
 
-  AccelEntityCompanion copyWith(
-      {Value<DateTime>? time,
-      Value<int>? x,
-      Value<int>? y,
-      Value<int>? z,
-      Value<String>? deviceAddress,
+  ImuEntityCompanion copyWith(
+      {Value<String>? deviceAddress,
+      Value<DateTime>? time,
+      Value<int>? accX,
+      Value<int>? accY,
+      Value<int>? accZ,
+      Value<int>? gyrosX,
+      Value<int>? gyrosY,
+      Value<int>? gyrosZ,
+      Value<double>? roll,
+      Value<double>? pitch,
+      Value<double>? yaw,
       Value<int>? rowid}) {
-    return AccelEntityCompanion(
-      time: time ?? this.time,
-      x: x ?? this.x,
-      y: y ?? this.y,
-      z: z ?? this.z,
+    return ImuEntityCompanion(
       deviceAddress: deviceAddress ?? this.deviceAddress,
+      time: time ?? this.time,
+      accX: accX ?? this.accX,
+      accY: accY ?? this.accY,
+      accZ: accZ ?? this.accZ,
+      gyrosX: gyrosX ?? this.gyrosX,
+      gyrosY: gyrosY ?? this.gyrosY,
+      gyrosZ: gyrosZ ?? this.gyrosZ,
+      roll: roll ?? this.roll,
+      pitch: pitch ?? this.pitch,
+      yaw: yaw ?? this.yaw,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -271,20 +483,38 @@ class AccelEntityCompanion extends UpdateCompanion<AccelEntityData> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (deviceAddress.present) {
+      map['device_address'] = Variable<String>(deviceAddress.value);
+    }
     if (time.present) {
       map['time'] = Variable<DateTime>(time.value);
     }
-    if (x.present) {
-      map['x'] = Variable<int>(x.value);
+    if (accX.present) {
+      map['acc_x'] = Variable<int>(accX.value);
     }
-    if (y.present) {
-      map['y'] = Variable<int>(y.value);
+    if (accY.present) {
+      map['acc_y'] = Variable<int>(accY.value);
     }
-    if (z.present) {
-      map['z'] = Variable<int>(z.value);
+    if (accZ.present) {
+      map['acc_z'] = Variable<int>(accZ.value);
     }
-    if (deviceAddress.present) {
-      map['device_address'] = Variable<String>(deviceAddress.value);
+    if (gyrosX.present) {
+      map['gyros_x'] = Variable<int>(gyrosX.value);
+    }
+    if (gyrosY.present) {
+      map['gyros_y'] = Variable<int>(gyrosY.value);
+    }
+    if (gyrosZ.present) {
+      map['gyros_z'] = Variable<int>(gyrosZ.value);
+    }
+    if (roll.present) {
+      map['roll'] = Variable<double>(roll.value);
+    }
+    if (pitch.present) {
+      map['pitch'] = Variable<double>(pitch.value);
+    }
+    if (yaw.present) {
+      map['yaw'] = Variable<double>(yaw.value);
     }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
@@ -294,12 +524,18 @@ class AccelEntityCompanion extends UpdateCompanion<AccelEntityData> {
 
   @override
   String toString() {
-    return (StringBuffer('AccelEntityCompanion(')
-          ..write('time: $time, ')
-          ..write('x: $x, ')
-          ..write('y: $y, ')
-          ..write('z: $z, ')
+    return (StringBuffer('ImuEntityCompanion(')
           ..write('deviceAddress: $deviceAddress, ')
+          ..write('time: $time, ')
+          ..write('accX: $accX, ')
+          ..write('accY: $accY, ')
+          ..write('accZ: $accZ, ')
+          ..write('gyrosX: $gyrosX, ')
+          ..write('gyrosY: $gyrosY, ')
+          ..write('gyrosZ: $gyrosZ, ')
+          ..write('roll: $roll, ')
+          ..write('pitch: $pitch, ')
+          ..write('yaw: $yaw, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1270,309 +1506,6 @@ class ErrorCodeEntityCompanion extends UpdateCompanion<ErrorCodeEntityData> {
   }
 }
 
-class $GyrosEntityTable extends GyrosEntity
-    with TableInfo<$GyrosEntityTable, GyrosEntityData> {
-  @override
-  final GeneratedDatabase attachedDatabase;
-  final String? _alias;
-  $GyrosEntityTable(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _timeMeta = const VerificationMeta('time');
-  @override
-  late final GeneratedColumn<DateTime> time = GeneratedColumn<DateTime>(
-      'time', aliasedName, false,
-      type: DriftSqlType.dateTime, requiredDuringInsert: true);
-  static const VerificationMeta _xMeta = const VerificationMeta('x');
-  @override
-  late final GeneratedColumn<int> x = GeneratedColumn<int>(
-      'x', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
-  static const VerificationMeta _yMeta = const VerificationMeta('y');
-  @override
-  late final GeneratedColumn<int> y = GeneratedColumn<int>(
-      'y', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
-  static const VerificationMeta _zMeta = const VerificationMeta('z');
-  @override
-  late final GeneratedColumn<int> z = GeneratedColumn<int>(
-      'z', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
-  static const VerificationMeta _deviceAddressMeta =
-      const VerificationMeta('deviceAddress');
-  @override
-  late final GeneratedColumn<String> deviceAddress = GeneratedColumn<String>(
-      'device_address', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
-  @override
-  List<GeneratedColumn> get $columns => [time, x, y, z, deviceAddress];
-  @override
-  String get aliasedName => _alias ?? actualTableName;
-  @override
-  String get actualTableName => $name;
-  static const String $name = 'gyros_entity';
-  @override
-  VerificationContext validateIntegrity(Insertable<GyrosEntityData> instance,
-      {bool isInserting = false}) {
-    final context = VerificationContext();
-    final data = instance.toColumns(true);
-    if (data.containsKey('time')) {
-      context.handle(
-          _timeMeta, time.isAcceptableOrUnknown(data['time']!, _timeMeta));
-    } else if (isInserting) {
-      context.missing(_timeMeta);
-    }
-    if (data.containsKey('x')) {
-      context.handle(_xMeta, x.isAcceptableOrUnknown(data['x']!, _xMeta));
-    } else if (isInserting) {
-      context.missing(_xMeta);
-    }
-    if (data.containsKey('y')) {
-      context.handle(_yMeta, y.isAcceptableOrUnknown(data['y']!, _yMeta));
-    } else if (isInserting) {
-      context.missing(_yMeta);
-    }
-    if (data.containsKey('z')) {
-      context.handle(_zMeta, z.isAcceptableOrUnknown(data['z']!, _zMeta));
-    } else if (isInserting) {
-      context.missing(_zMeta);
-    }
-    if (data.containsKey('device_address')) {
-      context.handle(
-          _deviceAddressMeta,
-          deviceAddress.isAcceptableOrUnknown(
-              data['device_address']!, _deviceAddressMeta));
-    } else if (isInserting) {
-      context.missing(_deviceAddressMeta);
-    }
-    return context;
-  }
-
-  @override
-  Set<GeneratedColumn> get $primaryKey => {time};
-  @override
-  GyrosEntityData map(Map<String, dynamic> data, {String? tablePrefix}) {
-    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return GyrosEntityData(
-      time: attachedDatabase.typeMapping
-          .read(DriftSqlType.dateTime, data['${effectivePrefix}time'])!,
-      x: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}x'])!,
-      y: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}y'])!,
-      z: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}z'])!,
-      deviceAddress: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}device_address'])!,
-    );
-  }
-
-  @override
-  $GyrosEntityTable createAlias(String alias) {
-    return $GyrosEntityTable(attachedDatabase, alias);
-  }
-}
-
-class GyrosEntityData extends DataClass implements Insertable<GyrosEntityData> {
-  final DateTime time;
-  final int x;
-  final int y;
-  final int z;
-  final String deviceAddress;
-  const GyrosEntityData(
-      {required this.time,
-      required this.x,
-      required this.y,
-      required this.z,
-      required this.deviceAddress});
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    map['time'] = Variable<DateTime>(time);
-    map['x'] = Variable<int>(x);
-    map['y'] = Variable<int>(y);
-    map['z'] = Variable<int>(z);
-    map['device_address'] = Variable<String>(deviceAddress);
-    return map;
-  }
-
-  GyrosEntityCompanion toCompanion(bool nullToAbsent) {
-    return GyrosEntityCompanion(
-      time: Value(time),
-      x: Value(x),
-      y: Value(y),
-      z: Value(z),
-      deviceAddress: Value(deviceAddress),
-    );
-  }
-
-  factory GyrosEntityData.fromJson(Map<String, dynamic> json,
-      {ValueSerializer? serializer}) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return GyrosEntityData(
-      time: serializer.fromJson<DateTime>(json['time']),
-      x: serializer.fromJson<int>(json['x']),
-      y: serializer.fromJson<int>(json['y']),
-      z: serializer.fromJson<int>(json['z']),
-      deviceAddress: serializer.fromJson<String>(json['deviceAddress']),
-    );
-  }
-  @override
-  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'time': serializer.toJson<DateTime>(time),
-      'x': serializer.toJson<int>(x),
-      'y': serializer.toJson<int>(y),
-      'z': serializer.toJson<int>(z),
-      'deviceAddress': serializer.toJson<String>(deviceAddress),
-    };
-  }
-
-  GyrosEntityData copyWith(
-          {DateTime? time, int? x, int? y, int? z, String? deviceAddress}) =>
-      GyrosEntityData(
-        time: time ?? this.time,
-        x: x ?? this.x,
-        y: y ?? this.y,
-        z: z ?? this.z,
-        deviceAddress: deviceAddress ?? this.deviceAddress,
-      );
-  GyrosEntityData copyWithCompanion(GyrosEntityCompanion data) {
-    return GyrosEntityData(
-      time: data.time.present ? data.time.value : this.time,
-      x: data.x.present ? data.x.value : this.x,
-      y: data.y.present ? data.y.value : this.y,
-      z: data.z.present ? data.z.value : this.z,
-      deviceAddress: data.deviceAddress.present
-          ? data.deviceAddress.value
-          : this.deviceAddress,
-    );
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('GyrosEntityData(')
-          ..write('time: $time, ')
-          ..write('x: $x, ')
-          ..write('y: $y, ')
-          ..write('z: $z, ')
-          ..write('deviceAddress: $deviceAddress')
-          ..write(')'))
-        .toString();
-  }
-
-  @override
-  int get hashCode => Object.hash(time, x, y, z, deviceAddress);
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is GyrosEntityData &&
-          other.time == this.time &&
-          other.x == this.x &&
-          other.y == this.y &&
-          other.z == this.z &&
-          other.deviceAddress == this.deviceAddress);
-}
-
-class GyrosEntityCompanion extends UpdateCompanion<GyrosEntityData> {
-  final Value<DateTime> time;
-  final Value<int> x;
-  final Value<int> y;
-  final Value<int> z;
-  final Value<String> deviceAddress;
-  final Value<int> rowid;
-  const GyrosEntityCompanion({
-    this.time = const Value.absent(),
-    this.x = const Value.absent(),
-    this.y = const Value.absent(),
-    this.z = const Value.absent(),
-    this.deviceAddress = const Value.absent(),
-    this.rowid = const Value.absent(),
-  });
-  GyrosEntityCompanion.insert({
-    required DateTime time,
-    required int x,
-    required int y,
-    required int z,
-    required String deviceAddress,
-    this.rowid = const Value.absent(),
-  })  : time = Value(time),
-        x = Value(x),
-        y = Value(y),
-        z = Value(z),
-        deviceAddress = Value(deviceAddress);
-  static Insertable<GyrosEntityData> custom({
-    Expression<DateTime>? time,
-    Expression<int>? x,
-    Expression<int>? y,
-    Expression<int>? z,
-    Expression<String>? deviceAddress,
-    Expression<int>? rowid,
-  }) {
-    return RawValuesInsertable({
-      if (time != null) 'time': time,
-      if (x != null) 'x': x,
-      if (y != null) 'y': y,
-      if (z != null) 'z': z,
-      if (deviceAddress != null) 'device_address': deviceAddress,
-      if (rowid != null) 'rowid': rowid,
-    });
-  }
-
-  GyrosEntityCompanion copyWith(
-      {Value<DateTime>? time,
-      Value<int>? x,
-      Value<int>? y,
-      Value<int>? z,
-      Value<String>? deviceAddress,
-      Value<int>? rowid}) {
-    return GyrosEntityCompanion(
-      time: time ?? this.time,
-      x: x ?? this.x,
-      y: y ?? this.y,
-      z: z ?? this.z,
-      deviceAddress: deviceAddress ?? this.deviceAddress,
-      rowid: rowid ?? this.rowid,
-    );
-  }
-
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    if (time.present) {
-      map['time'] = Variable<DateTime>(time.value);
-    }
-    if (x.present) {
-      map['x'] = Variable<int>(x.value);
-    }
-    if (y.present) {
-      map['y'] = Variable<int>(y.value);
-    }
-    if (z.present) {
-      map['z'] = Variable<int>(z.value);
-    }
-    if (deviceAddress.present) {
-      map['device_address'] = Variable<String>(deviceAddress.value);
-    }
-    if (rowid.present) {
-      map['rowid'] = Variable<int>(rowid.value);
-    }
-    return map;
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('GyrosEntityCompanion(')
-          ..write('time: $time, ')
-          ..write('x: $x, ')
-          ..write('y: $y, ')
-          ..write('z: $z, ')
-          ..write('deviceAddress: $deviceAddress, ')
-          ..write('rowid: $rowid')
-          ..write(')'))
-        .toString();
-  }
-}
-
 class $MagneticEntityTable extends MagneticEntity
     with TableInfo<$MagneticEntityTable, MagneticEntityData> {
   @override
@@ -1877,319 +1810,6 @@ class MagneticEntityCompanion extends UpdateCompanion<MagneticEntityData> {
   }
 }
 
-class $RollPitchYawEntityTable extends RollPitchYawEntity
-    with TableInfo<$RollPitchYawEntityTable, RollPitchYawEntityData> {
-  @override
-  final GeneratedDatabase attachedDatabase;
-  final String? _alias;
-  $RollPitchYawEntityTable(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _timeMeta = const VerificationMeta('time');
-  @override
-  late final GeneratedColumn<DateTime> time = GeneratedColumn<DateTime>(
-      'time', aliasedName, false,
-      type: DriftSqlType.dateTime, requiredDuringInsert: true);
-  static const VerificationMeta _rollMeta = const VerificationMeta('roll');
-  @override
-  late final GeneratedColumn<double> roll = GeneratedColumn<double>(
-      'roll', aliasedName, false,
-      type: DriftSqlType.double, requiredDuringInsert: true);
-  static const VerificationMeta _pitchMeta = const VerificationMeta('pitch');
-  @override
-  late final GeneratedColumn<double> pitch = GeneratedColumn<double>(
-      'pitch', aliasedName, false,
-      type: DriftSqlType.double, requiredDuringInsert: true);
-  static const VerificationMeta _yawMeta = const VerificationMeta('yaw');
-  @override
-  late final GeneratedColumn<double> yaw = GeneratedColumn<double>(
-      'yaw', aliasedName, false,
-      type: DriftSqlType.double, requiredDuringInsert: true);
-  static const VerificationMeta _deviceAddressMeta =
-      const VerificationMeta('deviceAddress');
-  @override
-  late final GeneratedColumn<String> deviceAddress = GeneratedColumn<String>(
-      'device_address', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
-  @override
-  List<GeneratedColumn> get $columns => [time, roll, pitch, yaw, deviceAddress];
-  @override
-  String get aliasedName => _alias ?? actualTableName;
-  @override
-  String get actualTableName => $name;
-  static const String $name = 'roll_pitch_yaw_entity';
-  @override
-  VerificationContext validateIntegrity(
-      Insertable<RollPitchYawEntityData> instance,
-      {bool isInserting = false}) {
-    final context = VerificationContext();
-    final data = instance.toColumns(true);
-    if (data.containsKey('time')) {
-      context.handle(
-          _timeMeta, time.isAcceptableOrUnknown(data['time']!, _timeMeta));
-    } else if (isInserting) {
-      context.missing(_timeMeta);
-    }
-    if (data.containsKey('roll')) {
-      context.handle(
-          _rollMeta, roll.isAcceptableOrUnknown(data['roll']!, _rollMeta));
-    } else if (isInserting) {
-      context.missing(_rollMeta);
-    }
-    if (data.containsKey('pitch')) {
-      context.handle(
-          _pitchMeta, pitch.isAcceptableOrUnknown(data['pitch']!, _pitchMeta));
-    } else if (isInserting) {
-      context.missing(_pitchMeta);
-    }
-    if (data.containsKey('yaw')) {
-      context.handle(
-          _yawMeta, yaw.isAcceptableOrUnknown(data['yaw']!, _yawMeta));
-    } else if (isInserting) {
-      context.missing(_yawMeta);
-    }
-    if (data.containsKey('device_address')) {
-      context.handle(
-          _deviceAddressMeta,
-          deviceAddress.isAcceptableOrUnknown(
-              data['device_address']!, _deviceAddressMeta));
-    } else if (isInserting) {
-      context.missing(_deviceAddressMeta);
-    }
-    return context;
-  }
-
-  @override
-  Set<GeneratedColumn> get $primaryKey => {time};
-  @override
-  RollPitchYawEntityData map(Map<String, dynamic> data, {String? tablePrefix}) {
-    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return RollPitchYawEntityData(
-      time: attachedDatabase.typeMapping
-          .read(DriftSqlType.dateTime, data['${effectivePrefix}time'])!,
-      roll: attachedDatabase.typeMapping
-          .read(DriftSqlType.double, data['${effectivePrefix}roll'])!,
-      pitch: attachedDatabase.typeMapping
-          .read(DriftSqlType.double, data['${effectivePrefix}pitch'])!,
-      yaw: attachedDatabase.typeMapping
-          .read(DriftSqlType.double, data['${effectivePrefix}yaw'])!,
-      deviceAddress: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}device_address'])!,
-    );
-  }
-
-  @override
-  $RollPitchYawEntityTable createAlias(String alias) {
-    return $RollPitchYawEntityTable(attachedDatabase, alias);
-  }
-}
-
-class RollPitchYawEntityData extends DataClass
-    implements Insertable<RollPitchYawEntityData> {
-  final DateTime time;
-  final double roll;
-  final double pitch;
-  final double yaw;
-  final String deviceAddress;
-  const RollPitchYawEntityData(
-      {required this.time,
-      required this.roll,
-      required this.pitch,
-      required this.yaw,
-      required this.deviceAddress});
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    map['time'] = Variable<DateTime>(time);
-    map['roll'] = Variable<double>(roll);
-    map['pitch'] = Variable<double>(pitch);
-    map['yaw'] = Variable<double>(yaw);
-    map['device_address'] = Variable<String>(deviceAddress);
-    return map;
-  }
-
-  RollPitchYawEntityCompanion toCompanion(bool nullToAbsent) {
-    return RollPitchYawEntityCompanion(
-      time: Value(time),
-      roll: Value(roll),
-      pitch: Value(pitch),
-      yaw: Value(yaw),
-      deviceAddress: Value(deviceAddress),
-    );
-  }
-
-  factory RollPitchYawEntityData.fromJson(Map<String, dynamic> json,
-      {ValueSerializer? serializer}) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return RollPitchYawEntityData(
-      time: serializer.fromJson<DateTime>(json['time']),
-      roll: serializer.fromJson<double>(json['roll']),
-      pitch: serializer.fromJson<double>(json['pitch']),
-      yaw: serializer.fromJson<double>(json['yaw']),
-      deviceAddress: serializer.fromJson<String>(json['deviceAddress']),
-    );
-  }
-  @override
-  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'time': serializer.toJson<DateTime>(time),
-      'roll': serializer.toJson<double>(roll),
-      'pitch': serializer.toJson<double>(pitch),
-      'yaw': serializer.toJson<double>(yaw),
-      'deviceAddress': serializer.toJson<String>(deviceAddress),
-    };
-  }
-
-  RollPitchYawEntityData copyWith(
-          {DateTime? time,
-          double? roll,
-          double? pitch,
-          double? yaw,
-          String? deviceAddress}) =>
-      RollPitchYawEntityData(
-        time: time ?? this.time,
-        roll: roll ?? this.roll,
-        pitch: pitch ?? this.pitch,
-        yaw: yaw ?? this.yaw,
-        deviceAddress: deviceAddress ?? this.deviceAddress,
-      );
-  RollPitchYawEntityData copyWithCompanion(RollPitchYawEntityCompanion data) {
-    return RollPitchYawEntityData(
-      time: data.time.present ? data.time.value : this.time,
-      roll: data.roll.present ? data.roll.value : this.roll,
-      pitch: data.pitch.present ? data.pitch.value : this.pitch,
-      yaw: data.yaw.present ? data.yaw.value : this.yaw,
-      deviceAddress: data.deviceAddress.present
-          ? data.deviceAddress.value
-          : this.deviceAddress,
-    );
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('RollPitchYawEntityData(')
-          ..write('time: $time, ')
-          ..write('roll: $roll, ')
-          ..write('pitch: $pitch, ')
-          ..write('yaw: $yaw, ')
-          ..write('deviceAddress: $deviceAddress')
-          ..write(')'))
-        .toString();
-  }
-
-  @override
-  int get hashCode => Object.hash(time, roll, pitch, yaw, deviceAddress);
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is RollPitchYawEntityData &&
-          other.time == this.time &&
-          other.roll == this.roll &&
-          other.pitch == this.pitch &&
-          other.yaw == this.yaw &&
-          other.deviceAddress == this.deviceAddress);
-}
-
-class RollPitchYawEntityCompanion
-    extends UpdateCompanion<RollPitchYawEntityData> {
-  final Value<DateTime> time;
-  final Value<double> roll;
-  final Value<double> pitch;
-  final Value<double> yaw;
-  final Value<String> deviceAddress;
-  final Value<int> rowid;
-  const RollPitchYawEntityCompanion({
-    this.time = const Value.absent(),
-    this.roll = const Value.absent(),
-    this.pitch = const Value.absent(),
-    this.yaw = const Value.absent(),
-    this.deviceAddress = const Value.absent(),
-    this.rowid = const Value.absent(),
-  });
-  RollPitchYawEntityCompanion.insert({
-    required DateTime time,
-    required double roll,
-    required double pitch,
-    required double yaw,
-    required String deviceAddress,
-    this.rowid = const Value.absent(),
-  })  : time = Value(time),
-        roll = Value(roll),
-        pitch = Value(pitch),
-        yaw = Value(yaw),
-        deviceAddress = Value(deviceAddress);
-  static Insertable<RollPitchYawEntityData> custom({
-    Expression<DateTime>? time,
-    Expression<double>? roll,
-    Expression<double>? pitch,
-    Expression<double>? yaw,
-    Expression<String>? deviceAddress,
-    Expression<int>? rowid,
-  }) {
-    return RawValuesInsertable({
-      if (time != null) 'time': time,
-      if (roll != null) 'roll': roll,
-      if (pitch != null) 'pitch': pitch,
-      if (yaw != null) 'yaw': yaw,
-      if (deviceAddress != null) 'device_address': deviceAddress,
-      if (rowid != null) 'rowid': rowid,
-    });
-  }
-
-  RollPitchYawEntityCompanion copyWith(
-      {Value<DateTime>? time,
-      Value<double>? roll,
-      Value<double>? pitch,
-      Value<double>? yaw,
-      Value<String>? deviceAddress,
-      Value<int>? rowid}) {
-    return RollPitchYawEntityCompanion(
-      time: time ?? this.time,
-      roll: roll ?? this.roll,
-      pitch: pitch ?? this.pitch,
-      yaw: yaw ?? this.yaw,
-      deviceAddress: deviceAddress ?? this.deviceAddress,
-      rowid: rowid ?? this.rowid,
-    );
-  }
-
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    if (time.present) {
-      map['time'] = Variable<DateTime>(time.value);
-    }
-    if (roll.present) {
-      map['roll'] = Variable<double>(roll.value);
-    }
-    if (pitch.present) {
-      map['pitch'] = Variable<double>(pitch.value);
-    }
-    if (yaw.present) {
-      map['yaw'] = Variable<double>(yaw.value);
-    }
-    if (deviceAddress.present) {
-      map['device_address'] = Variable<String>(deviceAddress.value);
-    }
-    if (rowid.present) {
-      map['rowid'] = Variable<int>(rowid.value);
-    }
-    return map;
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('RollPitchYawEntityCompanion(')
-          ..write('time: $time, ')
-          ..write('roll: $roll, ')
-          ..write('pitch: $pitch, ')
-          ..write('yaw: $yaw, ')
-          ..write('deviceAddress: $deviceAddress, ')
-          ..write('rowid: $rowid')
-          ..write(')'))
-        .toString();
-  }
-}
-
 class $TimestampEntityTable extends TimestampEntity
     with TableInfo<$TimestampEntityTable, TimestampEntityData> {
   @override
@@ -2432,17 +2052,14 @@ class TimestampEntityCompanion extends UpdateCompanion<TimestampEntityData> {
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
-  late final $AccelEntityTable accelEntity = $AccelEntityTable(this);
+  late final $ImuEntityTable imuEntity = $ImuEntityTable(this);
   late final $BatteryInfoEntityTable batteryInfoEntity =
       $BatteryInfoEntityTable(this);
   late final $DeviceInfoEntityTable deviceInfoEntity =
       $DeviceInfoEntityTable(this);
   late final $ErrorCodeEntityTable errorCodeEntity =
       $ErrorCodeEntityTable(this);
-  late final $GyrosEntityTable gyrosEntity = $GyrosEntityTable(this);
   late final $MagneticEntityTable magneticEntity = $MagneticEntityTable(this);
-  late final $RollPitchYawEntityTable rollPitchYawEntity =
-      $RollPitchYawEntityTable(this);
   late final $TimestampEntityTable timestampEntity =
       $TimestampEntityTable(this);
   @override
@@ -2450,13 +2067,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
-        accelEntity,
+        imuEntity,
         batteryInfoEntity,
         deviceInfoEntity,
         errorCodeEntity,
-        gyrosEntity,
         magneticEntity,
-        rollPitchYawEntity,
         timestampEntity
       ];
   @override
@@ -2464,156 +2079,244 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       const DriftDatabaseOptions(storeDateTimeAsText: true);
 }
 
-typedef $$AccelEntityTableCreateCompanionBuilder = AccelEntityCompanion
-    Function({
-  required DateTime time,
-  required int x,
-  required int y,
-  required int z,
+typedef $$ImuEntityTableCreateCompanionBuilder = ImuEntityCompanion Function({
   required String deviceAddress,
+  required DateTime time,
+  required int accX,
+  required int accY,
+  required int accZ,
+  required int gyrosX,
+  required int gyrosY,
+  required int gyrosZ,
+  required double roll,
+  required double pitch,
+  required double yaw,
   Value<int> rowid,
 });
-typedef $$AccelEntityTableUpdateCompanionBuilder = AccelEntityCompanion
-    Function({
-  Value<DateTime> time,
-  Value<int> x,
-  Value<int> y,
-  Value<int> z,
+typedef $$ImuEntityTableUpdateCompanionBuilder = ImuEntityCompanion Function({
   Value<String> deviceAddress,
+  Value<DateTime> time,
+  Value<int> accX,
+  Value<int> accY,
+  Value<int> accZ,
+  Value<int> gyrosX,
+  Value<int> gyrosY,
+  Value<int> gyrosZ,
+  Value<double> roll,
+  Value<double> pitch,
+  Value<double> yaw,
   Value<int> rowid,
 });
 
-class $$AccelEntityTableFilterComposer
-    extends Composer<_$AppDatabase, $AccelEntityTable> {
-  $$AccelEntityTableFilterComposer({
+class $$ImuEntityTableFilterComposer
+    extends Composer<_$AppDatabase, $ImuEntityTable> {
+  $$ImuEntityTableFilterComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => ColumnFilters(column));
+
   ColumnFilters<DateTime> get time => $composableBuilder(
       column: $table.time, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get x => $composableBuilder(
-      column: $table.x, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get accX => $composableBuilder(
+      column: $table.accX, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get y => $composableBuilder(
-      column: $table.y, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get accY => $composableBuilder(
+      column: $table.accY, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get z => $composableBuilder(
-      column: $table.z, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get accZ => $composableBuilder(
+      column: $table.accZ, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get deviceAddress => $composableBuilder(
-      column: $table.deviceAddress, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get gyrosX => $composableBuilder(
+      column: $table.gyrosX, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get gyrosY => $composableBuilder(
+      column: $table.gyrosY, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get gyrosZ => $composableBuilder(
+      column: $table.gyrosZ, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get roll => $composableBuilder(
+      column: $table.roll, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get pitch => $composableBuilder(
+      column: $table.pitch, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get yaw => $composableBuilder(
+      column: $table.yaw, builder: (column) => ColumnFilters(column));
 }
 
-class $$AccelEntityTableOrderingComposer
-    extends Composer<_$AppDatabase, $AccelEntityTable> {
-  $$AccelEntityTableOrderingComposer({
+class $$ImuEntityTableOrderingComposer
+    extends Composer<_$AppDatabase, $ImuEntityTable> {
+  $$ImuEntityTableOrderingComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<DateTime> get time => $composableBuilder(
-      column: $table.time, builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<int> get x => $composableBuilder(
-      column: $table.x, builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<int> get y => $composableBuilder(
-      column: $table.y, builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<int> get z => $composableBuilder(
-      column: $table.z, builder: (column) => ColumnOrderings(column));
-
   ColumnOrderings<String> get deviceAddress => $composableBuilder(
       column: $table.deviceAddress,
       builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get accX => $composableBuilder(
+      column: $table.accX, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get accY => $composableBuilder(
+      column: $table.accY, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get accZ => $composableBuilder(
+      column: $table.accZ, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get gyrosX => $composableBuilder(
+      column: $table.gyrosX, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get gyrosY => $composableBuilder(
+      column: $table.gyrosY, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get gyrosZ => $composableBuilder(
+      column: $table.gyrosZ, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get roll => $composableBuilder(
+      column: $table.roll, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get pitch => $composableBuilder(
+      column: $table.pitch, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get yaw => $composableBuilder(
+      column: $table.yaw, builder: (column) => ColumnOrderings(column));
 }
 
-class $$AccelEntityTableAnnotationComposer
-    extends Composer<_$AppDatabase, $AccelEntityTable> {
-  $$AccelEntityTableAnnotationComposer({
+class $$ImuEntityTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ImuEntityTable> {
+  $$ImuEntityTableAnnotationComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => column);
+
   GeneratedColumn<DateTime> get time =>
       $composableBuilder(column: $table.time, builder: (column) => column);
 
-  GeneratedColumn<int> get x =>
-      $composableBuilder(column: $table.x, builder: (column) => column);
+  GeneratedColumn<int> get accX =>
+      $composableBuilder(column: $table.accX, builder: (column) => column);
 
-  GeneratedColumn<int> get y =>
-      $composableBuilder(column: $table.y, builder: (column) => column);
+  GeneratedColumn<int> get accY =>
+      $composableBuilder(column: $table.accY, builder: (column) => column);
 
-  GeneratedColumn<int> get z =>
-      $composableBuilder(column: $table.z, builder: (column) => column);
+  GeneratedColumn<int> get accZ =>
+      $composableBuilder(column: $table.accZ, builder: (column) => column);
 
-  GeneratedColumn<String> get deviceAddress => $composableBuilder(
-      column: $table.deviceAddress, builder: (column) => column);
+  GeneratedColumn<int> get gyrosX =>
+      $composableBuilder(column: $table.gyrosX, builder: (column) => column);
+
+  GeneratedColumn<int> get gyrosY =>
+      $composableBuilder(column: $table.gyrosY, builder: (column) => column);
+
+  GeneratedColumn<int> get gyrosZ =>
+      $composableBuilder(column: $table.gyrosZ, builder: (column) => column);
+
+  GeneratedColumn<double> get roll =>
+      $composableBuilder(column: $table.roll, builder: (column) => column);
+
+  GeneratedColumn<double> get pitch =>
+      $composableBuilder(column: $table.pitch, builder: (column) => column);
+
+  GeneratedColumn<double> get yaw =>
+      $composableBuilder(column: $table.yaw, builder: (column) => column);
 }
 
-class $$AccelEntityTableTableManager extends RootTableManager<
+class $$ImuEntityTableTableManager extends RootTableManager<
     _$AppDatabase,
-    $AccelEntityTable,
-    AccelEntityData,
-    $$AccelEntityTableFilterComposer,
-    $$AccelEntityTableOrderingComposer,
-    $$AccelEntityTableAnnotationComposer,
-    $$AccelEntityTableCreateCompanionBuilder,
-    $$AccelEntityTableUpdateCompanionBuilder,
+    $ImuEntityTable,
+    ImuEntityData,
+    $$ImuEntityTableFilterComposer,
+    $$ImuEntityTableOrderingComposer,
+    $$ImuEntityTableAnnotationComposer,
+    $$ImuEntityTableCreateCompanionBuilder,
+    $$ImuEntityTableUpdateCompanionBuilder,
     (
-      AccelEntityData,
-      BaseReferences<_$AppDatabase, $AccelEntityTable, AccelEntityData>
+      ImuEntityData,
+      BaseReferences<_$AppDatabase, $ImuEntityTable, ImuEntityData>
     ),
-    AccelEntityData,
+    ImuEntityData,
     PrefetchHooks Function()> {
-  $$AccelEntityTableTableManager(_$AppDatabase db, $AccelEntityTable table)
+  $$ImuEntityTableTableManager(_$AppDatabase db, $ImuEntityTable table)
       : super(TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
-              $$AccelEntityTableFilterComposer($db: db, $table: table),
+              $$ImuEntityTableFilterComposer($db: db, $table: table),
           createOrderingComposer: () =>
-              $$AccelEntityTableOrderingComposer($db: db, $table: table),
+              $$ImuEntityTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
-              $$AccelEntityTableAnnotationComposer($db: db, $table: table),
+              $$ImuEntityTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback: ({
-            Value<DateTime> time = const Value.absent(),
-            Value<int> x = const Value.absent(),
-            Value<int> y = const Value.absent(),
-            Value<int> z = const Value.absent(),
             Value<String> deviceAddress = const Value.absent(),
+            Value<DateTime> time = const Value.absent(),
+            Value<int> accX = const Value.absent(),
+            Value<int> accY = const Value.absent(),
+            Value<int> accZ = const Value.absent(),
+            Value<int> gyrosX = const Value.absent(),
+            Value<int> gyrosY = const Value.absent(),
+            Value<int> gyrosZ = const Value.absent(),
+            Value<double> roll = const Value.absent(),
+            Value<double> pitch = const Value.absent(),
+            Value<double> yaw = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
-              AccelEntityCompanion(
-            time: time,
-            x: x,
-            y: y,
-            z: z,
+              ImuEntityCompanion(
             deviceAddress: deviceAddress,
+            time: time,
+            accX: accX,
+            accY: accY,
+            accZ: accZ,
+            gyrosX: gyrosX,
+            gyrosY: gyrosY,
+            gyrosZ: gyrosZ,
+            roll: roll,
+            pitch: pitch,
+            yaw: yaw,
             rowid: rowid,
           ),
           createCompanionCallback: ({
-            required DateTime time,
-            required int x,
-            required int y,
-            required int z,
             required String deviceAddress,
+            required DateTime time,
+            required int accX,
+            required int accY,
+            required int accZ,
+            required int gyrosX,
+            required int gyrosY,
+            required int gyrosZ,
+            required double roll,
+            required double pitch,
+            required double yaw,
             Value<int> rowid = const Value.absent(),
           }) =>
-              AccelEntityCompanion.insert(
-            time: time,
-            x: x,
-            y: y,
-            z: z,
+              ImuEntityCompanion.insert(
             deviceAddress: deviceAddress,
+            time: time,
+            accX: accX,
+            accY: accY,
+            accZ: accZ,
+            gyrosX: gyrosX,
+            gyrosY: gyrosY,
+            gyrosZ: gyrosZ,
+            roll: roll,
+            pitch: pitch,
+            yaw: yaw,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -2623,20 +2326,20 @@ class $$AccelEntityTableTableManager extends RootTableManager<
         ));
 }
 
-typedef $$AccelEntityTableProcessedTableManager = ProcessedTableManager<
+typedef $$ImuEntityTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
-    $AccelEntityTable,
-    AccelEntityData,
-    $$AccelEntityTableFilterComposer,
-    $$AccelEntityTableOrderingComposer,
-    $$AccelEntityTableAnnotationComposer,
-    $$AccelEntityTableCreateCompanionBuilder,
-    $$AccelEntityTableUpdateCompanionBuilder,
+    $ImuEntityTable,
+    ImuEntityData,
+    $$ImuEntityTableFilterComposer,
+    $$ImuEntityTableOrderingComposer,
+    $$ImuEntityTableAnnotationComposer,
+    $$ImuEntityTableCreateCompanionBuilder,
+    $$ImuEntityTableUpdateCompanionBuilder,
     (
-      AccelEntityData,
-      BaseReferences<_$AppDatabase, $AccelEntityTable, AccelEntityData>
+      ImuEntityData,
+      BaseReferences<_$AppDatabase, $ImuEntityTable, ImuEntityData>
     ),
-    AccelEntityData,
+    ImuEntityData,
     PrefetchHooks Function()>;
 typedef $$BatteryInfoEntityTableCreateCompanionBuilder
     = BatteryInfoEntityCompanion Function({
@@ -3170,180 +2873,6 @@ typedef $$ErrorCodeEntityTableProcessedTableManager = ProcessedTableManager<
     ),
     ErrorCodeEntityData,
     PrefetchHooks Function()>;
-typedef $$GyrosEntityTableCreateCompanionBuilder = GyrosEntityCompanion
-    Function({
-  required DateTime time,
-  required int x,
-  required int y,
-  required int z,
-  required String deviceAddress,
-  Value<int> rowid,
-});
-typedef $$GyrosEntityTableUpdateCompanionBuilder = GyrosEntityCompanion
-    Function({
-  Value<DateTime> time,
-  Value<int> x,
-  Value<int> y,
-  Value<int> z,
-  Value<String> deviceAddress,
-  Value<int> rowid,
-});
-
-class $$GyrosEntityTableFilterComposer
-    extends Composer<_$AppDatabase, $GyrosEntityTable> {
-  $$GyrosEntityTableFilterComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnFilters<DateTime> get time => $composableBuilder(
-      column: $table.time, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<int> get x => $composableBuilder(
-      column: $table.x, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<int> get y => $composableBuilder(
-      column: $table.y, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<int> get z => $composableBuilder(
-      column: $table.z, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<String> get deviceAddress => $composableBuilder(
-      column: $table.deviceAddress, builder: (column) => ColumnFilters(column));
-}
-
-class $$GyrosEntityTableOrderingComposer
-    extends Composer<_$AppDatabase, $GyrosEntityTable> {
-  $$GyrosEntityTableOrderingComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnOrderings<DateTime> get time => $composableBuilder(
-      column: $table.time, builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<int> get x => $composableBuilder(
-      column: $table.x, builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<int> get y => $composableBuilder(
-      column: $table.y, builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<int> get z => $composableBuilder(
-      column: $table.z, builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<String> get deviceAddress => $composableBuilder(
-      column: $table.deviceAddress,
-      builder: (column) => ColumnOrderings(column));
-}
-
-class $$GyrosEntityTableAnnotationComposer
-    extends Composer<_$AppDatabase, $GyrosEntityTable> {
-  $$GyrosEntityTableAnnotationComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  GeneratedColumn<DateTime> get time =>
-      $composableBuilder(column: $table.time, builder: (column) => column);
-
-  GeneratedColumn<int> get x =>
-      $composableBuilder(column: $table.x, builder: (column) => column);
-
-  GeneratedColumn<int> get y =>
-      $composableBuilder(column: $table.y, builder: (column) => column);
-
-  GeneratedColumn<int> get z =>
-      $composableBuilder(column: $table.z, builder: (column) => column);
-
-  GeneratedColumn<String> get deviceAddress => $composableBuilder(
-      column: $table.deviceAddress, builder: (column) => column);
-}
-
-class $$GyrosEntityTableTableManager extends RootTableManager<
-    _$AppDatabase,
-    $GyrosEntityTable,
-    GyrosEntityData,
-    $$GyrosEntityTableFilterComposer,
-    $$GyrosEntityTableOrderingComposer,
-    $$GyrosEntityTableAnnotationComposer,
-    $$GyrosEntityTableCreateCompanionBuilder,
-    $$GyrosEntityTableUpdateCompanionBuilder,
-    (
-      GyrosEntityData,
-      BaseReferences<_$AppDatabase, $GyrosEntityTable, GyrosEntityData>
-    ),
-    GyrosEntityData,
-    PrefetchHooks Function()> {
-  $$GyrosEntityTableTableManager(_$AppDatabase db, $GyrosEntityTable table)
-      : super(TableManagerState(
-          db: db,
-          table: table,
-          createFilteringComposer: () =>
-              $$GyrosEntityTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$GyrosEntityTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$GyrosEntityTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<DateTime> time = const Value.absent(),
-            Value<int> x = const Value.absent(),
-            Value<int> y = const Value.absent(),
-            Value<int> z = const Value.absent(),
-            Value<String> deviceAddress = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              GyrosEntityCompanion(
-            time: time,
-            x: x,
-            y: y,
-            z: z,
-            deviceAddress: deviceAddress,
-            rowid: rowid,
-          ),
-          createCompanionCallback: ({
-            required DateTime time,
-            required int x,
-            required int y,
-            required int z,
-            required String deviceAddress,
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              GyrosEntityCompanion.insert(
-            time: time,
-            x: x,
-            y: y,
-            z: z,
-            deviceAddress: deviceAddress,
-            rowid: rowid,
-          ),
-          withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
-              .toList(),
-          prefetchHooksCallback: null,
-        ));
-}
-
-typedef $$GyrosEntityTableProcessedTableManager = ProcessedTableManager<
-    _$AppDatabase,
-    $GyrosEntityTable,
-    GyrosEntityData,
-    $$GyrosEntityTableFilterComposer,
-    $$GyrosEntityTableOrderingComposer,
-    $$GyrosEntityTableAnnotationComposer,
-    $$GyrosEntityTableCreateCompanionBuilder,
-    $$GyrosEntityTableUpdateCompanionBuilder,
-    (
-      GyrosEntityData,
-      BaseReferences<_$AppDatabase, $GyrosEntityTable, GyrosEntityData>
-    ),
-    GyrosEntityData,
-    PrefetchHooks Function()>;
 typedef $$MagneticEntityTableCreateCompanionBuilder = MagneticEntityCompanion
     Function({
   required DateTime time,
@@ -3519,184 +3048,6 @@ typedef $$MagneticEntityTableProcessedTableManager = ProcessedTableManager<
     ),
     MagneticEntityData,
     PrefetchHooks Function()>;
-typedef $$RollPitchYawEntityTableCreateCompanionBuilder
-    = RollPitchYawEntityCompanion Function({
-  required DateTime time,
-  required double roll,
-  required double pitch,
-  required double yaw,
-  required String deviceAddress,
-  Value<int> rowid,
-});
-typedef $$RollPitchYawEntityTableUpdateCompanionBuilder
-    = RollPitchYawEntityCompanion Function({
-  Value<DateTime> time,
-  Value<double> roll,
-  Value<double> pitch,
-  Value<double> yaw,
-  Value<String> deviceAddress,
-  Value<int> rowid,
-});
-
-class $$RollPitchYawEntityTableFilterComposer
-    extends Composer<_$AppDatabase, $RollPitchYawEntityTable> {
-  $$RollPitchYawEntityTableFilterComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnFilters<DateTime> get time => $composableBuilder(
-      column: $table.time, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<double> get roll => $composableBuilder(
-      column: $table.roll, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<double> get pitch => $composableBuilder(
-      column: $table.pitch, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<double> get yaw => $composableBuilder(
-      column: $table.yaw, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<String> get deviceAddress => $composableBuilder(
-      column: $table.deviceAddress, builder: (column) => ColumnFilters(column));
-}
-
-class $$RollPitchYawEntityTableOrderingComposer
-    extends Composer<_$AppDatabase, $RollPitchYawEntityTable> {
-  $$RollPitchYawEntityTableOrderingComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnOrderings<DateTime> get time => $composableBuilder(
-      column: $table.time, builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<double> get roll => $composableBuilder(
-      column: $table.roll, builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<double> get pitch => $composableBuilder(
-      column: $table.pitch, builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<double> get yaw => $composableBuilder(
-      column: $table.yaw, builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<String> get deviceAddress => $composableBuilder(
-      column: $table.deviceAddress,
-      builder: (column) => ColumnOrderings(column));
-}
-
-class $$RollPitchYawEntityTableAnnotationComposer
-    extends Composer<_$AppDatabase, $RollPitchYawEntityTable> {
-  $$RollPitchYawEntityTableAnnotationComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  GeneratedColumn<DateTime> get time =>
-      $composableBuilder(column: $table.time, builder: (column) => column);
-
-  GeneratedColumn<double> get roll =>
-      $composableBuilder(column: $table.roll, builder: (column) => column);
-
-  GeneratedColumn<double> get pitch =>
-      $composableBuilder(column: $table.pitch, builder: (column) => column);
-
-  GeneratedColumn<double> get yaw =>
-      $composableBuilder(column: $table.yaw, builder: (column) => column);
-
-  GeneratedColumn<String> get deviceAddress => $composableBuilder(
-      column: $table.deviceAddress, builder: (column) => column);
-}
-
-class $$RollPitchYawEntityTableTableManager extends RootTableManager<
-    _$AppDatabase,
-    $RollPitchYawEntityTable,
-    RollPitchYawEntityData,
-    $$RollPitchYawEntityTableFilterComposer,
-    $$RollPitchYawEntityTableOrderingComposer,
-    $$RollPitchYawEntityTableAnnotationComposer,
-    $$RollPitchYawEntityTableCreateCompanionBuilder,
-    $$RollPitchYawEntityTableUpdateCompanionBuilder,
-    (
-      RollPitchYawEntityData,
-      BaseReferences<_$AppDatabase, $RollPitchYawEntityTable,
-          RollPitchYawEntityData>
-    ),
-    RollPitchYawEntityData,
-    PrefetchHooks Function()> {
-  $$RollPitchYawEntityTableTableManager(
-      _$AppDatabase db, $RollPitchYawEntityTable table)
-      : super(TableManagerState(
-          db: db,
-          table: table,
-          createFilteringComposer: () =>
-              $$RollPitchYawEntityTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$RollPitchYawEntityTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$RollPitchYawEntityTableAnnotationComposer(
-                  $db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<DateTime> time = const Value.absent(),
-            Value<double> roll = const Value.absent(),
-            Value<double> pitch = const Value.absent(),
-            Value<double> yaw = const Value.absent(),
-            Value<String> deviceAddress = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              RollPitchYawEntityCompanion(
-            time: time,
-            roll: roll,
-            pitch: pitch,
-            yaw: yaw,
-            deviceAddress: deviceAddress,
-            rowid: rowid,
-          ),
-          createCompanionCallback: ({
-            required DateTime time,
-            required double roll,
-            required double pitch,
-            required double yaw,
-            required String deviceAddress,
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              RollPitchYawEntityCompanion.insert(
-            time: time,
-            roll: roll,
-            pitch: pitch,
-            yaw: yaw,
-            deviceAddress: deviceAddress,
-            rowid: rowid,
-          ),
-          withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
-              .toList(),
-          prefetchHooksCallback: null,
-        ));
-}
-
-typedef $$RollPitchYawEntityTableProcessedTableManager = ProcessedTableManager<
-    _$AppDatabase,
-    $RollPitchYawEntityTable,
-    RollPitchYawEntityData,
-    $$RollPitchYawEntityTableFilterComposer,
-    $$RollPitchYawEntityTableOrderingComposer,
-    $$RollPitchYawEntityTableAnnotationComposer,
-    $$RollPitchYawEntityTableCreateCompanionBuilder,
-    $$RollPitchYawEntityTableUpdateCompanionBuilder,
-    (
-      RollPitchYawEntityData,
-      BaseReferences<_$AppDatabase, $RollPitchYawEntityTable,
-          RollPitchYawEntityData>
-    ),
-    RollPitchYawEntityData,
-    PrefetchHooks Function()>;
 typedef $$TimestampEntityTableCreateCompanionBuilder = TimestampEntityCompanion
     Function({
   required DateTime time,
@@ -3846,20 +3197,16 @@ typedef $$TimestampEntityTableProcessedTableManager = ProcessedTableManager<
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
-  $$AccelEntityTableTableManager get accelEntity =>
-      $$AccelEntityTableTableManager(_db, _db.accelEntity);
+  $$ImuEntityTableTableManager get imuEntity =>
+      $$ImuEntityTableTableManager(_db, _db.imuEntity);
   $$BatteryInfoEntityTableTableManager get batteryInfoEntity =>
       $$BatteryInfoEntityTableTableManager(_db, _db.batteryInfoEntity);
   $$DeviceInfoEntityTableTableManager get deviceInfoEntity =>
       $$DeviceInfoEntityTableTableManager(_db, _db.deviceInfoEntity);
   $$ErrorCodeEntityTableTableManager get errorCodeEntity =>
       $$ErrorCodeEntityTableTableManager(_db, _db.errorCodeEntity);
-  $$GyrosEntityTableTableManager get gyrosEntity =>
-      $$GyrosEntityTableTableManager(_db, _db.gyrosEntity);
   $$MagneticEntityTableTableManager get magneticEntity =>
       $$MagneticEntityTableTableManager(_db, _db.magneticEntity);
-  $$RollPitchYawEntityTableTableManager get rollPitchYawEntity =>
-      $$RollPitchYawEntityTableTableManager(_db, _db.rollPitchYawEntity);
   $$TimestampEntityTableTableManager get timestampEntity =>
       $$TimestampEntityTableTableManager(_db, _db.timestampEntity);
 }
