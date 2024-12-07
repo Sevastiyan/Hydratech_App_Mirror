@@ -54,7 +54,11 @@ dependencies:
   location: 7.0.1
   app_settings: 5.1.1
 
-
+  # NETWORK
+  dio: 5.7.0
+  retrofit: 4.4.1
+  freezed_annotation: 2.4.4
+  json_annotation: 4.9.0
 
   # Logger 
   logger: 2.4.0
@@ -72,6 +76,9 @@ dependencies:
 
   #CSV
   to_csv: 4.0.4
+
+  flutter_secure_storage: 9.2.2
+  jwt_decoder: 2.0.1
   
 
 dev_dependencies:
@@ -81,6 +88,10 @@ dev_dependencies:
   flutter_launcher_icons: 0.14.1
   build_runner: 2.4.13
   drift_dev: 2.21.2
+  freezed: 2.5.7
+
+  json_serializable: 6.9.0
+  retrofit_generator: 9.1.5
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is

@@ -2,16 +2,20 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
+import 'package:flex_sense/data/data_source/network/network_dio.dart';
 import 'package:flex_sense/data/repository/imu_repo/imu_repo.dart';
 import 'package:flex_sense/data/repository/imu_repo/imu_repo_impl.dart';
 import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo.dart';
 import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo_impl.dart';
+import 'package:flex_sense/data/service/oauth_token_manager/oauth_token_manager.dart';
+import 'package:flex_sense/data/service/oauth_token_manager/oauth_token_manager.default.dart';
 import 'package:flex_sense/presentation/globals/global_states/global/global_bloc.dart';
 import 'package:flex_sense/presentation/globals/global_states/system/system_bloc.dart';
 import 'package:flex_sense/presentation/screens/connect_device/bloc/connect_device_screen_bloc.dart';
 import 'package:flex_sense/presentation/screens/device_detail/bloc/device_detail_bloc.dart';
 import 'package:flex_sense/presentation/screens/home/bloc/home_screen_bloc.dart';
 import 'package:flex_sense/presentation/screens/splash/bloc/splash_screen_bloc.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 
 // Global service locator instance.
@@ -26,6 +30,21 @@ FutureOr<void> injectDependencies() async {
 void _registerDataSources() {
   serviceLocator.registerLazySingleton<AppDatabase>(
     () => AppDatabase(),
+  );
+
+  serviceLocator.registerSingleton<FlutterSecureStorage>(
+    const FlutterSecureStorage(),
+  );
+
+  serviceLocator.registerSingleton<OauthTokenManager>(
+    DefaultOauthTokenManager(serviceLocator.get<FlutterSecureStorage>()),
+  );
+
+  serviceLocator.registerSingleton<NetworkDio>(
+    NetworkDio(
+      baseUrl: 'https://api.flexsense.com',
+      tokenManager: serviceLocator.get<OauthTokenManager>(),
+    ),
   );
 }
 

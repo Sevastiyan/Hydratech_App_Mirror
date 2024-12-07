@@ -1,13 +1,13 @@
 
 enum ENV {
-  alpha,
+  dev,
   staging,
   customer;
 
   String get toStringValue {
     switch (this) {
-      case ENV.alpha:
-        return 'alpha';
+      case ENV.dev:
+        return 'dev';
       case ENV.staging:
         return 'staging';
       case ENV.customer:
@@ -19,8 +19,8 @@ enum ENV {
 
   static ENV fromServer(String? value) {
     switch (value) {
-      case 'alpha':
-        return ENV.alpha;
+      case 'dev':
+        return ENV.dev;
       case 'staging':
         return ENV.staging;
       case 'customer':
@@ -49,8 +49,8 @@ class EnvConfigApp {
 
   static EnvApp getEnv() {
     switch (env) {
-      case ENV.alpha:
-        const endpoint = '';
+      case ENV.dev:
+        const endpoint = 'https://u6sckjsag4.execute-api.ap-southeast-1.amazonaws.com/dev';
 
         return EnvApp(
           endpoint: endpoint,
