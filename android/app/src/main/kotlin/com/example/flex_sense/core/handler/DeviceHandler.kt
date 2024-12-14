@@ -2,9 +2,11 @@ package com.example.flex_sense.core.handler
 
 import android.bluetooth.BluetoothDevice
 import android.content.Context
-import com.example.flex_sense.ble.BleConnectionCallBack
-import com.example.flex_sense.ble.BlePeripheral
-import com.example.flex_sense.core.parser.DataParser
+import com.example.feet_sensor_sdk.ble.BleConnectionCallBack
+import com.example.feet_sensor_sdk.ble.BlePeripheral
+import com.example.feet_sensor_sdk.core.handler.DeviceHandlerCallBack
+import com.example.feet_sensor_sdk.core.handler.ReceiveDataHandler
+import com.example.feet_sensor_sdk.core.parser.DataParser
 import com.example.flex_sense.util.ThreadPoolCreater
 
 class DeviceHandler(

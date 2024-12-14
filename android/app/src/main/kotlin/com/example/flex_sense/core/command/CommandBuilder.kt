@@ -1,7 +1,7 @@
 package com.example.flex_sense.core.command
 
 import android.util.Log
-import com.example.flex_sense.core.enum.CommandCode
+import com.example.feet_sensor_sdk.core.enum.CommandCode
 import com.example.flex_sense.util.toHexString
 
 

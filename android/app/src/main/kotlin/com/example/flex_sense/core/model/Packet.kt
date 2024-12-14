@@ -1,6 +1,8 @@
 package com.example.flex_sense.core.model
 
-import com.example.flex_sense.core.enum.CommandCode
+import com.example.feet_sensor_sdk.core.enum.CommandCode
+import com.example.feet_sensor_sdk.core.model.Header
+import com.example.feet_sensor_sdk.core.model.Packet
 
 
 data class Header(

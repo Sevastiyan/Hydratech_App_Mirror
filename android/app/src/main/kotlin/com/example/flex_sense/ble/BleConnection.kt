@@ -10,6 +10,9 @@ import android.bluetooth.BluetoothProfile
 import android.content.Context
 import android.os.*
 import android.util.Log
+import com.example.feet_sensor_sdk.ble.BleConnection
+import com.example.feet_sensor_sdk.ble.BleConnectionCallBack
+import com.example.feet_sensor_sdk.ble.BleConstant
 import com.example.flex_sense.util.toHexString
 import java.io.*
 import java.util.UUID

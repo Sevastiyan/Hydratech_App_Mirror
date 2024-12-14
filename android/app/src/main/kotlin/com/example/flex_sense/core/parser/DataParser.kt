@@ -1,9 +1,9 @@
 package com.example.flex_sense.core.parser
 
-import com.example.flex_sense.core.enum.CommandCode
-import com.example.flex_sense.core.handler.DeviceHandler
-import com.example.flex_sense.core.model.Header
-import com.example.flex_sense.core.model.Packet
+import com.example.feet_sensor_sdk.core.enum.CommandCode
+import com.example.feet_sensor_sdk.core.handler.DeviceHandler
+import com.example.feet_sensor_sdk.core.model.Header
+import com.example.feet_sensor_sdk.core.model.Packet
 import com.example.flex_sense.util.ByteUtils
 import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.BlockingQueue

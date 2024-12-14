@@ -1,15 +1,17 @@
 package com.example.flex_sense.core.handler
 
 import android.util.Log
-import com.example.flex_sense.core.enum.CommandCode
-import com.example.flex_sense.core.handler.notify.ImuNotifiedHandler
-import com.example.flex_sense.core.handler.notify.MagNotifiedHandler
-import com.example.flex_sense.core.handler.notify.PressureNotifiedHandler
-import com.example.flex_sense.core.handler.response.BatteryInfoRspHandler
-import com.example.flex_sense.core.handler.response.DeviceInfoRspHandler
-import com.example.flex_sense.core.handler.response.ErrorCodeRspHandler
-import com.example.flex_sense.core.handler.response.TimeStampRspHandler
-import com.example.flex_sense.core.model.Packet
+import com.example.feet_sensor_sdk.core.enum.CommandCode
+import com.example.feet_sensor_sdk.core.handler.DeviceHandler
+import com.example.feet_sensor_sdk.core.handler.ReceiveDataHandler
+import com.example.feet_sensor_sdk.core.handler.notify.ImuNotifiedHandler
+import com.example.feet_sensor_sdk.core.handler.notify.MagNotifiedHandler
+import com.example.feet_sensor_sdk.core.handler.notify.PressureNotifiedHandler
+import com.example.feet_sensor_sdk.core.handler.response.BatteryInfoRspHandler
+import com.example.feet_sensor_sdk.core.handler.response.DeviceInfoRspHandler
+import com.example.feet_sensor_sdk.core.handler.response.ErrorCodeRspHandler
+import com.example.feet_sensor_sdk.core.handler.response.TimeStampRspHandler
+import com.example.feet_sensor_sdk.core.model.Packet
 
 val TAG: String = ReceiveDataHandler::class.java.simpleName
 

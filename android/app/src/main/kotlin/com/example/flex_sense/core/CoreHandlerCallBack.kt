@@ -1,16 +1,13 @@
 package com.example.flex_sense.core
 
 import android.bluetooth.BluetoothDevice
-import com.example.flex_sense.core.handler.DeviceHandler
-import com.example.flex_sense.core.model.AccelData
-import com.example.flex_sense.core.model.BatteryInfo
-import com.example.flex_sense.core.model.DeviceInfo
-import com.example.flex_sense.core.model.ErrorCode
-import com.example.flex_sense.core.model.GyroData
-import com.example.flex_sense.core.model.ImuData
-import com.example.flex_sense.core.model.MagneticData
-import com.example.flex_sense.core.model.RollPitchYaw
-import com.example.flex_sense.core.model.TimeStamp
+import com.example.feet_sensor_sdk.core.handler.DeviceHandler
+import com.example.feet_sensor_sdk.core.model.BatteryInfo
+import com.example.feet_sensor_sdk.core.model.DeviceInfo
+import com.example.feet_sensor_sdk.core.model.ErrorCode
+import com.example.feet_sensor_sdk.core.model.ImuData
+import com.example.feet_sensor_sdk.core.model.MagneticData
+import com.example.feet_sensor_sdk.core.model.TimeStamp
 
 interface CoreHandlerCallBack {
      // Connection
