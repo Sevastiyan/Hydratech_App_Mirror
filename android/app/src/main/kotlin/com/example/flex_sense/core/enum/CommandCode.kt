@@ -1,7 +1,7 @@
 package com.example.flex_sense.core.enum
 
 import android.util.Log
-import com.example.feet_sensor_sdk.core.enum.CommandCode
+import com.example.flex_sense.core.enum.CommandCode
 
 enum class CommandCode {
     PACKET_CMD_DEVICE_INFO_GET,

@@ -2,7 +2,7 @@ package com.example.flex_sense.plugin.device_core.event
 
 import android.os.Handler
 import android.os.Looper
-import com.example.feet_sensor_sdk.plugin.device_core.event.DeviceCoreEventTask
+import com.example.flex_sense.plugin.device_core.event.DeviceCoreEventTask
 import io.flutter.plugin.common.EventChannel
 
 

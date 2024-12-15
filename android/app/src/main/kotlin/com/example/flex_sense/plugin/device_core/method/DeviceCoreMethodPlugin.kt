@@ -1,8 +1,8 @@
 package com.example.flex_sense.plugin.device_core.method
 
 import android.content.Context
-import com.example.feet_sensor_sdk.plugin.ChannelNames
-import com.example.feet_sensor_sdk.plugin.device_core.enum.DeviceCoreMethod
+import com.example.flex_sense.plugin.ChannelNames
+import com.example.flex_sense.plugin.device_core.enum.DeviceCoreMethod
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel

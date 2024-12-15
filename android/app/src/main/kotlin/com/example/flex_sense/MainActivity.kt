@@ -1,8 +1,8 @@
 package com.example.flex_sense
 
-import com.example.feet_sensor_sdk.plugin.ble_state.BleStatePlugin
-import com.example.feet_sensor_sdk.plugin.device_core.event.DeviceCoreEventPlugin
-import com.example.feet_sensor_sdk.plugin.device_core.method.DeviceCoreMethodPlugin
+import com.example.flex_sense.plugin.ble_state.BleStatePlugin
+import com.example.flex_sense.plugin.device_core.event.DeviceCoreEventPlugin
+import com.example.flex_sense.plugin.device_core.method.DeviceCoreMethodPlugin
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 

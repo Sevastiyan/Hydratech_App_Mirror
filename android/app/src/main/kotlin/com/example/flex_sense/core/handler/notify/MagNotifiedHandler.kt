@@ -1,7 +1,7 @@
 package com.example.flex_sense.core.handler.notify
 
-import com.example.feet_sensor_sdk.core.handler.DeviceHandler
-import com.example.feet_sensor_sdk.core.model.MagneticData
+import com.example.flex_sense.core.handler.DeviceHandler
+import com.example.flex_sense.core.model.MagneticData
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 

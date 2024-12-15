@@ -1,10 +1,10 @@
 package com.example.flex_sense.core.handler.notify
 
-import com.example.feet_sensor_sdk.core.handler.DeviceHandler
-import com.example.feet_sensor_sdk.core.model.AccelData
-import com.example.feet_sensor_sdk.core.model.GyroData
-import com.example.feet_sensor_sdk.core.model.ImuData
-import com.example.feet_sensor_sdk.core.model.RollPitchYaw
+import com.example.flex_sense.core.handler.DeviceHandler
+import com.example.flex_sense.core.model.AccelData
+import com.example.flex_sense.core.model.GyroData
+import com.example.flex_sense.core.model.ImuData
+import com.example.flex_sense.core.model.RollPitchYaw
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 

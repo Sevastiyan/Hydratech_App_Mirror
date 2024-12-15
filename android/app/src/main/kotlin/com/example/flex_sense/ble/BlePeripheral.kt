@@ -3,8 +3,8 @@ package com.example.flex_sense.ble
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothDevice
 import android.content.Context
-import com.example.feet_sensor_sdk.ble.BleConnection
-import com.example.feet_sensor_sdk.ble.BleConnectionCallBack
+import com.example.flex_sense.ble.BleConnection
+import com.example.flex_sense.ble.BleConnectionCallBack
 
 // TODO: update to real sensor
 class BlePeripheral( private  val context: Context, private val device: BluetoothDevice, private val callBack: BleConnectionCallBack) {

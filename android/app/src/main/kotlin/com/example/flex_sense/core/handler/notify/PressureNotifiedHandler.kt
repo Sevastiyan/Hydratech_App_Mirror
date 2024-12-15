@@ -1,6 +1,6 @@
 package com.example.flex_sense.core.handler.notify
 
-import com.example.feet_sensor_sdk.core.handler.DeviceHandler
+import com.example.flex_sense.core.handler.DeviceHandler
 
 object PressureNotifiedHandler {
     fun handle(data: ByteArray, handler: DeviceHandler) {

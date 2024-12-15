@@ -2,13 +2,13 @@ package com.example.flex_sense.plugin.device_core.method
 
 import android.content.Context
 import com.example.flex_sense.ble.BleStateController
-import com.example.feet_sensor_sdk.core.CoreHandler
-import com.example.feet_sensor_sdk.core.command.GetBatteryInfoCmd
-import com.example.feet_sensor_sdk.core.command.GetDeviceInfoCmd
-import com.example.feet_sensor_sdk.core.command.GetErrorCodeCmd
-import com.example.feet_sensor_sdk.core.command.GetTimeStampCmd
-import com.example.feet_sensor_sdk.core.command.SetTimeStampCmd
-import com.example.feet_sensor_sdk.core.handler.DeviceHandler
+import com.example.flex_sense.core.CoreHandler
+import com.example.flex_sense.core.command.GetBatteryInfoCmd
+import com.example.flex_sense.core.command.GetDeviceInfoCmd
+import com.example.flex_sense.core.command.GetErrorCodeCmd
+import com.example.flex_sense.core.command.GetTimeStampCmd
+import com.example.flex_sense.core.command.SetTimeStampCmd
+import com.example.flex_sense.core.handler.DeviceHandler
 import com.example.flex_sense.util.SingletonHolder
 import io.flutter.plugin.common.MethodChannel
 

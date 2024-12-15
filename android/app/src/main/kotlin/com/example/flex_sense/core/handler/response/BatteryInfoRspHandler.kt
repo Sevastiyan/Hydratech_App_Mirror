@@ -1,7 +1,7 @@
 package com.example.flex_sense.core.handler.response
 
-import com.example.feet_sensor_sdk.core.handler.DeviceHandler
-import com.example.feet_sensor_sdk.core.model.BatteryInfo
+import com.example.flex_sense.core.handler.DeviceHandler
+import com.example.flex_sense.core.model.BatteryInfo
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 

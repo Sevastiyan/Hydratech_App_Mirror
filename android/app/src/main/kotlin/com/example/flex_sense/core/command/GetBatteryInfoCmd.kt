@@ -1,8 +1,8 @@
 package com.example.flex_sense.core.command
 
-import com.example.feet_sensor_sdk.core.command.CommandBuilder
-import com.example.feet_sensor_sdk.core.enum.CommandCode
-import com.example.feet_sensor_sdk.core.handler.DeviceHandler
+import com.example.flex_sense.core.command.CommandBuilder
+import com.example.flex_sense.core.enum.CommandCode
+import com.example.flex_sense.core.handler.DeviceHandler
 
 
 object GetBatteryInfoCmd {

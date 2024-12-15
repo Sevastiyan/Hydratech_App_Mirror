@@ -2,10 +2,10 @@ package com.example.flex_sense.plugin.ble_state
 
 import android.content.Context
 import com.example.flex_sense.ble.BleStateController
-import com.example.feet_sensor_sdk.plugin.ChannelNames
-import com.example.feet_sensor_sdk.plugin.ble_state.constant.BleStateEvent
-import com.example.feet_sensor_sdk.plugin.ble_state.constant.BleStateMethod
-import com.example.feet_sensor_sdk.plugin.device_core.event.DeviceCoreEventHandler
+import com.example.flex_sense.plugin.ChannelNames
+import com.example.flex_sense.plugin.ble_state.constant.BleStateEvent
+import com.example.flex_sense.plugin.ble_state.constant.BleStateMethod
+import com.example.flex_sense.plugin.device_core.event.DeviceCoreEventHandler
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
