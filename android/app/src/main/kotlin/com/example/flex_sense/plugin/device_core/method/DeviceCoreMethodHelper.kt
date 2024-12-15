@@ -14,7 +14,7 @@ import io.flutter.plugin.common.MethodChannel
 
 
 class DeviceCoreMethodHelper private constructor(private val context: Context) {
-    companion object : SingletonHolder<com.example.feet_sensor_sdk.plugin.device_core.method.DeviceCoreMethodHelper, Context>(::DeviceCoreMethodHelper)
+    companion object : SingletonHolder<DeviceCoreMethodHelper, Context>(::DeviceCoreMethodHelper)
 
     /** Connection */
 

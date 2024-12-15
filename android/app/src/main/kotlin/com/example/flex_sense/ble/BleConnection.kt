@@ -8,13 +8,10 @@ import android.bluetooth.BluetoothGattCharacteristic
 import android.bluetooth.BluetoothGattDescriptor
 import android.bluetooth.BluetoothProfile
 import android.content.Context
-import android.os.*
+import android.os.Build
 import android.util.Log
-import com.example.flex_sense.ble.BleConnection
-import com.example.flex_sense.ble.BleConnectionCallBack
-import com.example.flex_sense.ble.BleConstant
 import com.example.flex_sense.util.toHexString
-import java.io.*
+import java.io.IOException
 import java.util.UUID
 
 @SuppressLint("MissingPermission")

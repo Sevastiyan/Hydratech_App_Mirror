@@ -9,8 +9,6 @@ import android.bluetooth.le.ScanResult
 import android.bluetooth.le.ScanSettings
 import android.os.ParcelUuid
 import android.util.Log
-import com.example.flex_sense.ble.BleConstant
-import com.example.flex_sense.ble.BleScanner
 
 @SuppressLint("MissingPermission")
 /**

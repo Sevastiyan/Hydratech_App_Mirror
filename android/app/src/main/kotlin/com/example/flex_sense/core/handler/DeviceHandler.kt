@@ -4,8 +4,6 @@ import android.bluetooth.BluetoothDevice
 import android.content.Context
 import com.example.flex_sense.ble.BleConnectionCallBack
 import com.example.flex_sense.ble.BlePeripheral
-import com.example.flex_sense.core.handler.DeviceHandlerCallBack
-import com.example.flex_sense.core.handler.ReceiveDataHandler
 import com.example.flex_sense.core.parser.DataParser
 import com.example.flex_sense.util.ThreadPoolCreater
 

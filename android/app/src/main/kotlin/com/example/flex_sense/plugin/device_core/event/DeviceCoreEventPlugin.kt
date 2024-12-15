@@ -15,9 +15,6 @@ import com.example.flex_sense.core.model.MagneticData
 import com.example.flex_sense.core.model.TimeStamp
 import com.example.flex_sense.plugin.ChannelNames
 import com.example.flex_sense.plugin.device_core.enum.DeviceCoreEvent
-import com.example.flex_sense.plugin.device_core.event.DeviceCoreEventHandler
-import com.example.flex_sense.plugin.device_core.event.DeviceCoreEventPlugin
-import com.example.flex_sense.plugin.device_core.event.DeviceCoreEventTask
 import com.example.flex_sense.plugin.device_core.method.DeviceCoreMethodHelper
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.EventChannel

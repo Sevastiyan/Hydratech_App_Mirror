@@ -1,6 +1,5 @@
 package com.example.flex_sense.core.command
 
-import com.example.flex_sense.core.command.CommandBuilder
 import com.example.flex_sense.core.enum.CommandCode
 import com.example.flex_sense.core.handler.DeviceHandler
 import java.nio.ByteBuffer

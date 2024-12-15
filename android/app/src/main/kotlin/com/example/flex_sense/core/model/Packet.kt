@@ -1,8 +1,6 @@
 package com.example.flex_sense.core.model
 
 import com.example.flex_sense.core.enum.CommandCode
-import com.example.flex_sense.core.model.Header
-import com.example.flex_sense.core.model.Packet
 
 
 data class Header(

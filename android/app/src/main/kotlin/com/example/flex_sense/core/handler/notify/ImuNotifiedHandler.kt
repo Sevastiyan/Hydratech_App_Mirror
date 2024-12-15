@@ -15,17 +15,17 @@ const val NUM_SAMPLES = 10
 object ImuNotifiedHandler {
     fun handle(data: ByteArray, handler: DeviceHandler) {
         try {
-            val accelXs : MutableList<Short> = mutableListOf()
-            val accelYs : MutableList<Short> = mutableListOf()
-            val accelZs : MutableList<Short> = mutableListOf()
+            val accelXs: MutableList<Short> = mutableListOf()
+            val accelYs: MutableList<Short> = mutableListOf()
+            val accelZs: MutableList<Short> = mutableListOf()
 
-            val gyroXs : MutableList<Short> = mutableListOf()
-            val gyroYs : MutableList<Short> = mutableListOf()
-            val gyroZs : MutableList<Short> = mutableListOf()
+            val gyroXs: MutableList<Short> = mutableListOf()
+            val gyroYs: MutableList<Short> = mutableListOf()
+            val gyroZs: MutableList<Short> = mutableListOf()
 
-            val rolls : MutableList<Float> = mutableListOf()
-            val pitches : MutableList<Float> = mutableListOf()
-            val yaws : MutableList<Float> = mutableListOf()
+            val rolls: MutableList<Float> = mutableListOf()
+            val pitches: MutableList<Float> = mutableListOf()
+            val yaws: MutableList<Float> = mutableListOf()
 
             val buffer = ByteBuffer.wrap(data)
             buffer.order(ByteOrder.LITTLE_ENDIAN)

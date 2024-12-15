@@ -8,7 +8,6 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import com.example.flex_sense.ble.BleScanner
-import com.example.flex_sense.core.CoreHandlerCallBack
 import com.example.flex_sense.ble.BleStateController
 import com.example.flex_sense.core.handler.DeviceHandler
 import com.example.flex_sense.core.handler.DeviceHandlerCallBack
@@ -24,9 +23,9 @@ import kotlin.concurrent.timerTask
 
 class CoreHandler private constructor(private val context: Context) : DeviceHandlerCallBack,
     BleStateController.BluetoothStateListener {
-    private val tag = com.example.feet_sensor_sdk.core.CoreHandler::class.java.simpleName
+    private val tag = CoreHandler::class.java.simpleName
 
-    companion object : SingletonHolder<com.example.feet_sensor_sdk.core.CoreHandler, Context>(::CoreHandler)
+    companion object : SingletonHolder<CoreHandler, Context>(::CoreHandler)
 
     // Device properties
     private var scannedDeviceList: MutableList<BluetoothDevice> = mutableListOf()

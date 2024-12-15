@@ -3,12 +3,14 @@ package com.example.flex_sense.ble
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothDevice
 import android.content.Context
-import com.example.flex_sense.ble.BleConnection
-import com.example.flex_sense.ble.BleConnectionCallBack
 
 // TODO: update to real sensor
-class BlePeripheral( private  val context: Context, private val device: BluetoothDevice, private val callBack: BleConnectionCallBack) {
-    private val connection = BleConnection(context,device, callBack)
+class BlePeripheral(
+    private val context: Context,
+    private val device: BluetoothDevice,
+    private val callBack: BleConnectionCallBack
+) {
+    private val connection = BleConnection(context, device, callBack)
     var batteryLevel: Int = 0
     var isCharging: Boolean = false
 

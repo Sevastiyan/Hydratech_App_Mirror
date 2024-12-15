@@ -15,6 +15,7 @@ import java.util.List;
 public class BleStateController {
     public interface BluetoothStateListener {
         void onBluetoothOn();
+
         void onBluetoothOff();
     }
 

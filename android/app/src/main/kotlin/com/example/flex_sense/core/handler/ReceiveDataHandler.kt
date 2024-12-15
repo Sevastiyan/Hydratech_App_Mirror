@@ -2,8 +2,6 @@ package com.example.flex_sense.core.handler
 
 import android.util.Log
 import com.example.flex_sense.core.enum.CommandCode
-import com.example.flex_sense.core.handler.DeviceHandler
-import com.example.flex_sense.core.handler.ReceiveDataHandler
 import com.example.flex_sense.core.handler.notify.ImuNotifiedHandler
 import com.example.flex_sense.core.handler.notify.MagNotifiedHandler
 import com.example.flex_sense.core.handler.notify.PressureNotifiedHandler

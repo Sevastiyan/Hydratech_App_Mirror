@@ -1,6 +1,5 @@
 package com.example.flex_sense.core.handler
 
-import com.example.flex_sense.core.handler.DeviceHandler
 import com.example.flex_sense.core.model.BatteryInfo
 import com.example.flex_sense.core.model.DeviceInfo
 import com.example.flex_sense.core.model.ErrorCode

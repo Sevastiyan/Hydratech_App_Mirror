@@ -10,19 +10,19 @@ import com.example.flex_sense.core.model.MagneticData
 import com.example.flex_sense.core.model.TimeStamp
 
 interface CoreHandlerCallBack {
-     // Connection
-     fun onFoundDevice(device: BluetoothDevice)
-     fun onConnected(handler: DeviceHandler)
-     fun onDisConnected(handler: DeviceHandler)
+    // Connection
+    fun onFoundDevice(device: BluetoothDevice)
+    fun onConnected(handler: DeviceHandler)
+    fun onDisConnected(handler: DeviceHandler)
 
-     // Data response
-     fun onDeviceInfoRsp(deviceInfo: DeviceInfo, handler: DeviceHandler)
-     fun onTimeStampRsp(timeStamp: TimeStamp, handler: DeviceHandler)
-     fun onErrorCodeRsp(errorCode: ErrorCode, handler: DeviceHandler)
-     fun onBatteryInfoRsp(batteryInfo: BatteryInfo, handler: DeviceHandler)
+    // Data response
+    fun onDeviceInfoRsp(deviceInfo: DeviceInfo, handler: DeviceHandler)
+    fun onTimeStampRsp(timeStamp: TimeStamp, handler: DeviceHandler)
+    fun onErrorCodeRsp(errorCode: ErrorCode, handler: DeviceHandler)
+    fun onBatteryInfoRsp(batteryInfo: BatteryInfo, handler: DeviceHandler)
 
-     // Streaming data
-     fun onImuNotified(imuData: ImuData, handler: DeviceHandler)
-     fun onMagNotified(magneticData: MagneticData, handler: DeviceHandler)
-     fun onPressureNotified(handler: DeviceHandler)
+    // Streaming data
+    fun onImuNotified(imuData: ImuData, handler: DeviceHandler)
+    fun onMagNotified(magneticData: MagneticData, handler: DeviceHandler)
+    fun onPressureNotified(handler: DeviceHandler)
 }

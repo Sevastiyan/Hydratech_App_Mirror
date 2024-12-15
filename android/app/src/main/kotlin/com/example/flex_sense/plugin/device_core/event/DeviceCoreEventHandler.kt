@@ -2,7 +2,6 @@ package com.example.flex_sense.plugin.device_core.event
 
 import android.os.Handler
 import android.os.Looper
-import com.example.flex_sense.plugin.device_core.event.DeviceCoreEventTask
 import io.flutter.plugin.common.EventChannel
 
 
@@ -15,10 +14,12 @@ class DeviceCoreEventHandler : EventChannel.StreamHandler {
 
     fun send(task: DeviceCoreEventTask) {
         Handler(Looper.getMainLooper()).post {
-            eventSink?.success(mapOf(
-                "event" to task.event,
-                "body" to task.data
-            ))
+            eventSink?.success(
+                mapOf(
+                    "event" to task.event,
+                    "body" to task.data
+                )
+            )
         }
     }
 
