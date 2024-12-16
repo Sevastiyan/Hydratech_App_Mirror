@@ -1,8 +1,7 @@
 package com.example.feet_sensor_sdk.export
 
 interface IFeetSensorManager {
-
-    fun isBleEnabled() : Boolean
+    fun isBleEnabled(): Boolean
 
     fun startScan()
 

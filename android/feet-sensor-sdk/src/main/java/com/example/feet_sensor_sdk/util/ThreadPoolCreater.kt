@@ -1,4 +1,4 @@
-package com.example.flex_sense.util
+package com.example.feet_sensor_sdk.util
 
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.RejectedExecutionHandler

@@ -1,4 +1,4 @@
-package com.example.flex_sense.util
+package com.example.feet_sensor_sdk.util
 
 fun ByteArray.toHexString(): String {
     return joinToString(prefix = "[", postfix = "]") {

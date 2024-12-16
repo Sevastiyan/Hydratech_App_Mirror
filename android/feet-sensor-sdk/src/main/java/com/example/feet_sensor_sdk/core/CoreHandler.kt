@@ -17,7 +17,7 @@ import com.example.feet_sensor_sdk.core.model.ErrorCode
 import com.example.feet_sensor_sdk.core.model.ImuData
 import com.example.feet_sensor_sdk.core.model.MagneticData
 import com.example.feet_sensor_sdk.core.model.TimeStamp
-import com.example.flex_sense.util.SingletonHolder
+import com.example.feet_sensor_sdk.util.SingletonHolder
 import java.util.Timer
 import kotlin.concurrent.timerTask
 
