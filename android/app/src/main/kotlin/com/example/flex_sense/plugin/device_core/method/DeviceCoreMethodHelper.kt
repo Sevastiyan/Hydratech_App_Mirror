@@ -1,14 +1,8 @@
 package com.example.flex_sense.plugin.device_core.method
 
 import android.content.Context
-import com.example.flex_sense.ble.BleStateController
-import com.example.flex_sense.core.CoreHandler
-import com.example.flex_sense.core.command.GetBatteryInfoCmd
-import com.example.flex_sense.core.command.GetDeviceInfoCmd
-import com.example.flex_sense.core.command.GetErrorCodeCmd
-import com.example.flex_sense.core.command.GetTimeStampCmd
-import com.example.flex_sense.core.command.SetTimeStampCmd
-import com.example.flex_sense.core.handler.DeviceHandler
+import com.example.feet_sensor_sdk.core.handler.DeviceHandler
+import com.example.feet_sensor_sdk.export.FeetSensorManager
 import com.example.flex_sense.util.SingletonHolder
 import io.flutter.plugin.common.MethodChannel
 
@@ -20,7 +14,7 @@ class DeviceCoreMethodHelper private constructor(private val context: Context) {
 
     fun isBleEnabled(args: ArrayList<*>?, result: MethodChannel.Result) {
         try {
-            val enable = BleStateController.getInstance(context).isBluetoothEnabled
+            val enable = FeetSensorManager.getInstance(context).isBleEnabled()
             result.success(enable)
         } catch (e: Exception) {
             e.printStackTrace()
@@ -31,7 +25,7 @@ class DeviceCoreMethodHelper private constructor(private val context: Context) {
 
     fun startScan(args: ArrayList<*>?, result: MethodChannel.Result) {
         try {
-            CoreHandler.getInstance(context).startScan()
+            FeetSensorManager.getInstance(context).startScan()
             result.success(true)
         } catch (e: Exception) {
             e.printStackTrace()
@@ -41,7 +35,7 @@ class DeviceCoreMethodHelper private constructor(private val context: Context) {
 
     fun stopScan(args: ArrayList<*>?, result: MethodChannel.Result) {
         try {
-            CoreHandler.getInstance(context).stopScan()
+            FeetSensorManager.getInstance(context).stopScan()
             result.success(true)
         } catch (e: Exception) {
             e.printStackTrace()
@@ -56,7 +50,7 @@ class DeviceCoreMethodHelper private constructor(private val context: Context) {
                 return
             }
             val address = args[0] as String
-            CoreHandler.getInstance(context).requestToConnect(address)
+            FeetSensorManager.getInstance(context).connect(address)
             result.success(true)
         } catch (e: Exception) {
             e.printStackTrace()
@@ -71,7 +65,7 @@ class DeviceCoreMethodHelper private constructor(private val context: Context) {
                 return
             }
             val address = args[0] as String
-            CoreHandler.getInstance(context).requestToDisconnect(address)
+            FeetSensorManager.getInstance(context).disconnect(address)
             result.success(true)
         } catch (e: Exception) {
             e.printStackTrace()
@@ -79,20 +73,20 @@ class DeviceCoreMethodHelper private constructor(private val context: Context) {
         }
     }
 
-    fun reconnect(args: ArrayList<*>?, result: MethodChannel.Result) {
-        try {
-            if (args == null) {
-                result.success(false)
-                return
-            }
-            val address = args[0] as String
-            CoreHandler.getInstance(context).reconnect(address)
-            result.success(true)
-        } catch (e: Exception) {
-            e.printStackTrace()
-            result.success(false)
-        }
-    }
+//    fun reconnect(args: ArrayList<*>?, result: MethodChannel.Result) {
+//        try {
+//            if (args == null) {
+//                result.success(false)
+//                return
+//            }
+//            val address = args[0] as String
+//            FeetSensorManager.getInstance(context).re(address)
+//            result.success(true)
+//        } catch (e: Exception) {
+//            e.printStackTrace()
+//            result.success(false)
+//        }
+//    }
 
     /** Command */
 
@@ -104,11 +98,7 @@ class DeviceCoreMethodHelper private constructor(private val context: Context) {
             }
 
             val address = args[0] as String
-            val handler = CoreHandler.getInstance(context).getDevice(address)
-
-            handler?.let {
-                GetDeviceInfoCmd.send(handler)
-            }
+            FeetSensorManager.getInstance(context).getDeviceInfo(address)
 
             result.success(null)
         } catch (e: Exception) {
@@ -126,11 +116,7 @@ class DeviceCoreMethodHelper private constructor(private val context: Context) {
 
             val address = args[0] as String
             val epoch = args[1] as Long
-            val handler = CoreHandler.getInstance(context).getDevice(address)
-
-            handler?.let {
-                SetTimeStampCmd.send(epoch, handler)
-            }
+            FeetSensorManager.getInstance(context).setTimeStamp(address, epoch)
 
             result.success(true)
         } catch (e: Exception) {
@@ -147,11 +133,7 @@ class DeviceCoreMethodHelper private constructor(private val context: Context) {
             }
 
             val address = args[0] as String
-            val handler = CoreHandler.getInstance(context).getDevice(address)
-
-            handler?.let {
-                GetTimeStampCmd.send(handler)
-            }
+            FeetSensorManager.getInstance(context).getTimeStamp(address)
 
             result.success(true)
         } catch (e: Exception) {
@@ -168,11 +150,7 @@ class DeviceCoreMethodHelper private constructor(private val context: Context) {
             }
 
             val address = args[0] as String
-            val handler = CoreHandler.getInstance(context).getDevice(address)
-
-            handler?.let {
-                GetErrorCodeCmd.send(handler)
-            }
+            FeetSensorManager.getInstance(context).getErrorCode(address)
 
             result.success(true)
         } catch (e: Exception) {
@@ -189,11 +167,7 @@ class DeviceCoreMethodHelper private constructor(private val context: Context) {
             }
 
             val address = args[0] as String
-            val handler = CoreHandler.getInstance(context).getDevice(address)
-
-            handler?.let {
-                GetBatteryInfoCmd.send(handler)
-            }
+            FeetSensorManager.getInstance(context).getBatteryInfo(address)
 
             result.success(true)
         } catch (e: Exception) {

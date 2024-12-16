@@ -4,15 +4,15 @@ import android.annotation.SuppressLint
 import android.bluetooth.BluetoothDevice
 import android.content.Context
 import android.util.Log
-import com.example.flex_sense.core.CoreHandler
-import com.example.flex_sense.core.CoreHandlerCallBack
-import com.example.flex_sense.core.handler.DeviceHandler
-import com.example.flex_sense.core.model.BatteryInfo
-import com.example.flex_sense.core.model.DeviceInfo
-import com.example.flex_sense.core.model.ErrorCode
-import com.example.flex_sense.core.model.ImuData
-import com.example.flex_sense.core.model.MagneticData
-import com.example.flex_sense.core.model.TimeStamp
+import com.example.feet_sensor_sdk.core.handler.DeviceHandler
+import com.example.feet_sensor_sdk.core.model.BatteryInfo
+import com.example.feet_sensor_sdk.core.model.DeviceInfo
+import com.example.feet_sensor_sdk.core.model.ErrorCode
+import com.example.feet_sensor_sdk.core.model.ImuData
+import com.example.feet_sensor_sdk.core.model.MagneticData
+import com.example.feet_sensor_sdk.core.model.TimeStamp
+import com.example.feet_sensor_sdk.export.FeetSensorManager
+import com.example.feet_sensor_sdk.export.FeetSensorManagerCallback
 import com.example.flex_sense.plugin.ChannelNames
 import com.example.flex_sense.plugin.device_core.enum.DeviceCoreEvent
 import com.example.flex_sense.plugin.device_core.method.DeviceCoreMethodHelper
@@ -22,7 +22,7 @@ import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 
 class DeviceCoreEventPlugin : FlutterPlugin,
-    MethodChannel.MethodCallHandler, CoreHandlerCallBack {
+    MethodChannel.MethodCallHandler, FeetSensorManagerCallback {
     companion object {
         val TAG: String = DeviceCoreEventPlugin::class.java.simpleName
     }
@@ -42,7 +42,7 @@ class DeviceCoreEventPlugin : FlutterPlugin,
             val eventChannel = EventChannel(binding.binaryMessenger, eventChannel)
             eventChannel.setStreamHandler(eventHandler)
 
-            CoreHandler.getInstance(mContext).setListener(this)
+            FeetSensorManager.getInstance(mContext).setListener(this)
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
