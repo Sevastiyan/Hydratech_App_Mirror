@@ -64,4 +64,14 @@ flutter {
     source '../..'
 }
 
-dependencies { implementation project(':feet-sensor-sdk') }
+repositories {
+    flatDir {
+        dirs 'libs'
+    }
+}
+
+
+dependencies {
+    implementation(name: 'feet-sensor-sdk-release', ext: 'aar')
+//    implementation project(':feet-sensor-sdk')
+}
