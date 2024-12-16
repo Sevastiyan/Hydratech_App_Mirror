@@ -5,7 +5,7 @@ import android.content.Context
 import com.example.feet_sensor_sdk.ble.BleConnectionCallBack
 import com.example.feet_sensor_sdk.ble.BlePeripheral
 import com.example.feet_sensor_sdk.core.parser.DataParser
-import com.example.flex_sense.util.ThreadPoolCreater
+import com.example.feet_sensor_sdk.util.ThreadPoolCreater
 
 class DeviceHandler(
     context: Context,

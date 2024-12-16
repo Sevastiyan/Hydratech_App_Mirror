@@ -2,7 +2,7 @@ package com.example.feet_sensor_sdk.core.command
 
 import android.util.Log
 import com.example.feet_sensor_sdk.core.enum.CommandCode
-import com.example.flex_sense.util.toHexString
+import com.example.feet_sensor_sdk.util.toHexString
 
 
 /** Packet format: Every packet has a header and data part.
