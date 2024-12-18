@@ -16,6 +16,7 @@ import com.example.feet_sensor_sdk.core.model.DeviceInfo
 import com.example.feet_sensor_sdk.core.model.ErrorCode
 import com.example.feet_sensor_sdk.core.model.ImuData
 import com.example.feet_sensor_sdk.core.model.MagneticData
+import com.example.feet_sensor_sdk.core.model.PressureData
 import com.example.feet_sensor_sdk.core.model.TimeStamp
 import com.example.feet_sensor_sdk.util.SingletonHolder
 import java.util.Timer
@@ -221,8 +222,8 @@ class CoreHandler private constructor(private val context: Context) : DeviceHand
         coreHandlerCallBack?.onMagNotified(magneticData, handler)
     }
 
-    override fun onPressureNotified(handler: DeviceHandler) {
-//        TODO("Not yet implemented")
+    override fun onPressureNotified(pressureData: PressureData, handler: DeviceHandler) {
+        coreHandlerCallBack?.onPressureNotified(pressureData, handler)
     }
 
 

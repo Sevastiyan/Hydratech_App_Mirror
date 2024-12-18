@@ -10,6 +10,7 @@ import com.example.feet_sensor_sdk.core.model.DeviceInfo
 import com.example.feet_sensor_sdk.core.model.ErrorCode
 import com.example.feet_sensor_sdk.core.model.ImuData
 import com.example.feet_sensor_sdk.core.model.MagneticData
+import com.example.feet_sensor_sdk.core.model.PressureData
 import com.example.feet_sensor_sdk.core.model.TimeStamp
 import com.example.feet_sensor_sdk.export.FeetSensorManager
 import com.example.feet_sensor_sdk.export.FeetSensorManagerCallback
@@ -153,7 +154,12 @@ class DeviceCoreEventPlugin : FlutterPlugin,
         eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_MAG_NOTIFIED.value, map))
     }
 
-    override fun onPressureNotified(handler: DeviceHandler) {
-//        TODO("Not yet implemented")
+    override fun onPressureNotified(pressureData: PressureData, handler: DeviceHandler) {
+        val map = mapOf(
+            "address" to handler.getDevice().getAddress(),
+            "voltages" to pressureData.voltages,
+        )
+
+        eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_PRESSURE_NOTIFIED.value, map))
     }
 }
