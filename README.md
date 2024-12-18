@@ -66,3 +66,17 @@ In the build.gradle(:app), add these configurations:
 
 Note that the 'libs' is the directory storing the sdk, and 'the-sdk-name' is the SDK file name.
 The 'libs' is the same level with 'src' directory of the main Android project.
+
+
+# Build the Android SDK to aar.
+cd to /android 
+
+Run this command
+```sh
+
+./gradlew :feet-sensor-sdk:assembleRelease
+
+```
+
+After the build completes, the AAR file will be located in the `feet-sensor-sdk/build/outputs/aar/` directory.
+Copy the aar file to "libs" and configure like above guide.

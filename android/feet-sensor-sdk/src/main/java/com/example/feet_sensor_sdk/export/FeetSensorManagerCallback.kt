@@ -8,6 +8,7 @@ import com.example.feet_sensor_sdk.core.model.DeviceInfo
 import com.example.feet_sensor_sdk.core.model.ErrorCode
 import com.example.feet_sensor_sdk.core.model.ImuData
 import com.example.feet_sensor_sdk.core.model.MagneticData
+import com.example.feet_sensor_sdk.core.model.PressureData
 import com.example.feet_sensor_sdk.core.model.TimeStamp
 
 interface FeetSensorManagerCallback : CoreHandlerCallBack {
@@ -25,5 +26,5 @@ interface FeetSensorManagerCallback : CoreHandlerCallBack {
     // Streaming data
     override fun onImuNotified(imuData: ImuData, handler: DeviceHandler)
     override fun onMagNotified(magneticData: MagneticData, handler: DeviceHandler)
-    override fun onPressureNotified(handler: DeviceHandler)
+    override fun onPressureNotified(pressureData: PressureData, handler: DeviceHandler)
 }
