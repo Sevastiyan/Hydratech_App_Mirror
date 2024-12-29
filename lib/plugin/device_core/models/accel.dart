@@ -1,5 +1,3 @@
-
-
 class Accel {
   String address;
   DateTime time;

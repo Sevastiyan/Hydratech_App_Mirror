@@ -1,4 +1,4 @@
-import 'package:flex_sense/application/base_bloc/base_cubit.dart';
+import 'package:flex_sense/presentation/base_bloc/base_cubit.dart';
 import 'package:flex_sense/application/resource/value_manager.dart';
 import 'package:flex_sense/application/util/logger.dart';
 import 'package:flex_sense/presentation/globals/global_states/system/system_bloc.dart';

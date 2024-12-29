@@ -1,5 +1,3 @@
-
-
 class Gyros {
   String address;
   DateTime time;

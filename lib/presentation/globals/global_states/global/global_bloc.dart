@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flex_sense/application/base_bloc/base_cubit.dart';
+import 'package:flex_sense/presentation/base_bloc/base_cubit.dart';
 import 'package:flex_sense/data/di/service_locator.dart';
 import 'package:flex_sense/data/repository/imu_repo/imu_repo.dart';
 import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo.dart';

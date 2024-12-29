@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flex_sense/application/base_bloc/base_cubit.dart';
+import 'package:flex_sense/presentation/base_bloc/base_cubit.dart';
 import 'package:flex_sense/application/enum/scan_state_enum.dart';
 import 'package:flex_sense/application/enum/timeout_enum.dart';
 import 'package:flex_sense/application/util/logger.dart';
