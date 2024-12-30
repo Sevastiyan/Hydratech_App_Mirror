@@ -10,6 +10,7 @@ import 'package:flex_sense/data/data_source/local/drift/entities/device_info_ent
 import 'package:flex_sense/data/data_source/local/drift/entities/error_code_entity.dart';
 import 'package:flex_sense/data/data_source/local/drift/entities/imu_entity.dart';
 import 'package:flex_sense/data/data_source/local/drift/entities/magnetic_entity.dart';
+import 'package:flex_sense/data/data_source/local/drift/entities/pressure_entity.dart';
 import 'package:flex_sense/data/data_source/local/drift/entities/timestamp_entity.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -23,6 +24,7 @@ part 'app_database.g.dart';
   ErrorCodeEntity,
   MagneticEntity,
   TimestampEntity,
+  PressureEntity,
 ])
 
 class AppDatabase extends _$AppDatabase {

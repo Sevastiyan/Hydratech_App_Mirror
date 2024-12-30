@@ -1,6 +1,7 @@
 import 'dart:async';
 
-import 'package:flex_sense/application/base_bloc/base_cubit.dart';
+import 'package:flex_sense/data/repository/pressure_repo/pressure_repo.dart';
+import 'package:flex_sense/presentation/base_bloc/base_cubit.dart';
 import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
 import 'package:flex_sense/data/di/service_locator.dart';
 import 'package:flex_sense/data/repository/imu_repo/imu_repo.dart';
@@ -18,6 +19,7 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
           gyrosList: [],
           rollPitchYawList: [],
           magneticList: [],
+          pressureList: [],
         ));
 
   final _maxDataSize = 50;
@@ -82,6 +84,7 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
           _updateMagnetic(task);
           break;
         case EventEnum.onPressureNotified:
+          _updatePressure(task);
           break;
         default:
           break;
@@ -156,6 +159,20 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
     emit(state.copyWith(magneticList: magneticList));
   }
 
+  void _updatePressure(DeviceEventTask task) {
+    final newPressureList = task.toPressureList();
+    final pressureList = [...state.pressureList, ...newPressureList];
+
+    // Ensure the list does not exceed the maximum size
+    if (pressureList.length > _maxDataSize) {
+      // Remove elements from the beginning
+      int itemsToRemove = pressureList.length - _maxDataSize;
+      pressureList.removeRange(0, itemsToRemove);
+    }
+
+    emit(state.copyWith(pressureList: pressureList));
+  }
+
   Future<List<ImuEntityData>> onPressViewStoredImuData() async {
     emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.imu));
 
@@ -174,5 +191,15 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
     emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.none));
 
     return magnetic;
+  }
+
+  Future<List<PressureEntityData>> onPressViewStoredPressureData() async {
+    emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.pressure));
+
+    final pressures = await serviceLocator.get<PressureRepo>().getLatest(limit: 100).get();
+
+    emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.none));
+
+    return pressures;
   }
 }

@@ -2049,6 +2049,282 @@ class TimestampEntityCompanion extends UpdateCompanion<TimestampEntityData> {
   }
 }
 
+class $PressureEntityTable extends PressureEntity
+    with TableInfo<$PressureEntityTable, PressureEntityData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PressureEntityTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _timeMeta = const VerificationMeta('time');
+  @override
+  late final GeneratedColumn<DateTime> time = GeneratedColumn<DateTime>(
+      'time', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _indexMeta = const VerificationMeta('index');
+  @override
+  late final GeneratedColumn<int> index = GeneratedColumn<int>(
+      'index', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _voltageMeta =
+      const VerificationMeta('voltage');
+  @override
+  late final GeneratedColumn<double> voltage = GeneratedColumn<double>(
+      'voltage', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _deviceAddressMeta =
+      const VerificationMeta('deviceAddress');
+  @override
+  late final GeneratedColumn<String> deviceAddress = GeneratedColumn<String>(
+      'device_address', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [time, index, voltage, deviceAddress];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pressure_entity';
+  @override
+  VerificationContext validateIntegrity(Insertable<PressureEntityData> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('time')) {
+      context.handle(
+          _timeMeta, time.isAcceptableOrUnknown(data['time']!, _timeMeta));
+    } else if (isInserting) {
+      context.missing(_timeMeta);
+    }
+    if (data.containsKey('index')) {
+      context.handle(
+          _indexMeta, index.isAcceptableOrUnknown(data['index']!, _indexMeta));
+    } else if (isInserting) {
+      context.missing(_indexMeta);
+    }
+    if (data.containsKey('voltage')) {
+      context.handle(_voltageMeta,
+          voltage.isAcceptableOrUnknown(data['voltage']!, _voltageMeta));
+    } else if (isInserting) {
+      context.missing(_voltageMeta);
+    }
+    if (data.containsKey('device_address')) {
+      context.handle(
+          _deviceAddressMeta,
+          deviceAddress.isAcceptableOrUnknown(
+              data['device_address']!, _deviceAddressMeta));
+    } else if (isInserting) {
+      context.missing(_deviceAddressMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {time};
+  @override
+  PressureEntityData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PressureEntityData(
+      time: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}time'])!,
+      index: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}index'])!,
+      voltage: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}voltage'])!,
+      deviceAddress: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}device_address'])!,
+    );
+  }
+
+  @override
+  $PressureEntityTable createAlias(String alias) {
+    return $PressureEntityTable(attachedDatabase, alias);
+  }
+}
+
+class PressureEntityData extends DataClass
+    implements Insertable<PressureEntityData> {
+  final DateTime time;
+  final int index;
+  final double voltage;
+  final String deviceAddress;
+  const PressureEntityData(
+      {required this.time,
+      required this.index,
+      required this.voltage,
+      required this.deviceAddress});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['time'] = Variable<DateTime>(time);
+    map['index'] = Variable<int>(index);
+    map['voltage'] = Variable<double>(voltage);
+    map['device_address'] = Variable<String>(deviceAddress);
+    return map;
+  }
+
+  PressureEntityCompanion toCompanion(bool nullToAbsent) {
+    return PressureEntityCompanion(
+      time: Value(time),
+      index: Value(index),
+      voltage: Value(voltage),
+      deviceAddress: Value(deviceAddress),
+    );
+  }
+
+  factory PressureEntityData.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PressureEntityData(
+      time: serializer.fromJson<DateTime>(json['time']),
+      index: serializer.fromJson<int>(json['index']),
+      voltage: serializer.fromJson<double>(json['voltage']),
+      deviceAddress: serializer.fromJson<String>(json['deviceAddress']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'time': serializer.toJson<DateTime>(time),
+      'index': serializer.toJson<int>(index),
+      'voltage': serializer.toJson<double>(voltage),
+      'deviceAddress': serializer.toJson<String>(deviceAddress),
+    };
+  }
+
+  PressureEntityData copyWith(
+          {DateTime? time,
+          int? index,
+          double? voltage,
+          String? deviceAddress}) =>
+      PressureEntityData(
+        time: time ?? this.time,
+        index: index ?? this.index,
+        voltage: voltage ?? this.voltage,
+        deviceAddress: deviceAddress ?? this.deviceAddress,
+      );
+  PressureEntityData copyWithCompanion(PressureEntityCompanion data) {
+    return PressureEntityData(
+      time: data.time.present ? data.time.value : this.time,
+      index: data.index.present ? data.index.value : this.index,
+      voltage: data.voltage.present ? data.voltage.value : this.voltage,
+      deviceAddress: data.deviceAddress.present
+          ? data.deviceAddress.value
+          : this.deviceAddress,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PressureEntityData(')
+          ..write('time: $time, ')
+          ..write('index: $index, ')
+          ..write('voltage: $voltage, ')
+          ..write('deviceAddress: $deviceAddress')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(time, index, voltage, deviceAddress);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PressureEntityData &&
+          other.time == this.time &&
+          other.index == this.index &&
+          other.voltage == this.voltage &&
+          other.deviceAddress == this.deviceAddress);
+}
+
+class PressureEntityCompanion extends UpdateCompanion<PressureEntityData> {
+  final Value<DateTime> time;
+  final Value<int> index;
+  final Value<double> voltage;
+  final Value<String> deviceAddress;
+  final Value<int> rowid;
+  const PressureEntityCompanion({
+    this.time = const Value.absent(),
+    this.index = const Value.absent(),
+    this.voltage = const Value.absent(),
+    this.deviceAddress = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PressureEntityCompanion.insert({
+    required DateTime time,
+    required int index,
+    required double voltage,
+    required String deviceAddress,
+    this.rowid = const Value.absent(),
+  })  : time = Value(time),
+        index = Value(index),
+        voltage = Value(voltage),
+        deviceAddress = Value(deviceAddress);
+  static Insertable<PressureEntityData> custom({
+    Expression<DateTime>? time,
+    Expression<int>? index,
+    Expression<double>? voltage,
+    Expression<String>? deviceAddress,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (time != null) 'time': time,
+      if (index != null) 'index': index,
+      if (voltage != null) 'voltage': voltage,
+      if (deviceAddress != null) 'device_address': deviceAddress,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PressureEntityCompanion copyWith(
+      {Value<DateTime>? time,
+      Value<int>? index,
+      Value<double>? voltage,
+      Value<String>? deviceAddress,
+      Value<int>? rowid}) {
+    return PressureEntityCompanion(
+      time: time ?? this.time,
+      index: index ?? this.index,
+      voltage: voltage ?? this.voltage,
+      deviceAddress: deviceAddress ?? this.deviceAddress,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (time.present) {
+      map['time'] = Variable<DateTime>(time.value);
+    }
+    if (index.present) {
+      map['index'] = Variable<int>(index.value);
+    }
+    if (voltage.present) {
+      map['voltage'] = Variable<double>(voltage.value);
+    }
+    if (deviceAddress.present) {
+      map['device_address'] = Variable<String>(deviceAddress.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PressureEntityCompanion(')
+          ..write('time: $time, ')
+          ..write('index: $index, ')
+          ..write('voltage: $voltage, ')
+          ..write('deviceAddress: $deviceAddress, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2062,6 +2338,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $MagneticEntityTable magneticEntity = $MagneticEntityTable(this);
   late final $TimestampEntityTable timestampEntity =
       $TimestampEntityTable(this);
+  late final $PressureEntityTable pressureEntity = $PressureEntityTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2072,7 +2349,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         deviceInfoEntity,
         errorCodeEntity,
         magneticEntity,
-        timestampEntity
+        timestampEntity,
+        pressureEntity
       ];
   @override
   DriftDatabaseOptions get options =>
@@ -3193,6 +3471,166 @@ typedef $$TimestampEntityTableProcessedTableManager = ProcessedTableManager<
     ),
     TimestampEntityData,
     PrefetchHooks Function()>;
+typedef $$PressureEntityTableCreateCompanionBuilder = PressureEntityCompanion
+    Function({
+  required DateTime time,
+  required int index,
+  required double voltage,
+  required String deviceAddress,
+  Value<int> rowid,
+});
+typedef $$PressureEntityTableUpdateCompanionBuilder = PressureEntityCompanion
+    Function({
+  Value<DateTime> time,
+  Value<int> index,
+  Value<double> voltage,
+  Value<String> deviceAddress,
+  Value<int> rowid,
+});
+
+class $$PressureEntityTableFilterComposer
+    extends Composer<_$AppDatabase, $PressureEntityTable> {
+  $$PressureEntityTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get index => $composableBuilder(
+      column: $table.index, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get voltage => $composableBuilder(
+      column: $table.voltage, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => ColumnFilters(column));
+}
+
+class $$PressureEntityTableOrderingComposer
+    extends Composer<_$AppDatabase, $PressureEntityTable> {
+  $$PressureEntityTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<DateTime> get time => $composableBuilder(
+      column: $table.time, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get index => $composableBuilder(
+      column: $table.index, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get voltage => $composableBuilder(
+      column: $table.voltage, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress,
+      builder: (column) => ColumnOrderings(column));
+}
+
+class $$PressureEntityTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PressureEntityTable> {
+  $$PressureEntityTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<DateTime> get time =>
+      $composableBuilder(column: $table.time, builder: (column) => column);
+
+  GeneratedColumn<int> get index =>
+      $composableBuilder(column: $table.index, builder: (column) => column);
+
+  GeneratedColumn<double> get voltage =>
+      $composableBuilder(column: $table.voltage, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceAddress => $composableBuilder(
+      column: $table.deviceAddress, builder: (column) => column);
+}
+
+class $$PressureEntityTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $PressureEntityTable,
+    PressureEntityData,
+    $$PressureEntityTableFilterComposer,
+    $$PressureEntityTableOrderingComposer,
+    $$PressureEntityTableAnnotationComposer,
+    $$PressureEntityTableCreateCompanionBuilder,
+    $$PressureEntityTableUpdateCompanionBuilder,
+    (
+      PressureEntityData,
+      BaseReferences<_$AppDatabase, $PressureEntityTable, PressureEntityData>
+    ),
+    PressureEntityData,
+    PrefetchHooks Function()> {
+  $$PressureEntityTableTableManager(
+      _$AppDatabase db, $PressureEntityTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PressureEntityTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PressureEntityTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PressureEntityTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<DateTime> time = const Value.absent(),
+            Value<int> index = const Value.absent(),
+            Value<double> voltage = const Value.absent(),
+            Value<String> deviceAddress = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PressureEntityCompanion(
+            time: time,
+            index: index,
+            voltage: voltage,
+            deviceAddress: deviceAddress,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required DateTime time,
+            required int index,
+            required double voltage,
+            required String deviceAddress,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PressureEntityCompanion.insert(
+            time: time,
+            index: index,
+            voltage: voltage,
+            deviceAddress: deviceAddress,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$PressureEntityTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $PressureEntityTable,
+    PressureEntityData,
+    $$PressureEntityTableFilterComposer,
+    $$PressureEntityTableOrderingComposer,
+    $$PressureEntityTableAnnotationComposer,
+    $$PressureEntityTableCreateCompanionBuilder,
+    $$PressureEntityTableUpdateCompanionBuilder,
+    (
+      PressureEntityData,
+      BaseReferences<_$AppDatabase, $PressureEntityTable, PressureEntityData>
+    ),
+    PressureEntityData,
+    PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3209,4 +3647,6 @@ class $AppDatabaseManager {
       $$MagneticEntityTableTableManager(_db, _db.magneticEntity);
   $$TimestampEntityTableTableManager get timestampEntity =>
       $$TimestampEntityTableTableManager(_db, _db.timestampEntity);
+  $$PressureEntityTableTableManager get pressureEntity =>
+      $$PressureEntityTableTableManager(_db, _db.pressureEntity);
 }

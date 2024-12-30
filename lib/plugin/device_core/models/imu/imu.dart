@@ -1,8 +1,8 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
-import 'package:flex_sense/plugin/device_core/models/accel.dart';
-import 'package:flex_sense/plugin/device_core/models/gyros.dart';
-import 'package:flex_sense/plugin/device_core/models/roll_pitch_yaw.dart';
+import 'package:flex_sense/plugin/device_core/models/imu/accel.dart';
+import 'package:flex_sense/plugin/device_core/models/imu/gyros.dart';
+import 'package:flex_sense/plugin/device_core/models/imu/roll_pitch_yaw.dart';
 
 class Imu {
   final String address;

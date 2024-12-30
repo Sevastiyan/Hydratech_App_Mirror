@@ -1,7 +1,7 @@
 package com.example.flex_sense.plugin.ble_state
 
 import android.content.Context
-import com.example.flex_sense.ble.BleStateController
+import com.example.feet_sensor_sdk.ble.BleStateController
 import com.example.flex_sense.plugin.ChannelNames
 import com.example.flex_sense.plugin.ble_state.constant.BleStateEvent
 import com.example.flex_sense.plugin.ble_state.constant.BleStateMethod

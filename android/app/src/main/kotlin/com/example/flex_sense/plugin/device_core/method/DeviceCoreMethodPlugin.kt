@@ -46,7 +46,7 @@ class DeviceCoreMethodPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
             }
 
             DeviceCoreMethod.RECONNECT.value -> {
-                DeviceCoreMethodHelper.getInstance(mContext).reconnect(args, result)
+//                DeviceCoreMethodHelper.getInstance(mContext).reconnect(args, result)
             }
 
             DeviceCoreMethod.RECONNECT_DEVICES.value -> {

@@ -7,6 +7,8 @@ import 'package:flex_sense/data/repository/imu_repo/imu_repo.dart';
 import 'package:flex_sense/data/repository/imu_repo/imu_repo_impl.dart';
 import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo.dart';
 import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo_impl.dart';
+import 'package:flex_sense/data/repository/pressure_repo/pressure_repo.dart';
+import 'package:flex_sense/data/repository/pressure_repo/pressure_repo_impl.dart';
 import 'package:flex_sense/data/service/oauth_token_manager/oauth_token_manager.dart';
 import 'package:flex_sense/data/service/oauth_token_manager/oauth_token_manager.default.dart';
 import 'package:flex_sense/presentation/globals/global_states/global/global_bloc.dart';
@@ -57,6 +59,12 @@ void _registerRepositories() {
 
   serviceLocator.registerLazySingleton<MagneticRepo>(
     () => MagneticRepoImpl(
+      serviceLocator.get<AppDatabase>(),
+    ),
+  );
+
+  serviceLocator.registerLazySingleton<PressureRepo>(
+    () => PressureRepoImpl(
       serviceLocator.get<AppDatabase>(),
     ),
   );
