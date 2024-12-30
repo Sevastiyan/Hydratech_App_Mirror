@@ -1,7 +1,8 @@
-import 'package:flex_sense/plugin/device_core/models/accel.dart';
-import 'package:flex_sense/plugin/device_core/models/gyros.dart';
+import 'package:flex_sense/plugin/device_core/models/imu/accel.dart';
+import 'package:flex_sense/plugin/device_core/models/imu/gyros.dart';
 import 'package:flex_sense/plugin/device_core/models/magnetic.dart';
-import 'package:flex_sense/plugin/device_core/models/roll_pitch_yaw.dart';
+import 'package:flex_sense/plugin/device_core/models/imu/roll_pitch_yaw.dart';
+import 'package:flex_sense/plugin/device_core/models/pressure.dart';
 import 'package:flex_sense/presentation/screens/device_detail/bloc/device_detail_bloc.dart';
 import 'package:flex_sense/presentation/screens/device_detail/bloc/device_detail_state.dart';
 import 'package:flutter/widgets.dart';
@@ -51,6 +52,17 @@ class DeviceDetailMagneticSelector
         );
 }
 
+class DeviceDetailPressureSelector
+    extends BlocSelector<DeviceDetailBloc, DeviceDetailState, List<Pressure>> {
+  DeviceDetailPressureSelector({
+    super.key,
+    required Widget Function(List<Pressure> pressures) builder,
+  }) : super(
+          selector: (state) => state.pressureList,
+          builder: (_, state) => builder(state),
+        );
+}
+
 class DeviceDetailViewStoredAccelSelector
     extends BlocSelector<DeviceDetailBloc, DeviceDetailState, bool> {
   DeviceDetailViewStoredAccelSelector({
@@ -69,6 +81,17 @@ class DeviceDetailViewStoredMagneticSelector
     required Widget Function(bool isLoading) builder,
   }) : super(
           selector: (state) => state.gettingLocalData == DeviceDetailGettingLocalData.magnetic,
+          builder: (_, state) => builder(state),
+        );
+}
+
+class DeviceDetailViewStoredPressureSelector
+    extends BlocSelector<DeviceDetailBloc, DeviceDetailState, bool> {
+  DeviceDetailViewStoredPressureSelector({
+    super.key,
+    required Widget Function(bool isLoading) builder,
+  }) : super(
+          selector: (state) => state.gettingLocalData == DeviceDetailGettingLocalData.pressure,
           builder: (_, state) => builder(state),
         );
 }

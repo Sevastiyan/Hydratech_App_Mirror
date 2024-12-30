@@ -16,8 +16,10 @@ import 'package:flex_sense/application/resource/images/app_images.dart';
 import 'package:flex_sense/application/resource/strings/app_strings.dart';
 import 'package:flex_sense/application/resource/styles/app_text_style.dart';
 import 'package:flex_sense/application/resource/value_manager.dart';
+import 'package:flex_sense/presentation/widgets/specifics/live_pressure_bottom_sheet.dart';
 import 'package:flex_sense/presentation/widgets/specifics/stored_data_bottom_sheet.dart';
 import 'package:flex_sense/presentation/widgets/specifics/stored_magnetic_bottom_sheet.dart';
+import 'package:flex_sense/presentation/widgets/specifics/stored_pressure_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -216,10 +218,16 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
             label: AppStrings.liveMagneticData,
             onPressed: _onPressLiveMagneticData,
           ),
+          FilledButtonApp(
+            label: AppStrings.livePressureData,
+            onPressed: _onPressLivePressureData,
+          ),
           const SizedBox(height: 16),
           _buildViewStoredImu(),
           const SizedBox(height: 16),
           _buildViewStoredMagnetic(),
+          const SizedBox(height: 16),
+          _buildViewStoredPressure(),
         ],
       ),
     );
@@ -326,6 +334,31 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
     );
   }
 
+  void _onPressLivePressureData() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+      builder: (_) => FractionallySizedBox(
+        heightFactor: 0.92,
+        child: BlocProvider.value(
+          value: _bloc,
+          child: DeviceDetailPressureSelector(
+            builder: (data) => LivePressureBottomSheet(
+              title: AppStrings.livePressureData,
+              data: data,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildViewStoredImu() {
     return DeviceDetailViewStoredAccelSelector(
       builder: (isLoading) => Stack(
@@ -424,6 +457,58 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
         heightFactor: 0.92,
         child: StoredMagneticBottomSheet(
           title: AppStrings.viewStoredMagnetic,
+          data: data,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildViewStoredPressure() {
+    return DeviceDetailViewStoredPressureSelector(builder: 
+      (isLoading) => Stack(
+        children: [
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppColors.semanticGreen),
+            onPressed: _onPressViewStoredPressure,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(AppStrings.viewStoredPressure),
+                const SizedBox(width: 8),
+                const Icon(Icons.view_agenda),
+              ],
+            ),
+          ),
+          if (isLoading)
+            Positioned.fill(
+              child: Container(
+                color: AppColors.black1.withOpacity(0.5),
+                child: const Center(
+                  child: CircularProgressIndicator(),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  void _onPressViewStoredPressure() async {
+    final data = await _bloc.onPressViewStoredPressureData();
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+      builder: (_) => FractionallySizedBox(
+        heightFactor: 0.92,
+        child: StoredPressureBottomSheet(
+          title: AppStrings.viewStoredPressure,
           data: data,
         ),
       ),

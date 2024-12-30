@@ -1,18 +1,20 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'package:flex_sense/plugin/device_core/models/accel.dart';
 import 'package:flex_sense/plugin/device_core/models/battery_info.dart';
 import 'package:flex_sense/plugin/device_core/models/connected_device.dart';
 import 'package:flex_sense/plugin/device_core/models/device_info.dart';
 import 'package:flex_sense/plugin/device_core/models/error_code.dart';
-import 'package:flex_sense/plugin/device_core/models/gyros.dart';
+import 'package:flex_sense/plugin/device_core/models/imu/accel.dart';
+import 'package:flex_sense/plugin/device_core/models/imu/gyros.dart';
+import 'package:flex_sense/plugin/device_core/models/imu/roll_pitch_yaw.dart';
 import 'package:flex_sense/plugin/device_core/models/magnetic.dart';
-import 'package:flex_sense/plugin/device_core/models/roll_pitch_yaw.dart';
+import 'package:flex_sense/plugin/device_core/models/pressure.dart';
 import 'package:flex_sense/plugin/device_core/models/timestamp.dart';
 
 enum DeviceDetailGettingLocalData {
   none,
   imu,
   magnetic,
+  pressure,
 }
 
 class DeviceDetailState {
@@ -25,6 +27,7 @@ class DeviceDetailState {
   List<Gyros> gyrosList;
   List<RollPitchYaw> rollPitchYawList;
   List<Magnetic> magneticList;
+  List<Pressure> pressureList;
   DeviceDetailGettingLocalData gettingLocalData;
 
   DeviceDetailState({
@@ -37,6 +40,7 @@ class DeviceDetailState {
     required this.gyrosList,
     required this.rollPitchYawList,
     required this.magneticList,
+    required this.pressureList,
     this.gettingLocalData = DeviceDetailGettingLocalData.none,
   });
 
@@ -50,6 +54,7 @@ class DeviceDetailState {
     List<Gyros>? gyrosList,
     List<RollPitchYaw>? rollPitchYawList,
     List<Magnetic>? magneticList,
+    List<Pressure>? pressureList,
     DeviceDetailGettingLocalData? gettingLocalData,
   }) {
     return DeviceDetailState(
@@ -62,6 +67,7 @@ class DeviceDetailState {
       gyrosList: gyrosList ?? this.gyrosList,
       rollPitchYawList: rollPitchYawList ?? this.rollPitchYawList,
       magneticList: magneticList ?? this.magneticList,
+      pressureList: pressureList ?? this.pressureList,
       gettingLocalData: gettingLocalData ?? this.gettingLocalData,
     );
   }

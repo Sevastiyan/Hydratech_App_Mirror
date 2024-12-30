@@ -6,6 +6,9 @@
 
 Flex Sense is a Flutter application designed for seamless integration with the Feet SDK, enabling BLE communication with Feet Sensor devices. This document provides comprehensive setup instructions for Android development and implementation details for the Feet SDK.
 
+### Useful commands
+flutter pub run build_runner build --delete-conflicting-outputs
+
 ### Android Setup
 
 #### Gradle Configuration

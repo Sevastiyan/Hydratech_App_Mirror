@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flex_sense/data/repository/pressure_repo/pressure_repo.dart';
 import 'package:flex_sense/presentation/base_bloc/base_cubit.dart';
 import 'package:flex_sense/data/di/service_locator.dart';
 import 'package:flex_sense/data/repository/imu_repo/imu_repo.dart';
@@ -42,6 +43,7 @@ class GlobalBloc extends BaseCubit<GlobalState> {
           _saveMagnetic(task);
           break;
         case EventEnum.onPressureNotified:
+          _savePressure(task);
           break;
         default:
           break;
@@ -61,5 +63,11 @@ class GlobalBloc extends BaseCubit<GlobalState> {
 
     final newMagneticEntities = newMagneticList.map((e) => e.toMagneticEntityData()).toList();
     serviceLocator.get<MagneticRepo>().insertMagneticDataList(newMagneticEntities);
+  }
+
+  void _savePressure(DeviceEventTask task) {
+    final newPressureList = task.toPressureList();
+    final newPressureEntities = newPressureList.map((e) => e.toPressureEntityData()).toList();
+    serviceLocator.get<PressureRepo>().insertPressureDataList(newPressureEntities);
   }
 }
