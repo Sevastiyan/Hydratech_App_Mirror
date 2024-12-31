@@ -73,6 +73,7 @@ dependencies:
   drift: 2.21.0
   path_provider: 2.1.5
   sqlite3_flutter_libs: 0.5.26
+  shared_preferences: 2.3.4
 
   #CSV
   to_csv: 4.0.4
