@@ -1,0 +1,55 @@
+import 'dart:io';
+
+import 'package:csv/csv.dart';
+import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
+import 'package:path_provider/path_provider.dart';
+
+class CsvUtils {
+  static Future<File> convertImuToCsv(List<ImuEntityData> imuList) async {
+    final headers = [
+      'Time',
+      'AccX',
+      'AccY',
+      'AccZ',
+      'GyrosX',
+      'GyrosY',
+      'GyrosZ',
+      'Roll',
+      'Pitch',
+      'Yaw',
+    ];
+
+    List<List<dynamic>> listOfLists = [];
+    listOfLists.add(headers);
+
+    for (var i = 0; i < imuList.length; i++) {
+      final element = imuList[i];
+
+      final list = [
+        element.time.toString(),
+        element.accX.toString(),
+        element.accY.toString(),
+        element.accZ.toString(),
+        element.gyrosX.toString(),
+        element.gyrosY.toString(),
+        element.gyrosZ.toString(),
+        element.roll.toString(),
+        element.pitch.toString(),
+        element.yaw.toString(),
+      ];
+
+      listOfLists.add(list);
+    }
+
+    final csvString = const ListToCsvConverter().convert(listOfLists);
+
+    final Directory tempDir = await getTemporaryDirectory();
+    final String tempPath = tempDir.path;
+
+    final File csvFile = File('$tempPath/my_data.csv');
+
+    await csvFile.writeAsString(csvString);
+
+    return csvFile;
+  }
+}

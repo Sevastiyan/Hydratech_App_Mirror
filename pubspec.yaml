@@ -77,6 +77,7 @@ dependencies:
 
   #CSV
   to_csv: 4.0.4
+  csv: 5.1.1
 
   flutter_secure_storage: 9.2.2
   jwt_decoder: 2.0.1
