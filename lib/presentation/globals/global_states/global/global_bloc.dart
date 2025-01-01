@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flex_sense/data/data_source/network/schedulers/update_data_handler.dart';
 import 'package:flex_sense/data/repository/pressure_repo/pressure_repo.dart';
 import 'package:flex_sense/presentation/base_bloc/base_cubit.dart';
 import 'package:flex_sense/data/di/service_locator.dart';
@@ -49,6 +50,8 @@ class GlobalBloc extends BaseCubit<GlobalState> {
           break;
       }
     });
+    
+    serviceLocator.get<UpdateDataHandler>().startSyncingData();
   }
 
   void _saveImu(DeviceEventTask task) {

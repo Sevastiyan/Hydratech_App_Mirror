@@ -1,4 +1,3 @@
-
 enum ENV {
   dev,
   staging,
@@ -36,15 +35,13 @@ enum BUILD { debug, release }
 class EnvApp {
   final String endpoint;
 
-
   EnvApp({
     required this.endpoint,
   });
 }
 
-
 class EnvConfigApp {
-  static var env = ENV.staging;
+  static var env = ENV.dev;
   static const build = BUILD.release;
 
   static EnvApp getEnv() {
@@ -54,11 +51,9 @@ class EnvConfigApp {
 
         return EnvApp(
           endpoint: endpoint,
-
         );
       case ENV.staging:
         const endpoint = '';
-
 
         return EnvApp(
           endpoint: endpoint,
@@ -71,5 +66,4 @@ class EnvConfigApp {
         );
     }
   }
-
 }

@@ -23,7 +23,7 @@ class PressureRepoImpl extends PressureRepo {
     }
 
     if (fromTime != null) {
-      query.where((tbl) => tbl.time.isBiggerOrEqualValue(fromTime));
+      query.where((tbl) => tbl.time.isBiggerThan(Variable(fromTime)));
     }
 
     if (toTime != null) {

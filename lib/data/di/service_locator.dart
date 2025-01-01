@@ -1,16 +1,23 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:flex_sense/application/env/env_config.dart';
 import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
+import 'package:flex_sense/data/data_source/local/shared_prefs/shared_pref.dart';
+import 'package:flex_sense/data/data_source/network/flexo_client/flexo_network_data_source.dart';
 import 'package:flex_sense/data/data_source/network/network_dio.dart';
+import 'package:flex_sense/data/data_source/network/schedulers/update_data_handler.dart';
 import 'package:flex_sense/data/repository/imu_repo/imu_repo.dart';
 import 'package:flex_sense/data/repository/imu_repo/imu_repo_impl.dart';
 import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo.dart';
 import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo_impl.dart';
 import 'package:flex_sense/data/repository/pressure_repo/pressure_repo.dart';
 import 'package:flex_sense/data/repository/pressure_repo/pressure_repo_impl.dart';
+import 'package:flex_sense/data/repository/upload_repo/upload_repo.dart';
+import 'package:flex_sense/data/repository/upload_repo/upload_repo_impl.dart';
 import 'package:flex_sense/data/service/oauth_token_manager/oauth_token_manager.dart';
 import 'package:flex_sense/data/service/oauth_token_manager/oauth_token_manager.default.dart';
+import 'package:flex_sense/domain/use_case/upload/upload_data.dart';
 import 'package:flex_sense/presentation/globals/global_states/global/global_bloc.dart';
 import 'package:flex_sense/presentation/globals/global_states/system/system_bloc.dart';
 import 'package:flex_sense/presentation/screens/connect_device/bloc/connect_device_screen_bloc.dart';
@@ -26,6 +33,7 @@ final serviceLocator = GetIt.instance;
 FutureOr<void> injectDependencies() async {
   _registerDataSources();
   _registerRepositories();
+  _registerUseCases();
   _registerStates();
 }
 
@@ -44,9 +52,19 @@ void _registerDataSources() {
 
   serviceLocator.registerSingleton<NetworkDio>(
     NetworkDio(
-      baseUrl: 'https://api.flexsense.com',
+      baseUrl: EnvConfigApp.getEnv().endpoint,
       tokenManager: serviceLocator.get<OauthTokenManager>(),
     ),
+  );
+
+  serviceLocator.registerSingleton<FlexoNetworkDataSource>(
+    FlexoNetworkDataSource(
+      serviceLocator.get<NetworkDio>(),
+    ),
+  );
+
+  serviceLocator.registerSingleton<SharedPref>(
+    SharedPref(),
   );
 }
 
@@ -68,6 +86,20 @@ void _registerRepositories() {
       serviceLocator.get<AppDatabase>(),
     ),
   );
+
+  serviceLocator.registerLazySingleton<UploadRepo>(
+    () => UploadRepoImpl(
+      serviceLocator.get<FlexoNetworkDataSource>(),
+    ),
+  );
+}
+
+void _registerUseCases() {
+  serviceLocator.registerLazySingleton<UploadData>(
+    () => UploadData(
+      serviceLocator.get<UploadRepo>(),
+    ),
+  );
 }
 
 void _registerStates() {
@@ -75,6 +107,10 @@ void _registerStates() {
 
   serviceLocator.registerSingleton<GlobalBloc>(
     GlobalBloc(),
+  );
+
+  serviceLocator.registerSingleton<UpdateDataHandler>(
+    UpdateDataHandler(),
   );
 
   serviceLocator.registerSingleton<SystemBloc>(

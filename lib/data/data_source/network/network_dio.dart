@@ -45,6 +45,7 @@ class NetworkDio extends DioForNative implements Interceptor {
     RequestOptions originalOptions,
     RequestInterceptorHandler handler,
   ) async {
+    print('NetworkDio onRequest: $originalOptions');
     final options = originalOptions.copyWith();
     if (SSONetworkUrls.requireAuthentication(options.path)) {
       try {
@@ -60,6 +61,7 @@ class NetworkDio extends DioForNative implements Interceptor {
 
   @override
   void onResponse(Response response, ResponseInterceptorHandler handler) async {
+    print('NetworkDio onResponse: $response');
     if (response.requestOptions.path == SSONetworkUrls.login && response.data is Map) {
       final accessToken = response.data['data']?['accessToken'];
       final refreshToken = response.data['data']?['refreshToken'];
@@ -89,6 +91,7 @@ class NetworkDio extends DioForNative implements Interceptor {
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) async {
+    print('NetworkDio onError: $err');
     final errorType = err.type;
     final responseData = err.response?.data;
 

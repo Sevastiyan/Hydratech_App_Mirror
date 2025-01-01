@@ -22,7 +22,7 @@ class _FlexoNetworkDataSource implements FlexoNetworkDataSource {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<Res<String>> getAccountInfo() async {
+  Future<Res<String>> getReport() async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -34,7 +34,7 @@ class _FlexoNetworkDataSource implements FlexoNetworkDataSource {
     )
         .compose(
           _dio.options,
-          '/query',
+          '/sensors/report',
           queryParameters: queryParameters,
           data: _data,
         )
@@ -55,6 +55,38 @@ class _FlexoNetworkDataSource implements FlexoNetworkDataSource {
       rethrow;
     }
     return _value;
+  }
+
+  @override
+  Future<void> upload(File file) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = FormData();
+    _data.files.add(MapEntry(
+      'file',
+      MultipartFile.fromFileSync(
+        file.path,
+        filename: file.path.split(Platform.pathSeparator).last,
+      ),
+    ));
+    final _options = _setStreamType<void>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          '/sensors/upload',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    await _dio.fetch<void>(_options);
   }
 
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {

@@ -46,7 +46,77 @@ class CsvUtils {
     final Directory tempDir = await getTemporaryDirectory();
     final String tempPath = tempDir.path;
 
-    final File csvFile = File('$tempPath/my_data.csv');
+    final File csvFile = File('$tempPath/imu_data.csv');
+
+    await csvFile.writeAsString(csvString);
+
+    return csvFile;
+  }
+
+  static Future<File> convertMagneticToCsv(List<MagneticEntityData> magneticList) async {
+    final headers = [
+      'Time',
+      'MagneticX',
+      'MagneticY',
+      'MagneticZ',
+    ];
+
+    List<List<dynamic>> listOfLists = [];
+    listOfLists.add(headers);
+
+    for (var i = 0; i < magneticList.length; i++) {
+      final element = magneticList[i];
+
+      final list = [
+        element.time.toString(),
+        element.x.toString(),
+        element.y.toString(),
+        element.z.toString(),
+      ];
+
+      listOfLists.add(list);
+    }
+
+    final csvString = const ListToCsvConverter().convert(listOfLists);
+
+    final Directory tempDir = await getTemporaryDirectory();
+    final String tempPath = tempDir.path;
+
+    final File csvFile = File('$tempPath/magnetic_data.csv');
+
+    await csvFile.writeAsString(csvString);
+
+    return csvFile;
+  }
+
+  static Future<File> convertPressureToCsv(List<PressureEntityData> pressureList) async {
+    final headers = [
+      'Time',
+      'Index',
+      'Voltage',
+    ];
+
+    List<List<dynamic>> listOfLists = [];
+    listOfLists.add(headers);
+
+    for (var i = 0; i < pressureList.length; i++) {
+      final element = pressureList[i];
+
+      final list = [
+        element.time.toString(),
+        element.index.toString(),
+        element.voltage.toString(),
+      ];
+
+      listOfLists.add(list);
+    }
+
+    final csvString = const ListToCsvConverter().convert(listOfLists);
+
+    final Directory tempDir = await getTemporaryDirectory();
+    final String tempPath = tempDir.path;
+
+    final File csvFile = File('$tempPath/pressure_data.csv');
 
     await csvFile.writeAsString(csvString);
 
