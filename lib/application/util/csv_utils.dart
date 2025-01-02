@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:csv/csv.dart';
+import 'package:flex_sense/application/util/date_time_utils.dart';
 import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -45,8 +46,9 @@ class CsvUtils {
 
     final Directory tempDir = await getTemporaryDirectory();
     final String tempPath = tempDir.path;
+    final lastDataTime = imuList.last.time;
 
-    final File csvFile = File('$tempPath/imu_data.csv');
+    final File csvFile = File('$tempPath/imu_${lastDataTime.toFileFormattedDate}.csv');
 
     await csvFile.writeAsString(csvString);
 
@@ -81,8 +83,9 @@ class CsvUtils {
 
     final Directory tempDir = await getTemporaryDirectory();
     final String tempPath = tempDir.path;
+    final lastDataTime = magneticList.last.time;
 
-    final File csvFile = File('$tempPath/magnetic_data.csv');
+    final File csvFile = File('$tempPath/magnetic_${lastDataTime.toFileFormattedDate}.csv');
 
     await csvFile.writeAsString(csvString);
 
@@ -115,8 +118,9 @@ class CsvUtils {
 
     final Directory tempDir = await getTemporaryDirectory();
     final String tempPath = tempDir.path;
+    final lastDataTime = pressureList.last.time;
 
-    final File csvFile = File('$tempPath/pressure_data.csv');
+    final File csvFile = File('$tempPath/pressure_${lastDataTime.toFileFormattedDate}.csv');
 
     await csvFile.writeAsString(csvString);
 
