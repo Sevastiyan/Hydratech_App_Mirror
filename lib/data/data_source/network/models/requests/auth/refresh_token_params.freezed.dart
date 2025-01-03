@@ -20,7 +20,9 @@ RefreshTokenParams _$RefreshTokenParamsFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$RefreshTokenParams {
-  @JsonKey(name: 'refresh_token')
+  @JsonKey(name: 'username')
+  String get username => throw _privateConstructorUsedError;
+  @JsonKey(name: 'refreshToken')
   String get refreshToken => throw _privateConstructorUsedError;
 
   /// Serializes this RefreshTokenParams to a JSON map.
@@ -39,7 +41,9 @@ abstract class $RefreshTokenParamsCopyWith<$Res> {
           RefreshTokenParams value, $Res Function(RefreshTokenParams) then) =
       _$RefreshTokenParamsCopyWithImpl<$Res, RefreshTokenParams>;
   @useResult
-  $Res call({@JsonKey(name: 'refresh_token') String refreshToken});
+  $Res call(
+      {@JsonKey(name: 'username') String username,
+      @JsonKey(name: 'refreshToken') String refreshToken});
 }
 
 /// @nodoc
@@ -57,9 +61,14 @@ class _$RefreshTokenParamsCopyWithImpl<$Res, $Val extends RefreshTokenParams>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? username = null,
     Object? refreshToken = null,
   }) {
     return _then(_value.copyWith(
+      username: null == username
+          ? _value.username
+          : username // ignore: cast_nullable_to_non_nullable
+              as String,
       refreshToken: null == refreshToken
           ? _value.refreshToken
           : refreshToken // ignore: cast_nullable_to_non_nullable
@@ -76,7 +85,9 @@ abstract class _$$RefreshTokenParamsImplCopyWith<$Res>
       __$$RefreshTokenParamsImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({@JsonKey(name: 'refresh_token') String refreshToken});
+  $Res call(
+      {@JsonKey(name: 'username') String username,
+      @JsonKey(name: 'refreshToken') String refreshToken});
 }
 
 /// @nodoc
@@ -92,9 +103,14 @@ class __$$RefreshTokenParamsImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? username = null,
     Object? refreshToken = null,
   }) {
     return _then(_$RefreshTokenParamsImpl(
+      username: null == username
+          ? _value.username
+          : username // ignore: cast_nullable_to_non_nullable
+              as String,
       refreshToken: null == refreshToken
           ? _value.refreshToken
           : refreshToken // ignore: cast_nullable_to_non_nullable
@@ -107,19 +123,23 @@ class __$$RefreshTokenParamsImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$RefreshTokenParamsImpl extends _RefreshTokenParams {
   const _$RefreshTokenParamsImpl(
-      {@JsonKey(name: 'refresh_token') required this.refreshToken})
+      {@JsonKey(name: 'username') required this.username,
+      @JsonKey(name: 'refreshToken') required this.refreshToken})
       : super._();
 
   factory _$RefreshTokenParamsImpl.fromJson(Map<String, dynamic> json) =>
       _$$RefreshTokenParamsImplFromJson(json);
 
   @override
-  @JsonKey(name: 'refresh_token')
+  @JsonKey(name: 'username')
+  final String username;
+  @override
+  @JsonKey(name: 'refreshToken')
   final String refreshToken;
 
   @override
   String toString() {
-    return 'RefreshTokenParams(refreshToken: $refreshToken)';
+    return 'RefreshTokenParams(username: $username, refreshToken: $refreshToken)';
   }
 
   @override
@@ -127,13 +147,15 @@ class _$RefreshTokenParamsImpl extends _RefreshTokenParams {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$RefreshTokenParamsImpl &&
+            (identical(other.username, username) ||
+                other.username == username) &&
             (identical(other.refreshToken, refreshToken) ||
                 other.refreshToken == refreshToken));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, refreshToken);
+  int get hashCode => Object.hash(runtimeType, username, refreshToken);
 
   /// Create a copy of RefreshTokenParams
   /// with the given fields replaced by the non-null parameter values.
@@ -154,15 +176,19 @@ class _$RefreshTokenParamsImpl extends _RefreshTokenParams {
 
 abstract class _RefreshTokenParams extends RefreshTokenParams {
   const factory _RefreshTokenParams(
-      {@JsonKey(name: 'refresh_token')
-      required final String refreshToken}) = _$RefreshTokenParamsImpl;
+          {@JsonKey(name: 'username') required final String username,
+          @JsonKey(name: 'refreshToken') required final String refreshToken}) =
+      _$RefreshTokenParamsImpl;
   const _RefreshTokenParams._() : super._();
 
   factory _RefreshTokenParams.fromJson(Map<String, dynamic> json) =
       _$RefreshTokenParamsImpl.fromJson;
 
   @override
-  @JsonKey(name: 'refresh_token')
+  @JsonKey(name: 'username')
+  String get username;
+  @override
+  @JsonKey(name: 'refreshToken')
   String get refreshToken;
 
   /// Create a copy of RefreshTokenParams

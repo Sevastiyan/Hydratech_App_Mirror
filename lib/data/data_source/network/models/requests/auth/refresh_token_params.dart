@@ -8,7 +8,8 @@ class RefreshTokenParams with _$RefreshTokenParams {
   const RefreshTokenParams._();
 
   const factory RefreshTokenParams({
-    @JsonKey(name: 'refresh_token') required String refreshToken,
+    @JsonKey(name: 'username') required String username,
+    @JsonKey(name: 'refreshToken') required String refreshToken,
   }) = _RefreshTokenParams;
 
   factory RefreshTokenParams.fromJson(Map<String, Object?> json) =>

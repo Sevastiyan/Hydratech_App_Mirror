@@ -72,7 +72,10 @@ class DefaultOauthTokenManager extends OauthTokenManager {
       accessToken: newAccessToken,
       refreshToken: newRefreshToken,
     ) = await refreshTokenFunc(
-      RefreshTokenParams(refreshToken: refreshToken ?? ''),
+      RefreshTokenParams(
+        username: '',
+        refreshToken: refreshToken ?? '',
+      ),
     );
 
     await saveAccessToken(newAccessToken);
