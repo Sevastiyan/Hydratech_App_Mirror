@@ -7,4 +7,9 @@ extension DateTimeUtilsExtension on DateTime {
     final DateFormat formatter = DateFormat('MM-dd-yyyy-HH-mm-ss');
     return formatter.format(this);
   }
+
+  bool isExpiredToken() {
+    final time = subtract(const Duration(seconds: 10));
+    return time.isBefore(DateTime.now());
+  }
 }

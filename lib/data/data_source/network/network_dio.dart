@@ -4,7 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 import 'package:flex_sense/application/exception/base_exception.dart';
 import 'package:flex_sense/application/exception/exceptions.dart';
-import 'package:flex_sense/data/data_source/network/sso_client/sso_network_urls.dart';
+import 'package:flex_sense/data/data_source/network/flexo_client/flexo_network_urls.dart';
 import 'package:flex_sense/data/service/oauth_token_manager/oauth_token_manager.dart';
 
 class NetworkDio extends DioForNative implements Interceptor {
@@ -47,7 +47,7 @@ class NetworkDio extends DioForNative implements Interceptor {
   ) async {
     print('NetworkDio onRequest: $originalOptions');
     final options = originalOptions.copyWith();
-    if (SSONetworkUrls.requireAuthentication(options.path)) {
+    if (FlexoNetworkUrls.requireAuthentication(options.path)) {
       try {
         options.headers = await _tokenManager.getAuthenticatedHeaders(options.headers);
       } catch (e) {
@@ -62,7 +62,7 @@ class NetworkDio extends DioForNative implements Interceptor {
   @override
   void onResponse(Response response, ResponseInterceptorHandler handler) async {
     print('NetworkDio onResponse: $response');
-    if (response.requestOptions.path == SSONetworkUrls.login && response.data is Map) {
+    if (response.requestOptions.path == FlexoNetworkUrls.login && response.data is Map) {
       final accessToken = response.data['data']?['accessToken'];
       final refreshToken = response.data['data']?['refreshToken'];
 

@@ -17,6 +17,8 @@ import 'package:flex_sense/data/repository/upload_repo/upload_repo.dart';
 import 'package:flex_sense/data/repository/upload_repo/upload_repo_impl.dart';
 import 'package:flex_sense/data/service/oauth_token_manager/oauth_token_manager.dart';
 import 'package:flex_sense/data/service/oauth_token_manager/oauth_token_manager.default.dart';
+import 'package:flex_sense/domain/use_case/auth/login.dart';
+import 'package:flex_sense/domain/use_case/auth/refresh_token.dart';
 import 'package:flex_sense/domain/use_case/upload/upload_data.dart';
 import 'package:flex_sense/presentation/globals/global_states/global/global_bloc.dart';
 import 'package:flex_sense/presentation/globals/global_states/system/system_bloc.dart';
@@ -97,6 +99,18 @@ void _registerRepositories() {
 void _registerUseCases() {
   serviceLocator.registerLazySingleton<UploadData>(
     () => UploadData(
+      serviceLocator.get<UploadRepo>(),
+    ),
+  );
+
+  serviceLocator.registerLazySingleton<RefreshToken>(
+    () => RefreshToken(
+      serviceLocator.get<UploadRepo>(),
+    ),
+  );
+
+  serviceLocator.registerLazySingleton<Login>(
+    () => Login(
       serviceLocator.get<UploadRepo>(),
     ),
   );
