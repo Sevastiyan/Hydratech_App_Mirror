@@ -17,7 +17,7 @@ class UpdateDataHandler {
     _timer = Timer.periodic(_syncDuration, (Timer timer) {
       syncImuData();
       syncMagneticData();
-      // syncPressureData();
+      syncPressureData();
     });
     print('started syncing ');
   }
@@ -38,6 +38,7 @@ class UpdateDataHandler {
       if (DateTime.now().difference(lastDataTime) >= _syncDuration) {
         print('tuyen 3');
         final data = await serviceLocator.get<ImuRepo>().get(fromTime: lastDataTime).get();
+        print('data: $data');
         if (data.isEmpty) return;
 
         final imuCsvFile = await CsvUtils.convertImuToCsv(data);
@@ -54,46 +55,54 @@ class UpdateDataHandler {
   }
 
   Future<void> syncMagneticData() async {
-    final lastDataTime = await serviceLocator.get<SharedPref>().getLastSyncedMagneticTime();
+    try {
+      final lastDataTime = await serviceLocator.get<SharedPref>().getLastSyncedMagneticTime();
 
-    // First time sync data
-    if (lastDataTime == null) {
-      await serviceLocator.get<SharedPref>().setLastSyncedMagneticTime(DateTime.now());
-      return;
-    }
+      // First time sync data
+      if (lastDataTime == null) {
+        await serviceLocator.get<SharedPref>().setLastSyncedMagneticTime(DateTime.now());
+        return;
+      }
 
-    // Check if now is after last time 30s
-    if (DateTime.now().difference(lastDataTime) >= _syncDuration) {
-      final data = await serviceLocator.get<MagneticRepo>().get(fromTime: lastDataTime).get();
-      if (data.isEmpty) return;
+      // Check if now is after last time 30s
+      if (DateTime.now().difference(lastDataTime) >= _syncDuration) {
+        final data = await serviceLocator.get<MagneticRepo>().get(fromTime: lastDataTime).get();
+        if (data.isEmpty) return;
 
-      final magneticCsvFile = await CsvUtils.convertMagneticToCsv(data);
-      await serviceLocator.get<UploadData>().call(magneticCsvFile);
+        final magneticCsvFile = await CsvUtils.convertMagneticToCsv(data);
+        await serviceLocator.get<UploadData>().call(magneticCsvFile);
 
-      final lastSyncedDataTime = data.last.time;
-      await serviceLocator.get<SharedPref>().setLastSyncedMagneticTime(lastSyncedDataTime);
+        final lastSyncedDataTime = data.last.time;
+        await serviceLocator.get<SharedPref>().setLastSyncedMagneticTime(lastSyncedDataTime);
+      }
+    } catch (e) {
+      print('magnetic: $e');
     }
   }
 
   Future<void> syncPressureData() async {
-    final lastDataTime = await serviceLocator.get<SharedPref>().getLastSyncedPressureTime();
+    try {
+      final lastDataTime = await serviceLocator.get<SharedPref>().getLastSyncedPressureTime();
 
-    // First time sync data
-    if (lastDataTime == null) {
-      await serviceLocator.get<SharedPref>().setLastSyncedPressureTime(DateTime.now());
-      return;
-    }
+      // First time sync data
+      if (lastDataTime == null) {
+        await serviceLocator.get<SharedPref>().setLastSyncedPressureTime(DateTime.now());
+        return;
+      }
 
-    // Check if now is after last time 30s
-    if (DateTime.now().difference(lastDataTime) >= _syncDuration) {
-      final data = await serviceLocator.get<PressureRepo>().get(fromTime: lastDataTime).get();
-      if (data.isEmpty) return;
+      // Check if now is after last time 30s
+      if (DateTime.now().difference(lastDataTime) >= _syncDuration) {
+        final data = await serviceLocator.get<PressureRepo>().get(fromTime: lastDataTime).get();
+        if (data.isEmpty) return;
 
-      final pressureCsvFile = await CsvUtils.convertPressureToCsv(data);
-      await serviceLocator.get<UploadData>().call(pressureCsvFile);
+        final pressureCsvFile = await CsvUtils.convertPressureToCsv(data);
+        await serviceLocator.get<UploadData>().call(pressureCsvFile);
 
-      final lastSyncedDataTime = data.last.time;
-      await serviceLocator.get<SharedPref>().setLastSyncedPressureTime(lastSyncedDataTime);
+        final lastSyncedDataTime = data.last.time;
+        await serviceLocator.get<SharedPref>().setLastSyncedPressureTime(lastSyncedDataTime);
+      }
+    } catch (e) {
+      print('pressure: $e');
     }
   }
 }

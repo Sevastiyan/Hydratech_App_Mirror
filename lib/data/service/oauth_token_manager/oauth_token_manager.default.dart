@@ -17,16 +17,15 @@ class DefaultOauthTokenManager extends OauthTokenManager {
 
   const DefaultOauthTokenManager._(this.key, this._storage);
 
-  const DefaultOauthTokenManager(FlutterSecureStorage storage,
-      [String key = 'default'])
+  const DefaultOauthTokenManager(FlutterSecureStorage storage, [String key = 'default'])
       : this._(key, storage);
 
   String get _accessTokenKey => '$_prefix/$key/accessToken';
   String get _refreshTokenKey => '$_prefix/$key/refreshToken';
+  String get _userIdKey => '$_prefix/$key/userId';
 
   @override
-  Future<Map<String, dynamic>?> getAuthenticatedHeaders(
-      Map<String, dynamic> headers) async {
+  Future<Map<String, dynamic>?> getAuthenticatedHeaders(Map<String, dynamic> headers) async {
     final accessToken = await getAccessToken();
     var attempts = 3;
 
@@ -35,9 +34,9 @@ class DefaultOauthTokenManager extends OauthTokenManager {
     }
 
     final tokenExpiredTime = JwtDecoder.getExpirationDate(accessToken);
-    if (kDebugMode) {
-      print('tokenExpiredTime: $tokenExpiredTime');
-    }
+    // if (kDebugMode) {
+    print('tokenExpiredTime: $tokenExpiredTime');
+    // }
 
     if (tokenExpiredTime.isExpiredToken()) {
       while (attempts > 0) {
@@ -68,12 +67,14 @@ class DefaultOauthTokenManager extends OauthTokenManager {
       print('refreshToken tokenExpiredTime: $tokenExpiredTime');
     }
     final refreshTokenFunc = serviceLocator.get<RefreshToken>();
+    final userId = await getUserId();
+
     final TokenResponse(
       accessToken: newAccessToken,
       refreshToken: newRefreshToken,
     ) = await refreshTokenFunc(
       RefreshTokenParams(
-        username: '',
+        username: userId ?? '',
         refreshToken: refreshToken ?? '',
       ),
     );
@@ -108,5 +109,15 @@ class DefaultOauthTokenManager extends OauthTokenManager {
   Future<void> removeAllTokens() async {
     await _storage.delete(key: _accessTokenKey);
     await _storage.delete(key: _refreshTokenKey);
+  }
+
+  @override
+  Future<void> saveUserId(String userId) {
+    return _storage.write(key: _userIdKey, value: userId);
+  }
+
+  @override
+  Future<String?> getUserId() async {
+    return _storage.read(key: _userIdKey).onError((_, __) => null);
   }
 }

@@ -45,7 +45,7 @@ class NetworkDio extends DioForNative implements Interceptor {
     RequestOptions originalOptions,
     RequestInterceptorHandler handler,
   ) async {
-    print('NetworkDio onRequest: $originalOptions');
+    print('NetworkDio onRequest: ${originalOptions.data}');
     final options = originalOptions.copyWith();
     if (FlexoNetworkUrls.requireAuthentication(options.path)) {
       try {
@@ -63,7 +63,7 @@ class NetworkDio extends DioForNative implements Interceptor {
   void onResponse(Response response, ResponseInterceptorHandler handler) async {
     print('NetworkDio onResponse: $response');
     if (response.requestOptions.path == FlexoNetworkUrls.login && response.data is Map) {
-      final accessToken = response.data['data']?['accessToken'];
+      final accessToken = response.data['data']?['sessionToken'];
       final refreshToken = response.data['data']?['refreshToken'];
 
       await Future.wait([

@@ -1,3 +1,4 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 enum ReloadState {
   none,
   onDevicesUpdate,
@@ -7,4 +8,18 @@ enum ReloadState {
   reconnectingDevice,
 }
 
-class GlobalState {}
+class GlobalState {
+  String? userId;
+
+  GlobalState({
+    this.userId,
+  });
+
+  GlobalState copyWith({
+    String? userId,
+  }) {
+    return GlobalState(
+      userId: userId ?? this.userId,
+    );
+  }
+}

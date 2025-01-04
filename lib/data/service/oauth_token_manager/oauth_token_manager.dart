@@ -12,4 +12,8 @@ abstract class OauthTokenManager {
   Future<void> saveRefreshToken(String? token);
 
   Future<void> removeAllTokens();
+
+  Future<void> saveUserId(String userId);
+
+  Future<String?> getUserId();
 }

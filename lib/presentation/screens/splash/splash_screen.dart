@@ -18,6 +18,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void initState() {
+    print('init state splash screen');;
     SystemChrome.setEnabledSystemUIMode(
       SystemUiMode.manual,
       overlays: [

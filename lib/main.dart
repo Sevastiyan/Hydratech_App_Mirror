@@ -9,13 +9,12 @@ import 'package:flex_sense/presentation/navigation/app_routes.dart';
 import 'package:flex_sense/presentation/navigation/observer/route_observer_manager.dart';
 import 'package:flex_sense/application/resource/styles/theme_manager.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Initialize service locator
-  injectDependencies();
+  await injectDependencies();
 
   // Register Flutter plugins
   BleStatePlugin.subscribeBluetoothStateEvents();
@@ -32,26 +31,22 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GlobalBlocProviders(
-      child: ScreenUtilInit(
-        minTextAdapt: true,
-        splitScreenMode: true,
-        child: MaterialApp(
-          debugShowCheckedModeBanner: false,
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
 
-          // Localization
-          localizationsDelegates: localeDelegates,
-          supportedLocales: supportLocales,
+        // Localization
+        localizationsDelegates: localeDelegates,
+        supportedLocales: supportLocales,
 
-          // Theme
-          themeMode: ThemeMode.light,
-          theme: ThemeApp.getTheme(),
+        // Theme
+        themeMode: ThemeMode.light,
+        theme: ThemeApp.getTheme(),
 
-          // Navigation
-          navigatorKey: AppNavigation.navigatorKey,
-          onGenerateRoute: AppNavigation.getRoutes,
-          initialRoute: AppRoutes.splash,
-          navigatorObservers: RouteObserverManager.listRouteObserver,
-        ),
+        // Navigation
+        navigatorKey: AppNavigation.navigatorKey,
+        onGenerateRoute: AppNavigation.getRoutes,
+        initialRoute: AppRoutes.splash,
+        navigatorObservers: RouteObserverManager.listRouteObserver,
       ),
     );
   }
