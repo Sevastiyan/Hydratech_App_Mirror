@@ -100,8 +100,7 @@ class CsvUtils {
     final headers = [
       'DeviceAddress',
       'Time',
-      'Index',
-      'Voltage',
+      'Voltages',
     ];
 
     List<List<dynamic>> listOfLists = [];
@@ -118,6 +117,27 @@ class CsvUtils {
       ];
 
       listOfLists.add(list);
+    }
+
+    // Group by time function
+    for (var i = 0; i < listOfLists.length; i++) {
+      final element = listOfLists[i];
+      final time = element[1];
+
+      final sameTimeList = listOfLists.where((element) => element[1] == time).toList();
+
+      if (sameTimeList.length > 1) {
+        final voltageList = sameTimeList.map((e) => e[3]).toList();
+        final voltageListString = voltageList.join(',');
+
+        final firstElement = sameTimeList.first;
+        firstElement[3] = voltageListString;
+        firstElement.removeAt(2);
+
+        for (var j = 1; j < sameTimeList.length; j++) {
+          listOfLists.remove(sameTimeList[j]);
+        }
+      }
     }
 
     final csvString = const ListToCsvConverter().convert(listOfLists);
