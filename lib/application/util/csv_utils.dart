@@ -97,55 +97,75 @@ class CsvUtils {
   }
 
   static Future<File> convertPressureToCsv(List<PressureEntityData> pressureList) async {
-    final headers = [
+    // 1) Define the CSV headers
+    final headers = <String>[
       'DeviceAddress',
       'Time',
       for (int i = 1; i <= 14; i++) 'Vol Id$i',
     ];
 
-    List<List<dynamic>> listOfLists = [];
-    listOfLists.add(headers);
-
-    for (var i = 0; i < pressureList.length; i++) {
-      final element = pressureList[i];
-
-      final list = [
-        element.deviceAddress,
-        element.time.toString(),
-        element.index.toString(),
-        element.voltage.toString(),
-      ];
-
-      listOfLists.add(list);
+    // 2) Group data by (deviceAddress, time)
+    //    (In most cases deviceAddress might be the same,
+    //     but in case it varies, we include it in the grouping as well.)
+    final Map<String, Map<DateTime, List<PressureEntityData>>> groupedData = {};
+    for (final data in pressureList) {
+      final key = data.deviceAddress;
+      if (!groupedData.containsKey(key)) {
+        groupedData[key] = {};
+      }
+      if (!groupedData[key]!.containsKey(data.time)) {
+        groupedData[key]![data.time] = [];
+      }
+      groupedData[key]![data.time]!.add(data);
     }
 
-    // Group by time function
-    for (var i = 0; i < listOfLists.length; i++) {
-      final element = listOfLists[i];
-      final time = element[1];
+    // 3) Build the list of rows, starting with the header
+    final listOfLists = <List<dynamic>>[];
+    listOfLists.add(headers);
 
-      final sameTimeList = listOfLists.where((element) => element[1] == time).toList();
+    // 4) For each (deviceAddress -> time -> list of data), create exactly 1 row
+    for (final deviceEntry in groupedData.entries) {
+      final deviceAddress = deviceEntry.key;
+      final timeMap = deviceEntry.value;
 
-      if (sameTimeList.length > 1) {
-        final voltageList = sameTimeList.map((e) => e[3]).toList();
-        // final voltageListString = voltageList.join(',');
+      for (final entry in timeMap.entries) {
+        final time = entry.key;
+        final pressureDataList = entry.value;
 
-        final firstElement = sameTimeList.first;
-        firstElement[3] = voltageList;
-        firstElement.removeAt(2);
+        // Create a row of length 16:
+        //   index 0 => deviceAddress
+        //   index 1 => time
+        //   index 2..15 => 14 voltage columns
+        final row = List<dynamic>.filled(16, '', growable: false);
 
-        for (var j = 1; j < sameTimeList.length; j++) {
-          listOfLists.remove(sameTimeList[j]);
+        // Fill deviceAddress and time
+        row[0] = deviceAddress;
+        row[1] = time.toString();
+
+        // Place each voltage in the correct "Vol IdX" column based on `index`
+        //   If your index is 1-based (i.e. valid from 1..14),
+        //   then Vol Id1 belongs at row[2], Vol Id2 at row[3], etc.
+        for (final pd in pressureDataList) {
+          final idx = pd.index; // 1..14
+          if (idx >= 1 && idx <= 14) {
+            row[idx + 1] = pd.voltage;
+          }
         }
+
+        // Now add this row to our list
+        listOfLists.add(row);
       }
     }
 
+    // 5) Convert to CSV string
     final csvString = const ListToCsvConverter().convert(listOfLists);
 
+    // 6) Write to a file in the temp directory
     final Directory tempDir = await getTemporaryDirectory();
     final String tempPath = tempDir.path;
-    final lastDataTime = pressureList.last.time;
 
+    // Use the last data's time for the file name
+    final lastDataTime = pressureList.isNotEmpty ? pressureList.last.time : DateTime.now();
     final File csvFile = File('$tempPath/pressure_${lastDataTime.toFileFormattedDate}.csv');
 
     await csvFile.writeAsString(csvString);
