@@ -100,7 +100,7 @@ class CsvUtils {
     final headers = [
       'DeviceAddress',
       'Time',
-      'Voltages',
+      for (int i = 1; i <= 14; i++) 'Vol Id$i',
     ];
 
     List<List<dynamic>> listOfLists = [];
@@ -128,10 +128,10 @@ class CsvUtils {
 
       if (sameTimeList.length > 1) {
         final voltageList = sameTimeList.map((e) => e[3]).toList();
-        final voltageListString = voltageList.join(',');
+        // final voltageListString = voltageList.join(',');
 
         final firstElement = sameTimeList.first;
-        firstElement[3] = voltageListString;
+        firstElement[3] = voltageList;
         firstElement.removeAt(2);
 
         for (var j = 1; j < sameTimeList.length; j++) {
