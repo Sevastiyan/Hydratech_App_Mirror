@@ -4,7 +4,7 @@ import 'package:flex_sense/application/resource/fonts/app_font.dart';
 import 'package:flex_sense/application/resource/styles/app_text_style.dart';
 import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
 import 'package:flex_sense/data/di/service_locator.dart';
-import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo.dart';
+import 'package:flex_sense/data/repository/pressure_repo/pressure_repo.dart';
 import 'package:flex_sense/presentation/navigation/app_navigation.dart';
 import 'package:flex_sense/presentation/widgets/commons/app_bar/custom_app_bar.dart';
 import 'package:flex_sense/presentation/widgets/commons/button/filled_button.dart';
@@ -55,7 +55,7 @@ class _StoredDataBottomSheetState extends State<StoredPressureBottomSheet> {
       _isExportingAll = true;
     });
     dynamic data;
-    data = await serviceLocator.get<MagneticRepo>().get().get();
+    data = await serviceLocator.get<PressureRepo>().get().get();
 
     await _exportDataToExcel(data);
 
@@ -69,7 +69,7 @@ class _StoredDataBottomSheetState extends State<StoredPressureBottomSheet> {
       _isDeleting = true;
     });
 
-    await serviceLocator.get<MagneticRepo>().deleteAll();
+    await serviceLocator.get<PressureRepo>().deleteAll();
 
     setState(() {
       _isDeleting = false;
