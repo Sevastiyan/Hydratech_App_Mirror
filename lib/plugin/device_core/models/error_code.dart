@@ -3,11 +3,13 @@ class ErrorCode {
   final int imuSensor;
   final int magSensor;
   final int batteryMonitor;
+  final int pressureSensor;
 
   ErrorCode({
     required this.imuSensor,
     required this.magSensor,
     required this.batteryMonitor,
+    required this.pressureSensor,
   });
 
   static ErrorCode fromMap(dynamic map) {
@@ -15,6 +17,7 @@ class ErrorCode {
       imuSensor: map['imuSensor'],
       magSensor: map['magSensor'],
       batteryMonitor: map['batteryMonitor'],
+      pressureSensor: map['pressureSensor'],
     );
   }
 }

@@ -38,7 +38,7 @@ class UpdateDataHandler {
       if (DateTime.now().difference(lastDataTime) >= _syncDuration) {
         print('tuyen 3');
         final data = await serviceLocator.get<ImuRepo>().get(fromTime: lastDataTime).get();
-        print('data: $data');
+        print('IMU data: $data');
         if (data.isEmpty) return;
 
         final imuCsvFile = await CsvUtils.convertImuToCsv(data);
@@ -67,6 +67,7 @@ class UpdateDataHandler {
       // Check if now is after last time 30s
       if (DateTime.now().difference(lastDataTime) >= _syncDuration) {
         final data = await serviceLocator.get<MagneticRepo>().get(fromTime: lastDataTime).get();
+        print('Mag data: $data');
         if (data.isEmpty) return;
 
         final magneticCsvFile = await CsvUtils.convertMagneticToCsv(data);
@@ -93,6 +94,7 @@ class UpdateDataHandler {
       // Check if now is after last time 30s
       if (DateTime.now().difference(lastDataTime) >= _syncDuration) {
         final data = await serviceLocator.get<PressureRepo>().get(fromTime: lastDataTime).get();
+        print('Pressure data: $data');
         if (data.isEmpty) return;
 
         final pressureCsvFile = await CsvUtils.convertPressureToCsv(data);

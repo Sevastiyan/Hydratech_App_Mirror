@@ -5,6 +5,7 @@ class ErrorCodeEntity extends Table {
   IntColumn get imuSensor => integer()();
   IntColumn get magSensor => integer()();
   IntColumn get batteryMonitor => integer()();
+  IntColumn get pressureSensor => integer()();
 
   TextColumn get deviceAddress => text()();
 
