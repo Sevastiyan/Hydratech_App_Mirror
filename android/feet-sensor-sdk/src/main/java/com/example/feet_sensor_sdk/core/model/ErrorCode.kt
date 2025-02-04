@@ -4,4 +4,5 @@ data class ErrorCode(
     val imuSensor: Int,
     val magSensor: Int,
     val batteryMonitor: Int,
+    val pressureSensor: Int,
 )

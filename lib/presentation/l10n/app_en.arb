@@ -39,6 +39,7 @@
   "imuSensor": "IMU sensor",
   "magSensor": "Mag sensor",
   "batteryMonitor": "Battery monitor",
+  "pressureSensor": "Pressure sensor",
   "timestamp": "Timestamp",
   "batteryInfo": "Battery Info",
   "isCharging": "Is charging",
