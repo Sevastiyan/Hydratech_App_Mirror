@@ -75,7 +75,7 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
           _updateErrorCode(task);
           break;
         case EventEnum.onBatteryInfoRsp:
-          // _updateBatteryInfo(task);
+          _updateBatteryInfo(task);
           break;
         case EventEnum.onImuNotified:
           _updateImu(task);
