@@ -262,6 +262,10 @@ extension ScanAndConnectExt on ConnectDeviceScreenBloc {
     ));
   }
 
+   void disconnectDevice(FoundDevice device) {
+    DeviceCorePlugin.disconnect(device.address);
+  }
+
   void onConnectTimeout() {
     if (state.connectingDevice == null) return;
     DeviceCorePlugin.disconnect(state.connectingDevice?.address ?? '');

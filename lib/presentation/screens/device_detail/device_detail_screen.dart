@@ -24,6 +24,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+
 class DeviceDetailScreen extends StatefulWidget {
   const DeviceDetailScreen({super.key});
 
@@ -229,6 +230,10 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
           _buildViewStoredMagnetic(),
           const SizedBox(height: 16),
           _buildViewStoredPressure(),
+          FilledButtonApp(
+            label: AppStrings.disconnect,
+            onPressed: _onPressDisconnect,
+          ),
         ],
       ),
     );
@@ -358,6 +363,9 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
         ),
       ),
     );
+  }
+
+  void _onPressDisconnect() {
   }
 
   Widget _buildViewStoredImu() {

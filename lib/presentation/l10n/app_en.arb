@@ -56,5 +56,6 @@
   "viewStoredRollPitchYaw": "View stored Roll Pitch Yaw",
   "viewStoredMagnetic": "View stored Magnetic",
   "viewStoredPressure": "View stored Pressure",
+  "disconnect": "Disconnect",
   "pair": "Pair"
 }
