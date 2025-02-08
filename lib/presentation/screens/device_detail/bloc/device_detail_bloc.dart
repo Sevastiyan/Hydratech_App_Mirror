@@ -11,6 +11,7 @@ import 'package:flex_sense/plugin/device_core/device_event_task.dart';
 import 'package:flex_sense/plugin/device_core/enum/event_enum.dart';
 import 'package:flex_sense/plugin/device_core/models/connected_device.dart';
 import 'package:flex_sense/presentation/screens/device_detail/bloc/device_detail_state.dart';
+import '../../../../plugin/device_core/models/found_device.dart';
 
 class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
   DeviceDetailBloc()
@@ -171,6 +172,10 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
     }
 
     emit(state.copyWith(pressureList: pressureList));
+  }
+
+  void disconnectDevice(ConnectedDevice device) {
+    DeviceCorePlugin.disconnect(device.address);
   }
 
   Future<List<ImuEntityData>> onPressViewStoredImuData() async {

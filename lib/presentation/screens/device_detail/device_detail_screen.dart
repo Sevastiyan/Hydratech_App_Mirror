@@ -366,6 +366,7 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
   }
 
   void _onPressDisconnect() {
+    _bloc.disconnectDevice(_bloc.state.device!);
   }
 
   Widget _buildViewStoredImu() {

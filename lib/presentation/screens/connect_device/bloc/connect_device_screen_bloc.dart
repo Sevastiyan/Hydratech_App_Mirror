@@ -262,7 +262,7 @@ extension ScanAndConnectExt on ConnectDeviceScreenBloc {
     ));
   }
 
-   void disconnectDevice(FoundDevice device) {
+  void disconnectDevice(FoundDevice device) {
     DeviceCorePlugin.disconnect(device.address);
   }
 
