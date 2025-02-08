@@ -46,6 +46,7 @@ class _StoredDataBottomSheetState extends State<StoredMagneticBottomSheet> {
       headers,
       listOfLists,
       setHeadersInFirstRow: true,
+      fileName: "magnetic",
     );
     print("exported");
   }
