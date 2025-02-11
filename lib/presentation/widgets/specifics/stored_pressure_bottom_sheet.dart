@@ -13,13 +13,15 @@ import 'package:flex_sense/presentation/widgets/commons/app_bar/custom_app_bar.d
 import 'package:flex_sense/presentation/widgets/commons/button/filled_button.dart';
 
 class PressureWithIndex {
+  final DateTime? time;
   final int index;
   final double voltage;
 
   PressureWithIndex({
+    this.time,
     required this.index,
     required this.voltage,
-  });  
+  });
 }
 
 class StoredPressureBottomSheet extends StatefulWidget {
@@ -45,24 +47,33 @@ class _StoredDataBottomSheetState extends State<StoredPressureBottomSheet> {
 
   @override
   void initState() {
-
-    for (var i = 0; i < widget.data.length; i++) {
-      final element = widget.data[i];
-      final voltages = element.voltages.split(';').map((s) => double.parse(s)).toList();
-      for (var j = 0; j < voltages.length; j++) {
-        final pressureWithIndex = PressureWithIndex(index: j, voltage: voltages[j]);
-        _data.add(pressureWithIndex);
-      }
-
-    }
+    _data = _convertEntityToPressureWithIndex(widget.data);
 
     super.initState();
   }
 
-  Future<void> _exportDataToExcel(List<PressureEntityData> data) async {
-    List<List<String>> listOfLists = [];
+  List<PressureWithIndex> _convertEntityToPressureWithIndex(List<PressureEntityData> data) {
+    List<PressureWithIndex> pressureWithIndexes = [];
+
     for (var i = 0; i < data.length; i++) {
       final element = data[i];
+      final voltages = element.voltages.split(';').map((s) => double.parse(s)).toList();
+      for (var j = 0; j < voltages.length; j++) {
+        final pressureWithIndex = PressureWithIndex(index: j, voltage: voltages[j], time: element.time);
+        pressureWithIndexes.add(pressureWithIndex);
+      }
+    }
+
+    return pressureWithIndexes;
+  }
+
+  Future<void> _exportDataToExcel(List<PressureEntityData> data) async {
+    List<List<String>> listOfLists = [];
+
+    final pressureWithIndexes = _convertEntityToPressureWithIndex(data);
+
+    for (var i = 0; i < pressureWithIndexes.length; i++) {
+      final element = pressureWithIndexes[i];
       final list = [
         element.time.toString(),
         element.index.toString(),
