@@ -24,7 +24,7 @@ class Pressure {
     return PressureEntityData(
       deviceAddress: address,
       time: time,
-      voltages: voltages,
+      voltages: voltages.join(';'),
     );
   }
 }

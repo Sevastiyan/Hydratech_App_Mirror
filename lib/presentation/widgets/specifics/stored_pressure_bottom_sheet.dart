@@ -1,4 +1,7 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:flutter/material.dart';
+import 'package:to_csv/to_csv.dart' as exportCSV;
+
 import 'package:flex_sense/application/resource/colors/app_colors.dart';
 import 'package:flex_sense/application/resource/fonts/app_font.dart';
 import 'package:flex_sense/application/resource/styles/app_text_style.dart';
@@ -8,8 +11,16 @@ import 'package:flex_sense/data/repository/pressure_repo/pressure_repo.dart';
 import 'package:flex_sense/presentation/navigation/app_navigation.dart';
 import 'package:flex_sense/presentation/widgets/commons/app_bar/custom_app_bar.dart';
 import 'package:flex_sense/presentation/widgets/commons/button/filled_button.dart';
-import 'package:flutter/material.dart';
-import 'package:to_csv/to_csv.dart' as exportCSV;
+
+class PressureWithIndex {
+  final int index;
+  final double voltage;
+
+  PressureWithIndex({
+    required this.index,
+    required this.voltage,
+  });  
+}
 
 class StoredPressureBottomSheet extends StatefulWidget {
   final String? title;
@@ -26,9 +37,27 @@ class StoredPressureBottomSheet extends StatefulWidget {
 }
 
 class _StoredDataBottomSheetState extends State<StoredPressureBottomSheet> {
+  List<PressureWithIndex> _data = [];
+
   final headers = ['Time', 'Index', 'Voltage'];
   var _isDeleting = false;
   var _isExportingAll = false;
+
+  @override
+  void initState() {
+
+    for (var i = 0; i < widget.data.length; i++) {
+      final element = widget.data[i];
+      final voltages = element.voltages.split(';').map((s) => double.parse(s)).toList();
+      for (var j = 0; j < voltages.length; j++) {
+        final pressureWithIndex = PressureWithIndex(index: j, voltage: voltages[j]);
+        _data.add(pressureWithIndex);
+      }
+
+    }
+
+    super.initState();
+  }
 
   Future<void> _exportDataToExcel(List<PressureEntityData> data) async {
     List<List<String>> listOfLists = [];
@@ -136,7 +165,7 @@ class _StoredDataBottomSheetState extends State<StoredPressureBottomSheet> {
               child: ListView.builder(
                 itemCount: widget.data.length,
                 itemBuilder: (context, index) {
-                  final element = widget.data[index];
+                  final element = _data[index];
                   return ListTile(
                     title: Text(
                       'Index: ${element.index} - Voltages: ${element.voltage}',

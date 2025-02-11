@@ -9,7 +9,7 @@ import 'package:flutter/rendering.dart';
 
 class LivePressureBottomSheet extends StatefulWidget {
   final String? title;
-  final List<Pressure> data;
+  final List<double> data;
   final bool isRollPitchYaw;
 
   const LivePressureBottomSheet({
@@ -26,7 +26,7 @@ class LivePressureBottomSheet extends StatefulWidget {
 class _LivePressureBottomSheetState extends State<LivePressureBottomSheet> {
   final ScrollController _accScrollController = ScrollController();
   bool _accShouldAutoScroll = true;
-  List<Pressure> _data = [];
+  List<double> _data = [];
 
   @override
   void initState() {
@@ -80,10 +80,10 @@ class _LivePressureBottomSheetState extends State<LivePressureBottomSheet> {
           controller: _accScrollController,
           itemCount: _data.length, // Ensure it does not exceed 14
           itemBuilder: (context, index) {
-            final element = _data[index];
+            final voltage = _data[index];
             return ListTile(
               title: Text(
-                'Voltage ${index + 1}: ${element.voltage.toStringAsFixed(2)}',
+                'Voltage ${index + 1}: ${voltage.toStringAsFixed(2)}',
                 style: AppTextStyles.regular(color: AppColors.black1, fontSize: AppFontSize.s16),
               ),
             );

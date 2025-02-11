@@ -66,9 +66,9 @@ class GlobalBloc extends BaseCubit<GlobalState> {
   }
 
   void _savePressure(DeviceEventTask task) {
-    final newPressureList = task.toPressureList();
-    final newPressureEntities = newPressureList.map((e) => e.toPressureEntityData()).toList();
-    serviceLocator.get<PressureRepo>().insertPressureDataList(newPressureEntities);
+    final newPressure = task.toPressure();
+    final newPressureEntity = newPressure.toPressureEntityData();
+    serviceLocator.get<PressureRepo>().insertPressureData(newPressureEntity);
   }
 
   void saveUserId(String userId) {

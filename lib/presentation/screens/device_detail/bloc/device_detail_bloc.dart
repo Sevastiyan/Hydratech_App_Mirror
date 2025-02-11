@@ -20,7 +20,7 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
           gyrosList: [],
           rollPitchYawList: [],
           magneticList: [],
-          pressureList: [],
+          pressureVoltagesList: [],
         ));
 
   final _maxDataSize = 50;
@@ -161,17 +161,17 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
   }
 
   void _updatePressure(DeviceEventTask task) {
-    final newPressureList = task.toPressureList();
-    final pressureList = [...state.pressureList, ...newPressureList];
+    final newPressureVoltageList = task.toPressure().voltages;
+    final pressureVoltagesList = [...state.pressureVoltagesList, ...newPressureVoltageList];
 
     // Ensure the list does not exceed the maximum size
-    if (pressureList.length > _maxDataSize) {
+    if (pressureVoltagesList.length > _maxDataSize) {
       // Remove elements from the beginning
-      int itemsToRemove = pressureList.length - _maxDataSize;
-      pressureList.removeRange(0, itemsToRemove);
+      int itemsToRemove = pressureVoltagesList.length - _maxDataSize;
+      pressureVoltagesList.removeRange(0, itemsToRemove);
     }
 
-    emit(state.copyWith(pressureList: pressureList));
+    emit(state.copyWith(pressureVoltagesList: pressureVoltagesList));
   }
 
   void disconnectDevice(ConnectedDevice device) {

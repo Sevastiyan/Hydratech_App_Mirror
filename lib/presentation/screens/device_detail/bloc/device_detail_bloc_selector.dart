@@ -53,12 +53,12 @@ class DeviceDetailMagneticSelector
 }
 
 class DeviceDetailPressureSelector
-    extends BlocSelector<DeviceDetailBloc, DeviceDetailState, List<Pressure>> {
+    extends BlocSelector<DeviceDetailBloc, DeviceDetailState, List<double>> {
   DeviceDetailPressureSelector({
     super.key,
-    required Widget Function(List<Pressure> pressures) builder,
+    required Widget Function(List<double> pressures) builder,
   }) : super(
-          selector: (state) => state.pressureList,
+          selector: (state) => state.pressureVoltagesList,
           builder: (_, state) => builder(state),
         );
 }

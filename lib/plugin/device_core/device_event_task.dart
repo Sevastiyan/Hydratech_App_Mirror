@@ -68,7 +68,7 @@ class DeviceEventTask {
     return RollPitchYaw.fromMapToRollPitchYawList(data);
   }
 
-  Pressure toPressureList() {
+  Pressure toPressure() {
     return Pressure.fromRawValue(data);
   }
 }
