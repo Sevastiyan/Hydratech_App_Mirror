@@ -29,22 +29,25 @@ class SplashScreenBloc extends BaseCubit<SplashScreenState> {
 
   Future<void> _loginHardCodeUser() async {
     try {
-      final loginFunc = serviceLocator.get<Login>();
+      Future.delayed(const Duration(seconds: 2), () {
+        AppStateHelper.handleInitialization();
+      });
+      // final loginFunc = serviceLocator.get<Login>();
 
-      final res = await loginFunc.call(
-        const LoginParams(
-          email: 'vo.khactuyen@gmail.com',
-          password: 'ipc@12Ipc',
-        ),
-      );
+      // final res = await loginFunc.call(
+      //   const LoginParams(
+      //     email: 'vo.khactuyen@gmail.com',
+      //     password: 'ipc@12Ipc',
+      //   ),
+      // );
 
-      final accessTokenData = JwtDecoder.decode(res.accessToken);
-      final userId = accessTokenData['username'];
+      // final accessTokenData = JwtDecoder.decode(res.accessToken);
+      // final userId = accessTokenData['username'];
 
-      serviceLocator.get<OauthTokenManager>().saveUserId(userId);
-      serviceLocator.get<UpdateDataHandler>().startSyncingData();
+      // serviceLocator.get<OauthTokenManager>().saveUserId(userId);
+      // serviceLocator.get<UpdateDataHandler>().startSyncingData();
 
-      AppStateHelper.handleInitialization();
+      // AppStateHelper.handleInitialization();
     } catch (error) {
       Log.e('splash_screen_bloc loginHardCodeUser $error');
     }

@@ -200,8 +200,10 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
 
   Future<List<PressureEntityData>> onPressViewStoredPressureData() async {
     emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.pressure));
+    
 
     final pressures = await serviceLocator.get<PressureRepo>().getLatest(limit: 100).get();
+    
 
     emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.none));
 
