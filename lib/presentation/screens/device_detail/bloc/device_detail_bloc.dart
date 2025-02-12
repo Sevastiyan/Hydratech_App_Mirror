@@ -1,17 +1,18 @@
 import 'dart:async';
 
-import 'package:flex_sense/data/repository/pressure_repo/pressure_repo.dart';
-import 'package:flex_sense/presentation/base_bloc/base_cubit.dart';
 import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
 import 'package:flex_sense/data/di/service_locator.dart';
 import 'package:flex_sense/data/repository/imu_repo/imu_repo.dart';
 import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo.dart';
+import 'package:flex_sense/data/repository/pressure_repo/pressure_repo.dart';
 import 'package:flex_sense/plugin/device_core/device_core_plugin.dart';
 import 'package:flex_sense/plugin/device_core/device_event_task.dart';
 import 'package:flex_sense/plugin/device_core/enum/event_enum.dart';
 import 'package:flex_sense/plugin/device_core/models/connected_device.dart';
+import 'package:flex_sense/presentation/base_bloc/base_cubit.dart';
+import 'package:flex_sense/presentation/globals/global_states/global/global_bloc.dart';
+import 'package:flex_sense/presentation/globals/global_states/global/global_state.dart';
 import 'package:flex_sense/presentation/screens/device_detail/bloc/device_detail_state.dart';
-import '../../../../plugin/device_core/models/found_device.dart';
 
 class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
   DeviceDetailBloc()
@@ -26,16 +27,43 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
   final _maxDataSize = 50;
 
   StreamSubscription<DeviceEventTask?>? _deviceEventListener;
+  StreamSubscription? _reloadStreamSub;
 
   void initState(ConnectedDevice device) {
     emit(state.copyWith(device: device));
     _setupDeviceEventListener();
+    _subscribeReloadStream();
   }
 
   @override
   Future<void> close() {
     _deviceEventListener?.cancel();
+    _reloadStreamSub?.cancel();
     return super.close();
+  }
+
+  void _subscribeReloadStream() {
+    _reloadStreamSub?.cancel();
+    _reloadStreamSub = serviceLocator.get<GlobalBloc>().listenGlobalChanges().listen((event) async {
+      print('DeviceDetailBloc: _subscribeReloadStream: event: $event');
+      switch (event.reloadState) {
+        case ReloadState.onDeviceDisconnected:
+          _onDeviceDisconnected(event.data as ConnectedDevice);
+          break;
+        default:
+          break;
+      }
+    });
+  }
+
+  void _onDeviceDisconnected(ConnectedDevice device) {
+    if (state.device!.address != device.address) {
+      return;
+    }
+
+    final tempState = state.copyWith();
+    tempState.device = null;
+    emit(tempState);
   }
 
   void getDeviceInfo() {
@@ -110,7 +138,7 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
   }
 
   void _updateImu(DeviceEventTask task) {
-    final newImuList = task.toImuList();
+    final newImuList = task.toImuList(DateTime.now());
 
     final newAccList = newImuList.map((e) => e.accel).toList();
     final newGyrosList = newImuList.map((e) => e.gyros).toList();
@@ -147,7 +175,7 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
   }
 
   void _updateMagnetic(DeviceEventTask task) {
-    final newMagneticList = task.toMagneticList();
+    final newMagneticList = task.toMagneticList(DateTime.now());
     final magneticList = [...state.magneticList, ...newMagneticList];
 
     // Ensure the list does not exceed the maximum size
@@ -200,10 +228,8 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
 
   Future<List<PressureEntityData>> onPressViewStoredPressureData() async {
     emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.pressure));
-    
 
     final pressures = await serviceLocator.get<PressureRepo>().getLatest(limit: 100).get();
-    
 
     emit(state.copyWith(gettingLocalData: DeviceDetailGettingLocalData.none));
 

@@ -1,4 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:flex_sense/application/util/pressure_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:to_csv/to_csv.dart' as exportCSV;
 
@@ -12,17 +13,7 @@ import 'package:flex_sense/presentation/navigation/app_navigation.dart';
 import 'package:flex_sense/presentation/widgets/commons/app_bar/custom_app_bar.dart';
 import 'package:flex_sense/presentation/widgets/commons/button/filled_button.dart';
 
-class PressureWithIndex {
-  final DateTime? time;
-  final int index;
-  final double voltage;
 
-  PressureWithIndex({
-    this.time,
-    required this.index,
-    required this.voltage,
-  });
-}
 
 class StoredPressureBottomSheet extends StatefulWidget {
   final String? title;
@@ -47,30 +38,17 @@ class _StoredDataBottomSheetState extends State<StoredPressureBottomSheet> {
 
   @override
   void initState() {
-    _data = _convertEntityToPressureWithIndex(widget.data);
+    _data = PressureUtils.convertEntityToPressureWithIndex(widget.data);
 
     super.initState();
   }
 
-  List<PressureWithIndex> _convertEntityToPressureWithIndex(List<PressureEntityData> data) {
-    List<PressureWithIndex> pressureWithIndexes = [];
 
-    for (var i = 0; i < data.length; i++) {
-      final element = data[i];
-      final voltages = element.voltages.split(';').map((s) => double.parse(s)).toList();
-      for (var j = 0; j < voltages.length; j++) {
-        final pressureWithIndex = PressureWithIndex(index: j, voltage: voltages[j], time: element.time);
-        pressureWithIndexes.add(pressureWithIndex);
-      }
-    }
-
-    return pressureWithIndexes;
-  }
 
   Future<void> _exportDataToExcel(List<PressureEntityData> data) async {
     List<List<String>> listOfLists = [];
 
-    final pressureWithIndexes = _convertEntityToPressureWithIndex(data);
+    final pressureWithIndexes = PressureUtils.convertEntityToPressureWithIndex(data);
 
     for (var i = 0; i < pressureWithIndexes.length; i++) {
       final element = pressureWithIndexes[i];

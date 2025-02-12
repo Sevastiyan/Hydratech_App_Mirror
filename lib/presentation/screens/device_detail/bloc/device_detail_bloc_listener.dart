@@ -51,3 +51,12 @@ class DeviceDetailAccelListener extends BlocListener<DeviceDetailBloc, DeviceDet
               previousState.accelList != currentState.accelList,
         );
 }
+
+class DeviceDisConnectedListener extends BlocListener<DeviceDetailBloc, DeviceDetailState> {
+  DeviceDisConnectedListener({
+    super.key,
+    required super.listener,
+  }) : super(
+          listenWhen: (previousState, currentState) => previousState.device != currentState.device,
+        );
+}

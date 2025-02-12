@@ -134,6 +134,25 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
     );
   }
 
+  void _onDeviceDisconnected(BuildContext context, DeviceDetailState state) {
+    AppNavigation.popUntil(context, AppRoutes.deviceDetail);
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return CustomDialog(
+          imageHeight: SizeApp.s52,
+          title: AppStrings.disconnect,
+          message: '${AppStrings.deviceName}: ${state.device?.name ?? '-'}\n ' +
+              '${AppStrings.deviceAddress}: ${state.device?.address ?? '-'}\n ',
+          positiveButtonText: AppStrings.ok,
+          onPressPositiveButton: () {
+            AppNavigation.pop(context);
+          },
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider.value(
@@ -144,6 +163,7 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
           DeviceDetailTimestampListener(listener: _onTimeStampUpdated),
           DeviceDetailErrorCodeListener(listener: _onErrorCodeUpdated),
           DeviceDetailBatteryInfoListener(listener: _onBatteryInfoUpdated),
+          DeviceDisConnectedListener(listener: _onDeviceDisconnected),
         ],
         child: Scaffold(
           appBar: _buildAppBar(),

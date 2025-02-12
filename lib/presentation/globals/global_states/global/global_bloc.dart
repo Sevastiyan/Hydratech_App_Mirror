@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flex_sense/application/constants/ble_constant.dart';
 import 'package:flex_sense/data/di/service_locator.dart';
 import 'package:flex_sense/data/repository/imu_repo/imu_repo.dart';
 import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo.dart';
@@ -15,6 +16,10 @@ class GlobalBloc extends BaseCubit<GlobalState> {
   GlobalBloc() : super(GlobalState());
   final _reloadStream = StreamController<ReloadParam>.broadcast();
   StreamSubscription<DeviceEventTask?>? _deviceEventListener;
+
+  DateTime? _receivingImuTime;
+  DateTime? _receivingMagneticTime;
+  DateTime? _receivingPressureTime;
 
   @override
   Future<void> close() {
@@ -45,6 +50,9 @@ class GlobalBloc extends BaseCubit<GlobalState> {
         case EventEnum.onPressureNotified:
           _savePressure(task);
           break;
+        case EventEnum.onDeviceDisconnected:
+          _onDeviceDisconnected(task);
+          break;
         default:
           break;
       }
@@ -52,23 +60,84 @@ class GlobalBloc extends BaseCubit<GlobalState> {
   }
 
   void _saveImu(DeviceEventTask task) {
-    final newImuList = task.toImuList();
+    final time = _getImuTime();
+    final newImuList = task.toImuList(DateTime.now());
     final newImuEntities = newImuList.map((e) => e.toImuEntityData()).toList();
 
     serviceLocator.get<ImuRepo>().insertImuDataList(newImuEntities);
   }
 
+  DateTime _getImuTime() {
+    late DateTime firstPacketTime;
+    if (_receivingMagneticTime == null) {
+      firstPacketTime = DateTime.now();
+    } else {
+      firstPacketTime = _receivingMagneticTime!;
+    }
+
+    _receivingMagneticTime = firstPacketTime.add(const Duration(
+      microseconds: BleConstant.imuSampleCycle * BleConstant.imuSampleEachPacket,
+    ));
+
+    return firstPacketTime;
+  }
+
   void _saveMagnetic(DeviceEventTask task) {
-    final newMagneticList = task.toMagneticList();
+    final time = _getMagneticTime();
+    final newMagneticList = task.toMagneticList(DateTime.now());
 
     final newMagneticEntities = newMagneticList.map((e) => e.toMagneticEntityData()).toList();
     serviceLocator.get<MagneticRepo>().insertMagneticDataList(newMagneticEntities);
+  }
+
+  DateTime _getMagneticTime() {
+    late DateTime firstPacketTime;
+    if (_receivingMagneticTime == null) {
+      firstPacketTime = DateTime.now();
+    } else {
+      firstPacketTime = _receivingMagneticTime!;
+    }
+
+    _receivingMagneticTime = firstPacketTime.add(const Duration(
+      microseconds: BleConstant.magneticSampleCycle * BleConstant.magneticSampleEachPacket,
+    ));
+
+    return firstPacketTime;
   }
 
   void _savePressure(DeviceEventTask task) {
     final newPressure = task.toPressure();
     final newPressureEntity = newPressure.toPressureEntityData();
     serviceLocator.get<PressureRepo>().insertPressureData(newPressureEntity);
+  }
+
+  // DateTime _getPressureTime() {
+  //   late DateTime firstPacketTime;
+  //   if (_receivingMagneticTime == null) {
+  //     firstPacketTime = DateTime.now();
+  //   } else {
+  //     firstPacketTime = _receivingMagneticTime!;
+  //   }
+
+  //   _receivingMagneticTime = firstPacketTime.add(const Duration(
+  //     microseconds: BleConstant.pressureSampleCycle * BleConstant.pressureSampleEachPacket,
+  //   ));
+
+  //   return firstPacketTime;
+  // }
+
+  void _onDeviceDisconnected(DeviceEventTask task) {
+    _receivingImuTime = null;
+    _receivingMagneticTime = null;
+    _receivingPressureTime = null;
+
+    final device = task.toConnectedDevice();
+
+    serviceLocator.get<GlobalBloc>().notifyGlobalChanges(ReloadParam(
+          reloadState: ReloadState.onDeviceDisconnected,
+          data: device,
+          forceReload: true,
+        ));
   }
 
   void saveUserId(String userId) {

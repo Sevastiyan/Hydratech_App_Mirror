@@ -35,7 +35,6 @@ class PressureRepoImpl extends PressureRepo {
 
   @override
   Future<void> insertPressureData(PressureEntityData pressureEntity) async {
-    print('insert pressure instance');
     await appDatabase.into(appDatabase.pressureEntity).insert(
           pressureEntity,
           mode: InsertMode.insertOrReplace,
