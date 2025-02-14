@@ -19,39 +19,37 @@ class Imu {
     required this.rollPitchYaw,
   });
 
-  static DateTime? _time; // Persist last recorded time
+  static DateTime? _timeView;
+  static DateTime? _timeSave;
 
-  static List<Imu> fromMapToImuList(dynamic map, DateTime time) {
-    final List<Imu> imuList = [];
-    
+  static List<Imu> _generateImuList(dynamic map, DateTime initialTime, bool isView) {
+    List<Imu> imuList = [];
+    DateTime? lastTime = isView ? _timeView : _timeSave;
+
     for (var i = 0; i < map['accel']['x'].length; i++) {
-      if (_time == null) {
-        _time = time;
-      } else {
-        _time = _time!.add(const Duration(milliseconds: BleConstant.imuSampleCycle));
-      }
-      _time = DateTime(_time!.year, _time!.month, _time!.day, _time!.hour, _time!.minute, _time!.second, _time!.millisecond);
+      lastTime = (lastTime ?? initialTime).add(const Duration(milliseconds: BleConstant.imuSampleCycle));
+      lastTime = DateTime(lastTime.year, lastTime.month, lastTime.day, lastTime.hour, lastTime.minute, lastTime.second, lastTime.millisecond);
 
-      final imu = Imu(
+      Imu imu = Imu(
         address: map['address'],
-        time: _time!,
+        time: lastTime,
         accel: Accel(
           address: map['address'],
-          time: _time!,
+          time: lastTime,
           x: map['accel']['x'][i],
           y: map['accel']['y'][i],
           z: map['accel']['z'][i],
         ),
         gyros: Gyros(
           address: map['address'],
-          time: _time!,
+          time: lastTime,
           x: map['gyros']['x'][i],
           y: map['gyros']['y'][i],
           z: map['gyros']['z'][i],
         ),
         rollPitchYaw: RollPitchYaw(
           address: map['address'],
-          time: _time!,
+          time: lastTime,
           roll: map['rollPitchYaw']['roll'][i],
           pitch: map['rollPitchYaw']['pitch'][i],
           yaw: map['rollPitchYaw']['yaw'][i],
@@ -61,11 +59,26 @@ class Imu {
       imuList.add(imu);
     }
 
+    if (isView) {
+      _timeView = lastTime;
+    } else {
+      _timeSave = lastTime;
+    }
+
     return imuList;
   }
 
+  static List<Imu> fromMapToImuListView(dynamic map, DateTime time) {
+    return _generateImuList(map, time, true);
+  }
+
+  static List<Imu> fromMapToImuListSave(dynamic map, DateTime time) {
+    return _generateImuList(map, time, false);
+  }
+
   static void resetTime() {
-    _time = null;
+    _timeSave = null;
+    _timeView = null;
   }
 
   ImuEntityData toImuEntityData() {
