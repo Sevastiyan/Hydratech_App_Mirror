@@ -69,13 +69,13 @@ class GlobalBloc extends BaseCubit<GlobalState> {
 
   DateTime _getImuTime() {
     late DateTime firstPacketTime;
-    if (_receivingMagneticTime == null) {
+    if (_receivingImuTime == null) {
       firstPacketTime = DateTime.now();
     } else {
-      firstPacketTime = _receivingMagneticTime!;
+      firstPacketTime = _receivingImuTime!;
     }
 
-    _receivingMagneticTime = firstPacketTime.add(const Duration(
+    _receivingImuTime = firstPacketTime.add(const Duration(
       microseconds: BleConstant.imuSampleCycle * BleConstant.imuSampleEachPacket,
     ));
 
