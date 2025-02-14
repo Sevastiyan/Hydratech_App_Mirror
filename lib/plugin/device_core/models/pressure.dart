@@ -13,9 +13,12 @@ class Pressure {
   });
 
   static Pressure fromRawValue(dynamic map) {
+    DateTime time = DateTime.now();
+    time = DateTime(time.year, time.month, time.day, time.hour, time.minute, time.second, time.millisecond);
+
     return Pressure(
       address: map['address'],
-      time: DateTime.now(),
+      time: time,
       voltages: List<double>.from(map['voltages']),
     );
   }

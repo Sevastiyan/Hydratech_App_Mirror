@@ -1,4 +1,3 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flex_sense/application/constants/ble_constant.dart';
 import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
 
@@ -17,20 +16,27 @@ class Magnetic {
     required this.z,
   });
 
+  static DateTime? _time; // Persist last recorded time
+
   static List<Magnetic> fromMapToMagneticList(dynamic map, DateTime time) {
-    var _time = time;
     final List<Magnetic> magneticList = [];
+
     for (var i = 0; i < map['x'].length; i++) {
-      if (i > 0) {
-        _time = _time.add(const Duration(milliseconds: BleConstant.magneticSampleCycle));
+      if (_time == null) {
+        _time = time; // Fallback safety check
+      } else {
+        _time = _time!.add(const Duration(milliseconds: BleConstant.magneticSampleCycle));
       }
+      _time = DateTime(_time!.year, _time!.month, _time!.day, _time!.hour, _time!.minute, _time!.second, _time!.millisecond);
+
       final magnetic = Magnetic(
         address: map['address'],
-        time: _time,
+        time: _time!,
         x: map['x'][i],
         y: map['y'][i],
         z: map['z'][i],
       );
+
       magneticList.add(magnetic);
     }
 
