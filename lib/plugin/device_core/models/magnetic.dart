@@ -43,6 +43,10 @@ class Magnetic {
     return magneticList;
   }
 
+  static void resetTime() {
+    _time = null;
+  }
+
   MagneticEntityData toMagneticEntityData() {
     return MagneticEntityData(
       deviceAddress: address,

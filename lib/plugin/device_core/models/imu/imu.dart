@@ -64,6 +64,10 @@ class Imu {
     return imuList;
   }
 
+  static void resetTime() {
+    _time = null;
+  }
+
   ImuEntityData toImuEntityData() {
     return ImuEntityData(
       deviceAddress: address,
