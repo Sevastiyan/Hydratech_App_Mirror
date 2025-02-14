@@ -53,6 +53,7 @@ class AppStrings {
   static String get imuSensor => getLocalization().imuSensor;
   static String get magSensor => getLocalization().magSensor;
   static String get batteryMonitor => getLocalization().batteryMonitor;
+  static String get pressureSensor => getLocalization().pressureSensor;
   static String get timestamp => getLocalization().timestamp;
   static String get batteryInfo => getLocalization().batteryInfo;
   static String get isCharging => getLocalization().isCharging;

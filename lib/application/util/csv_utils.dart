@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:csv/csv.dart';
 import 'package:flex_sense/application/util/date_time_utils.dart';
+import 'package:flex_sense/application/util/pressure_utils.dart';
 import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -97,55 +98,31 @@ class CsvUtils {
   }
 
   static Future<File> convertPressureToCsv(List<PressureEntityData> pressureList) async {
-    final headers = [
+    final headers = <String>[
       'DeviceAddress',
       'Time',
-      'Voltages',
+      for (int i = 0; i < 14; i++) 'Vol Id$i',
     ];
 
-    List<List<dynamic>> listOfLists = [];
+    List<List<String>> listOfLists = [];
     listOfLists.add(headers);
 
     for (var i = 0; i < pressureList.length; i++) {
-      final element = pressureList[i];
-
-      final list = [
-        element.deviceAddress,
-        element.time.toString(),
-        element.index.toString(),
-        element.voltage.toString(),
-      ];
-
-      listOfLists.add(list);
-    }
-
-    // Group by time function
-    for (var i = 0; i < listOfLists.length; i++) {
-      final element = listOfLists[i];
-      final time = element[1];
-
-      final sameTimeList = listOfLists.where((element) => element[1] == time).toList();
-
-      if (sameTimeList.length > 1) {
-        final voltageList = sameTimeList.map((e) => e[3]).toList();
-        final voltageListString = voltageList.join(',');
-
-        final firstElement = sameTimeList.first;
-        firstElement[3] = voltageListString;
-        firstElement.removeAt(2);
-
-        for (var j = 1; j < sameTimeList.length; j++) {
-          listOfLists.remove(sameTimeList[j]);
-        }
-      }
+      List<String> row = [];
+      final pressureEntity = pressureList[i];
+      row.add(pressureEntity.deviceAddress);
+      row.add(pressureEntity.time.toString());
+      List<String> listOfVoltages = pressureEntity.voltages.split(';');
+      row.addAll(listOfVoltages);
+      listOfLists.add(row);
     }
 
     final csvString = const ListToCsvConverter().convert(listOfLists);
 
     final Directory tempDir = await getTemporaryDirectory();
     final String tempPath = tempDir.path;
-    final lastDataTime = pressureList.last.time;
 
+    final lastDataTime = pressureList.isNotEmpty ? pressureList.last.time : DateTime.now();
     final File csvFile = File('$tempPath/pressure_${lastDataTime.toFileFormattedDate}.csv');
 
     await csvFile.writeAsString(csvString);

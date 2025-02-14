@@ -33,6 +33,9 @@ class HomeScreenBloc extends BaseCubit<HomeScreenState> {
         case ReloadState.onDeviceConnected:
           _onNewDeviceConnected(event.data as ConnectedDevice);
           break;
+        case ReloadState.onDeviceDisconnected:
+          _onDeviceDisconnected(event.data as ConnectedDevice);
+          break;
         default:
           break;
       }
@@ -46,6 +49,12 @@ class HomeScreenBloc extends BaseCubit<HomeScreenState> {
 
     emit(state.copyWith(
       connectedDevices: [...state.connectedDevices, device],
+    ));
+  }
+
+  void _onDeviceDisconnected(ConnectedDevice device) {
+    emit(state.copyWith(
+      connectedDevices: state.connectedDevices.where((element) => element.address != device.address).toList(),
     ));
   }
 

@@ -4,38 +4,30 @@ import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
 class Pressure {
   String address;
   DateTime time;
-  int index;
-  double voltage;
+  List<double> voltages;
 
   Pressure({
     required this.address,
     required this.time,
-    required this.index,
-    required this.voltage,
+    required this.voltages,
   });
 
-  static List<Pressure> fromMapToPressureList(dynamic map) {
-    final List<Pressure> pressureList = [];
+  static Pressure fromRawValue(dynamic map) {
+    DateTime time = DateTime.now();
+    time = DateTime(time.year, time.month, time.day, time.hour, time.minute, time.second, time.millisecond);
 
-    for (var i = 0; i < map['voltages'].length; i++) {
-      final pressure = Pressure(
-        address: map['address'],
-        time: DateTime.now(),
-        index: i,
-        voltage: map['voltages'][i],
-      );
-      pressureList.add(pressure);
-    }
-    
-    return pressureList;
+    return Pressure(
+      address: map['address'],
+      time: time,
+      voltages: List<double>.from(map['voltages']),
+    );
   }
 
   PressureEntityData toPressureEntityData() {
     return PressureEntityData(
       deviceAddress: address,
       time: time,
-      index: index,
-      voltage: voltage,
+      voltages: voltages.join(';'),
     );
   }
 }

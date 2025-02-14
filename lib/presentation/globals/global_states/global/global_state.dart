@@ -3,6 +3,7 @@ enum ReloadState {
   none,
   onDevicesUpdate,
   onDeviceConnected,
+  onDeviceDisconnected,
 
   // use for update ui when open app -> reconnect device
   reconnectingDevice,

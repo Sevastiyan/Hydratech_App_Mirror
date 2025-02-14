@@ -24,6 +24,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+
 class DeviceDetailScreen extends StatefulWidget {
   const DeviceDetailScreen({super.key});
 
@@ -102,7 +103,8 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
           title: AppStrings.errorCode,
           message: '${AppStrings.imuSensor}: ${state.errorCode?.imuSensor ?? '-'}\n ' +
               '${AppStrings.magSensor}: ${state.errorCode?.magSensor ?? '-'}\n ' +
-              '${AppStrings.batteryMonitor}: ${state.errorCode?.batteryMonitor ?? '-'}\n ',
+              '${AppStrings.batteryMonitor}: ${state.errorCode?.batteryMonitor ?? '-'}\n ' + 
+              '${AppStrings.pressureSensor}: ${state.errorCode?.pressureSensor ?? '-'}\n ',
           positiveButtonText: AppStrings.ok,
           onPressPositiveButton: () {
             AppNavigation.pop(context);
@@ -132,6 +134,25 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
     );
   }
 
+  void _onDeviceDisconnected(BuildContext context, DeviceDetailState state) {
+    AppNavigation.popUntil(context, AppRoutes.deviceDetail);
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return CustomDialog(
+          imageHeight: SizeApp.s52,
+          title: AppStrings.disconnect,
+          message: '${AppStrings.deviceName}: ${state.device?.name ?? '-'}\n ' +
+              '${AppStrings.deviceAddress}: ${state.device?.address ?? '-'}\n ',
+          positiveButtonText: AppStrings.ok,
+          onPressPositiveButton: () {
+            AppNavigation.pop(context);
+          },
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider.value(
@@ -142,6 +163,7 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
           DeviceDetailTimestampListener(listener: _onTimeStampUpdated),
           DeviceDetailErrorCodeListener(listener: _onErrorCodeUpdated),
           DeviceDetailBatteryInfoListener(listener: _onBatteryInfoUpdated),
+          DeviceDisConnectedListener(listener: _onDeviceDisconnected),
         ],
         child: Scaffold(
           appBar: _buildAppBar(),
@@ -228,6 +250,10 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
           _buildViewStoredMagnetic(),
           const SizedBox(height: 16),
           _buildViewStoredPressure(),
+          FilledButtonApp(
+            label: AppStrings.disconnect,
+            onPressed: _onPressDisconnect,
+          ),
         ],
       ),
     );
@@ -357,6 +383,10 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
         ),
       ),
     );
+  }
+
+  void _onPressDisconnect() {
+    _bloc.disconnectDevice(_bloc.state.device!);
   }
 
   Widget _buildViewStoredImu() {

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flex_sense/application/constants/ble_constant.dart';
 import 'package:flex_sense/data/di/service_locator.dart';
 import 'package:flex_sense/data/repository/imu_repo/imu_repo.dart';
 import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo.dart';
@@ -10,6 +11,8 @@ import 'package:flex_sense/plugin/device_core/enum/event_enum.dart';
 import 'package:flex_sense/presentation/base_bloc/base_cubit.dart';
 import 'package:flex_sense/presentation/globals/global_states/global/global_state.dart';
 import 'package:flex_sense/presentation/globals/global_states/global/reload_param.dart';
+import 'package:flex_sense/plugin/device_core/models/imu/imu.dart';
+import 'package:flex_sense/plugin/device_core/models/magnetic.dart';
 
 class GlobalBloc extends BaseCubit<GlobalState> {
   GlobalBloc() : super(GlobalState());
@@ -45,6 +48,9 @@ class GlobalBloc extends BaseCubit<GlobalState> {
         case EventEnum.onPressureNotified:
           _savePressure(task);
           break;
+        case EventEnum.onDeviceDisconnected:
+          _onDeviceDisconnected(task);
+          break;
         default:
           break;
       }
@@ -52,23 +58,37 @@ class GlobalBloc extends BaseCubit<GlobalState> {
   }
 
   void _saveImu(DeviceEventTask task) {
-    final newImuList = task.toImuList();
+    final newImuList = task.toImuListSave(DateTime.now());
     final newImuEntities = newImuList.map((e) => e.toImuEntityData()).toList();
 
     serviceLocator.get<ImuRepo>().insertImuDataList(newImuEntities);
   }
 
   void _saveMagnetic(DeviceEventTask task) {
-    final newMagneticList = task.toMagneticList();
+    final newMagneticList = task.toMagneticListSave(DateTime.now());
 
     final newMagneticEntities = newMagneticList.map((e) => e.toMagneticEntityData()).toList();
     serviceLocator.get<MagneticRepo>().insertMagneticDataList(newMagneticEntities);
   }
 
   void _savePressure(DeviceEventTask task) {
-    final newPressureList = task.toPressureList();
-    final newPressureEntities = newPressureList.map((e) => e.toPressureEntityData()).toList();
-    serviceLocator.get<PressureRepo>().insertPressureDataList(newPressureEntities);
+    final newPressure = task.toPressure();
+
+    final newPressureEntity = newPressure.toPressureEntityData();
+    serviceLocator.get<PressureRepo>().insertPressureData(newPressureEntity);
+  }
+
+  void _onDeviceDisconnected(DeviceEventTask task) {
+    Magnetic.resetTime();
+    Imu.resetTime();
+
+    final device = task.toConnectedDevice();
+
+    serviceLocator.get<GlobalBloc>().notifyGlobalChanges(ReloadParam(
+          reloadState: ReloadState.onDeviceDisconnected,
+          data: device,
+          forceReload: true,
+        ));
   }
 
   void saveUserId(String userId) {

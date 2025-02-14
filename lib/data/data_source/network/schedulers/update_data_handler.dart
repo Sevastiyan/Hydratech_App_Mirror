@@ -24,31 +24,26 @@ class UpdateDataHandler {
 
   Future<void> syncImuData() async {
     try {
-      print('tuyen 1');
       final lastDataTime = await serviceLocator.get<SharedPref>().getSyncedImuTime();
 
       // First time sync data
       if (lastDataTime == null) {
-        print('tuyen 2');
         await serviceLocator.get<SharedPref>().setLastSyncedImuTime(DateTime.now());
         return;
       }
 
       // Check if now is after last time 30s
       if (DateTime.now().difference(lastDataTime) >= _syncDuration) {
-        print('tuyen 3');
         final data = await serviceLocator.get<ImuRepo>().get(fromTime: lastDataTime).get();
-        print('data: $data');
         if (data.isEmpty) return;
 
         final imuCsvFile = await CsvUtils.convertImuToCsv(data);
         await serviceLocator.get<UploadData>().call(imuCsvFile);
+        print('Uploaded imu data');
 
         final lastSyncedDataTime = data.last.time;
         await serviceLocator.get<SharedPref>().setLastSyncedImuTime(lastSyncedDataTime);
       }
-
-      print('tuyen 4');
     } catch (e) {
       print('imu: $e');
     }
@@ -71,6 +66,7 @@ class UpdateDataHandler {
 
         final magneticCsvFile = await CsvUtils.convertMagneticToCsv(data);
         await serviceLocator.get<UploadData>().call(magneticCsvFile);
+        print('Uploaded magnetic data');
 
         final lastSyncedDataTime = data.last.time;
         await serviceLocator.get<SharedPref>().setLastSyncedMagneticTime(lastSyncedDataTime);
@@ -97,6 +93,7 @@ class UpdateDataHandler {
 
         final pressureCsvFile = await CsvUtils.convertPressureToCsv(data);
         await serviceLocator.get<UploadData>().call(pressureCsvFile);
+        print('Uploaded pressure data');
 
         final lastSyncedDataTime = data.last.time;
         await serviceLocator.get<SharedPref>().setLastSyncedPressureTime(lastSyncedDataTime);

@@ -27,7 +27,7 @@ class DeviceDetailState {
   List<Gyros> gyrosList;
   List<RollPitchYaw> rollPitchYawList;
   List<Magnetic> magneticList;
-  List<Pressure> pressureList;
+  List<double> pressureVoltagesList;
   DeviceDetailGettingLocalData gettingLocalData;
 
   DeviceDetailState({
@@ -40,7 +40,7 @@ class DeviceDetailState {
     required this.gyrosList,
     required this.rollPitchYawList,
     required this.magneticList,
-    required this.pressureList,
+    required this.pressureVoltagesList,
     this.gettingLocalData = DeviceDetailGettingLocalData.none,
   });
 
@@ -54,7 +54,7 @@ class DeviceDetailState {
     List<Gyros>? gyrosList,
     List<RollPitchYaw>? rollPitchYawList,
     List<Magnetic>? magneticList,
-    List<Pressure>? pressureList,
+    List<double>? pressureVoltagesList,
     DeviceDetailGettingLocalData? gettingLocalData,
   }) {
     return DeviceDetailState(
@@ -67,7 +67,7 @@ class DeviceDetailState {
       gyrosList: gyrosList ?? this.gyrosList,
       rollPitchYawList: rollPitchYawList ?? this.rollPitchYawList,
       magneticList: magneticList ?? this.magneticList,
-      pressureList: pressureList ?? this.pressureList,
+      pressureVoltagesList: pressureVoltagesList ?? this.pressureVoltagesList,
       gettingLocalData: gettingLocalData ?? this.gettingLocalData,
     );
   }

@@ -48,27 +48,27 @@ class DeviceEventTask {
     return TimeStamp.fromMap(data);
   }
 
-  List<Imu> toImuList() {
-    return Imu.fromMapToImuList(data);
+  List<Imu> toImuListView(DateTime time) {
+    return Imu.fromMapToImuListView(data, time);
   }
 
-  List<Accel> toAccList() {
-    return Accel.fromMapToAccList(data);
+    List<Imu> toImuListSave(DateTime time) {
+    return Imu.fromMapToImuListSave(data, time);
   }
 
-  List<Gyros> toGyrosList() {
-    return Gyros.fromMapToGyrosList(data);
+  List<Magnetic> toMagneticListView(DateTime time) {
+    return Magnetic.fromMapToMagneticListView(data, time);
   }
 
-  List<Magnetic> toMagneticList() {
-    return Magnetic.fromMapToMagneticList(data);
+  List<Magnetic> toMagneticListSave(DateTime time) {
+    return Magnetic.fromMapToMagneticListSave(data, time);
   }
 
   List<RollPitchYaw> toRollPitchYawList() {
     return RollPitchYaw.fromMapToRollPitchYawList(data);
   }
 
-  List<Pressure> toPressureList() {
-    return Pressure.fromMapToPressureList(data);
+  Pressure toPressure() {
+    return Pressure.fromRawValue(data);
   }
 }

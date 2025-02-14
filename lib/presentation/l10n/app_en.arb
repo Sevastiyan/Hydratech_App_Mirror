@@ -39,6 +39,7 @@
   "imuSensor": "IMU sensor",
   "magSensor": "Mag sensor",
   "batteryMonitor": "Battery monitor",
+  "pressureSensor": "Pressure sensor",
   "timestamp": "Timestamp",
   "batteryInfo": "Battery Info",
   "isCharging": "Is charging",
@@ -55,5 +56,6 @@
   "viewStoredRollPitchYaw": "View stored Roll Pitch Yaw",
   "viewStoredMagnetic": "View stored Magnetic",
   "viewStoredPressure": "View stored Pressure",
+  "disconnect": "Disconnect",
   "pair": "Pair"
 }

@@ -4,8 +4,8 @@ class DateTimeUtils {}
 
 extension DateTimeUtilsExtension on DateTime {
   String get toFileFormattedDate {
-    final DateFormat formatter = DateFormat('MM-dd-yyyy-HH-mm-ss');
-    return formatter.format(this);
+    final DateFormat formatter = DateFormat('yyyy-MM-ddTHH:mm:ss');
+    return formatter.format(this).replaceAll(':', '_');
   }
 
   bool isExpiredToken() {

@@ -1214,6 +1214,12 @@ class $ErrorCodeEntityTable extends ErrorCodeEntity
   late final GeneratedColumn<int> batteryMonitor = GeneratedColumn<int>(
       'battery_monitor', aliasedName, false,
       type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _pressureSensorMeta =
+      const VerificationMeta('pressureSensor');
+  @override
+  late final GeneratedColumn<int> pressureSensor = GeneratedColumn<int>(
+      'pressure_sensor', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
   static const VerificationMeta _deviceAddressMeta =
       const VerificationMeta('deviceAddress');
   @override
@@ -1221,8 +1227,14 @@ class $ErrorCodeEntityTable extends ErrorCodeEntity
       'device_address', aliasedName, false,
       type: DriftSqlType.string, requiredDuringInsert: true);
   @override
-  List<GeneratedColumn> get $columns =>
-      [time, imuSensor, magSensor, batteryMonitor, deviceAddress];
+  List<GeneratedColumn> get $columns => [
+        time,
+        imuSensor,
+        magSensor,
+        batteryMonitor,
+        pressureSensor,
+        deviceAddress
+      ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -1260,6 +1272,14 @@ class $ErrorCodeEntityTable extends ErrorCodeEntity
     } else if (isInserting) {
       context.missing(_batteryMonitorMeta);
     }
+    if (data.containsKey('pressure_sensor')) {
+      context.handle(
+          _pressureSensorMeta,
+          pressureSensor.isAcceptableOrUnknown(
+              data['pressure_sensor']!, _pressureSensorMeta));
+    } else if (isInserting) {
+      context.missing(_pressureSensorMeta);
+    }
     if (data.containsKey('device_address')) {
       context.handle(
           _deviceAddressMeta,
@@ -1285,6 +1305,8 @@ class $ErrorCodeEntityTable extends ErrorCodeEntity
           .read(DriftSqlType.int, data['${effectivePrefix}mag_sensor'])!,
       batteryMonitor: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}battery_monitor'])!,
+      pressureSensor: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}pressure_sensor'])!,
       deviceAddress: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}device_address'])!,
     );
@@ -1302,12 +1324,14 @@ class ErrorCodeEntityData extends DataClass
   final int imuSensor;
   final int magSensor;
   final int batteryMonitor;
+  final int pressureSensor;
   final String deviceAddress;
   const ErrorCodeEntityData(
       {required this.time,
       required this.imuSensor,
       required this.magSensor,
       required this.batteryMonitor,
+      required this.pressureSensor,
       required this.deviceAddress});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1316,6 +1340,7 @@ class ErrorCodeEntityData extends DataClass
     map['imu_sensor'] = Variable<int>(imuSensor);
     map['mag_sensor'] = Variable<int>(magSensor);
     map['battery_monitor'] = Variable<int>(batteryMonitor);
+    map['pressure_sensor'] = Variable<int>(pressureSensor);
     map['device_address'] = Variable<String>(deviceAddress);
     return map;
   }
@@ -1326,6 +1351,7 @@ class ErrorCodeEntityData extends DataClass
       imuSensor: Value(imuSensor),
       magSensor: Value(magSensor),
       batteryMonitor: Value(batteryMonitor),
+      pressureSensor: Value(pressureSensor),
       deviceAddress: Value(deviceAddress),
     );
   }
@@ -1338,6 +1364,7 @@ class ErrorCodeEntityData extends DataClass
       imuSensor: serializer.fromJson<int>(json['imuSensor']),
       magSensor: serializer.fromJson<int>(json['magSensor']),
       batteryMonitor: serializer.fromJson<int>(json['batteryMonitor']),
+      pressureSensor: serializer.fromJson<int>(json['pressureSensor']),
       deviceAddress: serializer.fromJson<String>(json['deviceAddress']),
     );
   }
@@ -1349,6 +1376,7 @@ class ErrorCodeEntityData extends DataClass
       'imuSensor': serializer.toJson<int>(imuSensor),
       'magSensor': serializer.toJson<int>(magSensor),
       'batteryMonitor': serializer.toJson<int>(batteryMonitor),
+      'pressureSensor': serializer.toJson<int>(pressureSensor),
       'deviceAddress': serializer.toJson<String>(deviceAddress),
     };
   }
@@ -1358,12 +1386,14 @@ class ErrorCodeEntityData extends DataClass
           int? imuSensor,
           int? magSensor,
           int? batteryMonitor,
+          int? pressureSensor,
           String? deviceAddress}) =>
       ErrorCodeEntityData(
         time: time ?? this.time,
         imuSensor: imuSensor ?? this.imuSensor,
         magSensor: magSensor ?? this.magSensor,
         batteryMonitor: batteryMonitor ?? this.batteryMonitor,
+        pressureSensor: pressureSensor ?? this.pressureSensor,
         deviceAddress: deviceAddress ?? this.deviceAddress,
       );
   ErrorCodeEntityData copyWithCompanion(ErrorCodeEntityCompanion data) {
@@ -1374,6 +1404,9 @@ class ErrorCodeEntityData extends DataClass
       batteryMonitor: data.batteryMonitor.present
           ? data.batteryMonitor.value
           : this.batteryMonitor,
+      pressureSensor: data.pressureSensor.present
+          ? data.pressureSensor.value
+          : this.pressureSensor,
       deviceAddress: data.deviceAddress.present
           ? data.deviceAddress.value
           : this.deviceAddress,
@@ -1387,14 +1420,15 @@ class ErrorCodeEntityData extends DataClass
           ..write('imuSensor: $imuSensor, ')
           ..write('magSensor: $magSensor, ')
           ..write('batteryMonitor: $batteryMonitor, ')
+          ..write('pressureSensor: $pressureSensor, ')
           ..write('deviceAddress: $deviceAddress')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(time, imuSensor, magSensor, batteryMonitor, deviceAddress);
+  int get hashCode => Object.hash(time, imuSensor, magSensor, batteryMonitor,
+      pressureSensor, deviceAddress);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1403,6 +1437,7 @@ class ErrorCodeEntityData extends DataClass
           other.imuSensor == this.imuSensor &&
           other.magSensor == this.magSensor &&
           other.batteryMonitor == this.batteryMonitor &&
+          other.pressureSensor == this.pressureSensor &&
           other.deviceAddress == this.deviceAddress);
 }
 
@@ -1411,6 +1446,7 @@ class ErrorCodeEntityCompanion extends UpdateCompanion<ErrorCodeEntityData> {
   final Value<int> imuSensor;
   final Value<int> magSensor;
   final Value<int> batteryMonitor;
+  final Value<int> pressureSensor;
   final Value<String> deviceAddress;
   final Value<int> rowid;
   const ErrorCodeEntityCompanion({
@@ -1418,6 +1454,7 @@ class ErrorCodeEntityCompanion extends UpdateCompanion<ErrorCodeEntityData> {
     this.imuSensor = const Value.absent(),
     this.magSensor = const Value.absent(),
     this.batteryMonitor = const Value.absent(),
+    this.pressureSensor = const Value.absent(),
     this.deviceAddress = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -1426,18 +1463,21 @@ class ErrorCodeEntityCompanion extends UpdateCompanion<ErrorCodeEntityData> {
     required int imuSensor,
     required int magSensor,
     required int batteryMonitor,
+    required int pressureSensor,
     required String deviceAddress,
     this.rowid = const Value.absent(),
   })  : time = Value(time),
         imuSensor = Value(imuSensor),
         magSensor = Value(magSensor),
         batteryMonitor = Value(batteryMonitor),
+        pressureSensor = Value(pressureSensor),
         deviceAddress = Value(deviceAddress);
   static Insertable<ErrorCodeEntityData> custom({
     Expression<DateTime>? time,
     Expression<int>? imuSensor,
     Expression<int>? magSensor,
     Expression<int>? batteryMonitor,
+    Expression<int>? pressureSensor,
     Expression<String>? deviceAddress,
     Expression<int>? rowid,
   }) {
@@ -1446,6 +1486,7 @@ class ErrorCodeEntityCompanion extends UpdateCompanion<ErrorCodeEntityData> {
       if (imuSensor != null) 'imu_sensor': imuSensor,
       if (magSensor != null) 'mag_sensor': magSensor,
       if (batteryMonitor != null) 'battery_monitor': batteryMonitor,
+      if (pressureSensor != null) 'pressure_sensor': pressureSensor,
       if (deviceAddress != null) 'device_address': deviceAddress,
       if (rowid != null) 'rowid': rowid,
     });
@@ -1456,6 +1497,7 @@ class ErrorCodeEntityCompanion extends UpdateCompanion<ErrorCodeEntityData> {
       Value<int>? imuSensor,
       Value<int>? magSensor,
       Value<int>? batteryMonitor,
+      Value<int>? pressureSensor,
       Value<String>? deviceAddress,
       Value<int>? rowid}) {
     return ErrorCodeEntityCompanion(
@@ -1463,6 +1505,7 @@ class ErrorCodeEntityCompanion extends UpdateCompanion<ErrorCodeEntityData> {
       imuSensor: imuSensor ?? this.imuSensor,
       magSensor: magSensor ?? this.magSensor,
       batteryMonitor: batteryMonitor ?? this.batteryMonitor,
+      pressureSensor: pressureSensor ?? this.pressureSensor,
       deviceAddress: deviceAddress ?? this.deviceAddress,
       rowid: rowid ?? this.rowid,
     );
@@ -1483,6 +1526,9 @@ class ErrorCodeEntityCompanion extends UpdateCompanion<ErrorCodeEntityData> {
     if (batteryMonitor.present) {
       map['battery_monitor'] = Variable<int>(batteryMonitor.value);
     }
+    if (pressureSensor.present) {
+      map['pressure_sensor'] = Variable<int>(pressureSensor.value);
+    }
     if (deviceAddress.present) {
       map['device_address'] = Variable<String>(deviceAddress.value);
     }
@@ -1499,6 +1545,7 @@ class ErrorCodeEntityCompanion extends UpdateCompanion<ErrorCodeEntityData> {
           ..write('imuSensor: $imuSensor, ')
           ..write('magSensor: $magSensor, ')
           ..write('batteryMonitor: $batteryMonitor, ')
+          ..write('pressureSensor: $pressureSensor, ')
           ..write('deviceAddress: $deviceAddress, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -2060,25 +2107,20 @@ class $PressureEntityTable extends PressureEntity
   late final GeneratedColumn<DateTime> time = GeneratedColumn<DateTime>(
       'time', aliasedName, false,
       type: DriftSqlType.dateTime, requiredDuringInsert: true);
-  static const VerificationMeta _indexMeta = const VerificationMeta('index');
-  @override
-  late final GeneratedColumn<int> index = GeneratedColumn<int>(
-      'index', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
-  static const VerificationMeta _voltageMeta =
-      const VerificationMeta('voltage');
-  @override
-  late final GeneratedColumn<double> voltage = GeneratedColumn<double>(
-      'voltage', aliasedName, false,
-      type: DriftSqlType.double, requiredDuringInsert: true);
   static const VerificationMeta _deviceAddressMeta =
       const VerificationMeta('deviceAddress');
   @override
   late final GeneratedColumn<String> deviceAddress = GeneratedColumn<String>(
       'device_address', aliasedName, false,
       type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _voltagesMeta =
+      const VerificationMeta('voltages');
   @override
-  List<GeneratedColumn> get $columns => [time, index, voltage, deviceAddress];
+  late final GeneratedColumn<String> voltages = GeneratedColumn<String>(
+      'voltages', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [time, deviceAddress, voltages];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -2095,18 +2137,6 @@ class $PressureEntityTable extends PressureEntity
     } else if (isInserting) {
       context.missing(_timeMeta);
     }
-    if (data.containsKey('index')) {
-      context.handle(
-          _indexMeta, index.isAcceptableOrUnknown(data['index']!, _indexMeta));
-    } else if (isInserting) {
-      context.missing(_indexMeta);
-    }
-    if (data.containsKey('voltage')) {
-      context.handle(_voltageMeta,
-          voltage.isAcceptableOrUnknown(data['voltage']!, _voltageMeta));
-    } else if (isInserting) {
-      context.missing(_voltageMeta);
-    }
     if (data.containsKey('device_address')) {
       context.handle(
           _deviceAddressMeta,
@@ -2114,6 +2144,12 @@ class $PressureEntityTable extends PressureEntity
               data['device_address']!, _deviceAddressMeta));
     } else if (isInserting) {
       context.missing(_deviceAddressMeta);
+    }
+    if (data.containsKey('voltages')) {
+      context.handle(_voltagesMeta,
+          voltages.isAcceptableOrUnknown(data['voltages']!, _voltagesMeta));
+    } else if (isInserting) {
+      context.missing(_voltagesMeta);
     }
     return context;
   }
@@ -2126,12 +2162,10 @@ class $PressureEntityTable extends PressureEntity
     return PressureEntityData(
       time: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}time'])!,
-      index: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}index'])!,
-      voltage: attachedDatabase.typeMapping
-          .read(DriftSqlType.double, data['${effectivePrefix}voltage'])!,
       deviceAddress: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}device_address'])!,
+      voltages: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}voltages'])!,
     );
   }
 
@@ -2144,30 +2178,26 @@ class $PressureEntityTable extends PressureEntity
 class PressureEntityData extends DataClass
     implements Insertable<PressureEntityData> {
   final DateTime time;
-  final int index;
-  final double voltage;
   final String deviceAddress;
+  final String voltages;
   const PressureEntityData(
       {required this.time,
-      required this.index,
-      required this.voltage,
-      required this.deviceAddress});
+      required this.deviceAddress,
+      required this.voltages});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['time'] = Variable<DateTime>(time);
-    map['index'] = Variable<int>(index);
-    map['voltage'] = Variable<double>(voltage);
     map['device_address'] = Variable<String>(deviceAddress);
+    map['voltages'] = Variable<String>(voltages);
     return map;
   }
 
   PressureEntityCompanion toCompanion(bool nullToAbsent) {
     return PressureEntityCompanion(
       time: Value(time),
-      index: Value(index),
-      voltage: Value(voltage),
       deviceAddress: Value(deviceAddress),
+      voltages: Value(voltages),
     );
   }
 
@@ -2176,9 +2206,8 @@ class PressureEntityData extends DataClass
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return PressureEntityData(
       time: serializer.fromJson<DateTime>(json['time']),
-      index: serializer.fromJson<int>(json['index']),
-      voltage: serializer.fromJson<double>(json['voltage']),
       deviceAddress: serializer.fromJson<String>(json['deviceAddress']),
+      voltages: serializer.fromJson<String>(json['voltages']),
     );
   }
   @override
@@ -2186,31 +2215,25 @@ class PressureEntityData extends DataClass
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'time': serializer.toJson<DateTime>(time),
-      'index': serializer.toJson<int>(index),
-      'voltage': serializer.toJson<double>(voltage),
       'deviceAddress': serializer.toJson<String>(deviceAddress),
+      'voltages': serializer.toJson<String>(voltages),
     };
   }
 
   PressureEntityData copyWith(
-          {DateTime? time,
-          int? index,
-          double? voltage,
-          String? deviceAddress}) =>
+          {DateTime? time, String? deviceAddress, String? voltages}) =>
       PressureEntityData(
         time: time ?? this.time,
-        index: index ?? this.index,
-        voltage: voltage ?? this.voltage,
         deviceAddress: deviceAddress ?? this.deviceAddress,
+        voltages: voltages ?? this.voltages,
       );
   PressureEntityData copyWithCompanion(PressureEntityCompanion data) {
     return PressureEntityData(
       time: data.time.present ? data.time.value : this.time,
-      index: data.index.present ? data.index.value : this.index,
-      voltage: data.voltage.present ? data.voltage.value : this.voltage,
       deviceAddress: data.deviceAddress.present
           ? data.deviceAddress.value
           : this.deviceAddress,
+      voltages: data.voltages.present ? data.voltages.value : this.voltages,
     );
   }
 
@@ -2218,75 +2241,65 @@ class PressureEntityData extends DataClass
   String toString() {
     return (StringBuffer('PressureEntityData(')
           ..write('time: $time, ')
-          ..write('index: $index, ')
-          ..write('voltage: $voltage, ')
-          ..write('deviceAddress: $deviceAddress')
+          ..write('deviceAddress: $deviceAddress, ')
+          ..write('voltages: $voltages')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(time, index, voltage, deviceAddress);
+  int get hashCode => Object.hash(time, deviceAddress, voltages);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is PressureEntityData &&
           other.time == this.time &&
-          other.index == this.index &&
-          other.voltage == this.voltage &&
-          other.deviceAddress == this.deviceAddress);
+          other.deviceAddress == this.deviceAddress &&
+          other.voltages == this.voltages);
 }
 
 class PressureEntityCompanion extends UpdateCompanion<PressureEntityData> {
   final Value<DateTime> time;
-  final Value<int> index;
-  final Value<double> voltage;
   final Value<String> deviceAddress;
+  final Value<String> voltages;
   final Value<int> rowid;
   const PressureEntityCompanion({
     this.time = const Value.absent(),
-    this.index = const Value.absent(),
-    this.voltage = const Value.absent(),
     this.deviceAddress = const Value.absent(),
+    this.voltages = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   PressureEntityCompanion.insert({
     required DateTime time,
-    required int index,
-    required double voltage,
     required String deviceAddress,
+    required String voltages,
     this.rowid = const Value.absent(),
   })  : time = Value(time),
-        index = Value(index),
-        voltage = Value(voltage),
-        deviceAddress = Value(deviceAddress);
+        deviceAddress = Value(deviceAddress),
+        voltages = Value(voltages);
   static Insertable<PressureEntityData> custom({
     Expression<DateTime>? time,
-    Expression<int>? index,
-    Expression<double>? voltage,
     Expression<String>? deviceAddress,
+    Expression<String>? voltages,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (time != null) 'time': time,
-      if (index != null) 'index': index,
-      if (voltage != null) 'voltage': voltage,
       if (deviceAddress != null) 'device_address': deviceAddress,
+      if (voltages != null) 'voltages': voltages,
       if (rowid != null) 'rowid': rowid,
     });
   }
 
   PressureEntityCompanion copyWith(
       {Value<DateTime>? time,
-      Value<int>? index,
-      Value<double>? voltage,
       Value<String>? deviceAddress,
+      Value<String>? voltages,
       Value<int>? rowid}) {
     return PressureEntityCompanion(
       time: time ?? this.time,
-      index: index ?? this.index,
-      voltage: voltage ?? this.voltage,
       deviceAddress: deviceAddress ?? this.deviceAddress,
+      voltages: voltages ?? this.voltages,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2297,14 +2310,11 @@ class PressureEntityCompanion extends UpdateCompanion<PressureEntityData> {
     if (time.present) {
       map['time'] = Variable<DateTime>(time.value);
     }
-    if (index.present) {
-      map['index'] = Variable<int>(index.value);
-    }
-    if (voltage.present) {
-      map['voltage'] = Variable<double>(voltage.value);
-    }
     if (deviceAddress.present) {
       map['device_address'] = Variable<String>(deviceAddress.value);
+    }
+    if (voltages.present) {
+      map['voltages'] = Variable<String>(voltages.value);
     }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
@@ -2316,9 +2326,8 @@ class PressureEntityCompanion extends UpdateCompanion<PressureEntityData> {
   String toString() {
     return (StringBuffer('PressureEntityCompanion(')
           ..write('time: $time, ')
-          ..write('index: $index, ')
-          ..write('voltage: $voltage, ')
           ..write('deviceAddress: $deviceAddress, ')
+          ..write('voltages: $voltages, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2980,6 +2989,7 @@ typedef $$ErrorCodeEntityTableCreateCompanionBuilder = ErrorCodeEntityCompanion
   required int imuSensor,
   required int magSensor,
   required int batteryMonitor,
+  required int pressureSensor,
   required String deviceAddress,
   Value<int> rowid,
 });
@@ -2989,6 +2999,7 @@ typedef $$ErrorCodeEntityTableUpdateCompanionBuilder = ErrorCodeEntityCompanion
   Value<int> imuSensor,
   Value<int> magSensor,
   Value<int> batteryMonitor,
+  Value<int> pressureSensor,
   Value<String> deviceAddress,
   Value<int> rowid,
 });
@@ -3013,6 +3024,10 @@ class $$ErrorCodeEntityTableFilterComposer
 
   ColumnFilters<int> get batteryMonitor => $composableBuilder(
       column: $table.batteryMonitor,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get pressureSensor => $composableBuilder(
+      column: $table.pressureSensor,
       builder: (column) => ColumnFilters(column));
 
   ColumnFilters<String> get deviceAddress => $composableBuilder(
@@ -3041,6 +3056,10 @@ class $$ErrorCodeEntityTableOrderingComposer
       column: $table.batteryMonitor,
       builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<int> get pressureSensor => $composableBuilder(
+      column: $table.pressureSensor,
+      builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<String> get deviceAddress => $composableBuilder(
       column: $table.deviceAddress,
       builder: (column) => ColumnOrderings(column));
@@ -3066,6 +3085,9 @@ class $$ErrorCodeEntityTableAnnotationComposer
 
   GeneratedColumn<int> get batteryMonitor => $composableBuilder(
       column: $table.batteryMonitor, builder: (column) => column);
+
+  GeneratedColumn<int> get pressureSensor => $composableBuilder(
+      column: $table.pressureSensor, builder: (column) => column);
 
   GeneratedColumn<String> get deviceAddress => $composableBuilder(
       column: $table.deviceAddress, builder: (column) => column);
@@ -3102,6 +3124,7 @@ class $$ErrorCodeEntityTableTableManager extends RootTableManager<
             Value<int> imuSensor = const Value.absent(),
             Value<int> magSensor = const Value.absent(),
             Value<int> batteryMonitor = const Value.absent(),
+            Value<int> pressureSensor = const Value.absent(),
             Value<String> deviceAddress = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
@@ -3110,6 +3133,7 @@ class $$ErrorCodeEntityTableTableManager extends RootTableManager<
             imuSensor: imuSensor,
             magSensor: magSensor,
             batteryMonitor: batteryMonitor,
+            pressureSensor: pressureSensor,
             deviceAddress: deviceAddress,
             rowid: rowid,
           ),
@@ -3118,6 +3142,7 @@ class $$ErrorCodeEntityTableTableManager extends RootTableManager<
             required int imuSensor,
             required int magSensor,
             required int batteryMonitor,
+            required int pressureSensor,
             required String deviceAddress,
             Value<int> rowid = const Value.absent(),
           }) =>
@@ -3126,6 +3151,7 @@ class $$ErrorCodeEntityTableTableManager extends RootTableManager<
             imuSensor: imuSensor,
             magSensor: magSensor,
             batteryMonitor: batteryMonitor,
+            pressureSensor: pressureSensor,
             deviceAddress: deviceAddress,
             rowid: rowid,
           ),
@@ -3474,17 +3500,15 @@ typedef $$TimestampEntityTableProcessedTableManager = ProcessedTableManager<
 typedef $$PressureEntityTableCreateCompanionBuilder = PressureEntityCompanion
     Function({
   required DateTime time,
-  required int index,
-  required double voltage,
   required String deviceAddress,
+  required String voltages,
   Value<int> rowid,
 });
 typedef $$PressureEntityTableUpdateCompanionBuilder = PressureEntityCompanion
     Function({
   Value<DateTime> time,
-  Value<int> index,
-  Value<double> voltage,
   Value<String> deviceAddress,
+  Value<String> voltages,
   Value<int> rowid,
 });
 
@@ -3500,14 +3524,11 @@ class $$PressureEntityTableFilterComposer
   ColumnFilters<DateTime> get time => $composableBuilder(
       column: $table.time, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get index => $composableBuilder(
-      column: $table.index, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<double> get voltage => $composableBuilder(
-      column: $table.voltage, builder: (column) => ColumnFilters(column));
-
   ColumnFilters<String> get deviceAddress => $composableBuilder(
       column: $table.deviceAddress, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get voltages => $composableBuilder(
+      column: $table.voltages, builder: (column) => ColumnFilters(column));
 }
 
 class $$PressureEntityTableOrderingComposer
@@ -3522,15 +3543,12 @@ class $$PressureEntityTableOrderingComposer
   ColumnOrderings<DateTime> get time => $composableBuilder(
       column: $table.time, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get index => $composableBuilder(
-      column: $table.index, builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<double> get voltage => $composableBuilder(
-      column: $table.voltage, builder: (column) => ColumnOrderings(column));
-
   ColumnOrderings<String> get deviceAddress => $composableBuilder(
       column: $table.deviceAddress,
       builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get voltages => $composableBuilder(
+      column: $table.voltages, builder: (column) => ColumnOrderings(column));
 }
 
 class $$PressureEntityTableAnnotationComposer
@@ -3545,14 +3563,11 @@ class $$PressureEntityTableAnnotationComposer
   GeneratedColumn<DateTime> get time =>
       $composableBuilder(column: $table.time, builder: (column) => column);
 
-  GeneratedColumn<int> get index =>
-      $composableBuilder(column: $table.index, builder: (column) => column);
-
-  GeneratedColumn<double> get voltage =>
-      $composableBuilder(column: $table.voltage, builder: (column) => column);
-
   GeneratedColumn<String> get deviceAddress => $composableBuilder(
       column: $table.deviceAddress, builder: (column) => column);
+
+  GeneratedColumn<String> get voltages =>
+      $composableBuilder(column: $table.voltages, builder: (column) => column);
 }
 
 class $$PressureEntityTableTableManager extends RootTableManager<
@@ -3583,30 +3598,26 @@ class $$PressureEntityTableTableManager extends RootTableManager<
               $$PressureEntityTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback: ({
             Value<DateTime> time = const Value.absent(),
-            Value<int> index = const Value.absent(),
-            Value<double> voltage = const Value.absent(),
             Value<String> deviceAddress = const Value.absent(),
+            Value<String> voltages = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               PressureEntityCompanion(
             time: time,
-            index: index,
-            voltage: voltage,
             deviceAddress: deviceAddress,
+            voltages: voltages,
             rowid: rowid,
           ),
           createCompanionCallback: ({
             required DateTime time,
-            required int index,
-            required double voltage,
             required String deviceAddress,
+            required String voltages,
             Value<int> rowid = const Value.absent(),
           }) =>
               PressureEntityCompanion.insert(
             time: time,
-            index: index,
-            voltage: voltage,
             deviceAddress: deviceAddress,
+            voltages: voltages,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0

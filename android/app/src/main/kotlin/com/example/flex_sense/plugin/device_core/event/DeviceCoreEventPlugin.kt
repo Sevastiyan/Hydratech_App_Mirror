@@ -104,6 +104,7 @@ class DeviceCoreEventPlugin : FlutterPlugin,
             "imuSensor" to errorCode.imuSensor,
             "magSensor" to errorCode.magSensor,
             "batteryMonitor" to errorCode.batteryMonitor,
+            "pressureSensor" to errorCode.pressureSensor,
         )
 
         eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_ERROR_CODE_RSP.value, map))

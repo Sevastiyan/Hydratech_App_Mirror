@@ -1,9 +1,9 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:flex_sense/application/constants/ble_constant.dart';
 import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
 
 class Magnetic {
-  String address;
-  DateTime time;
+  final String address;
+  final DateTime time;
   final int x;
   final int y;
   final int z;
@@ -16,20 +16,46 @@ class Magnetic {
     required this.z,
   });
 
-  static List<Magnetic> fromMapToMagneticList(dynamic map) {
-    final List<Magnetic> magneticList = [];
+  static DateTime? _timeView;
+  static DateTime? _timeSave;
+
+  static List<Magnetic> _generateMagneticList(dynamic map, DateTime initialTime, bool isView) {
+    List<Magnetic> magneticList = [];
+    DateTime? lastTime = isView ? _timeView : _timeSave;
+
     for (var i = 0; i < map['x'].length; i++) {
-      final magnetic = Magnetic(
+      lastTime = (lastTime ?? initialTime).add(const Duration(milliseconds: BleConstant.magneticSampleCycle));
+      lastTime = DateTime(lastTime.year, lastTime.month, lastTime.day, lastTime.hour, lastTime.minute, lastTime.second, lastTime.millisecond);
+
+      magneticList.add(Magnetic(
         address: map['address'],
-        time: DateTime.now(),
+        time: lastTime,
         x: map['x'][i],
         y: map['y'][i],
         z: map['z'][i],
-      );
-      magneticList.add(magnetic);
+      ));
+    }
+
+    if (isView) {
+      _timeView = lastTime;
+    } else {
+      _timeSave = lastTime;
     }
 
     return magneticList;
+  }
+
+  static List<Magnetic> fromMapToMagneticListView(dynamic map, DateTime time) {
+    return _generateMagneticList(map, time, true);
+  }
+
+  static List<Magnetic> fromMapToMagneticListSave(dynamic map, DateTime time) {
+    return _generateMagneticList(map, time, false);
+  }
+
+  static void resetTime() {
+    _timeSave = null;
+    _timeView = null;
   }
 
   MagneticEntityData toMagneticEntityData() {
