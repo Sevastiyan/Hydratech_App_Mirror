@@ -11,6 +11,8 @@ import 'package:flex_sense/plugin/device_core/enum/event_enum.dart';
 import 'package:flex_sense/presentation/base_bloc/base_cubit.dart';
 import 'package:flex_sense/presentation/globals/global_states/global/global_state.dart';
 import 'package:flex_sense/presentation/globals/global_states/global/reload_param.dart';
+import 'package:flex_sense/plugin/device_core/models/imu/imu.dart';
+import 'package:flex_sense/plugin/device_core/models/magnetic.dart';
 
 class GlobalBloc extends BaseCubit<GlobalState> {
   GlobalBloc() : super(GlobalState());
@@ -130,6 +132,9 @@ class GlobalBloc extends BaseCubit<GlobalState> {
     _receivingImuTime = null;
     _receivingMagneticTime = null;
     _receivingPressureTime = null;
+
+    Magnetic.resetTime();
+    Imu.resetTime();
 
     final device = task.toConnectedDevice();
 
