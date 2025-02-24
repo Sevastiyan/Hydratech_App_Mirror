@@ -58,7 +58,7 @@ class BleConnection(
             if (status == BluetoothGatt.GATT_SUCCESS) {
                 discoverService(gatt)
                 setCharsNotification(gatt)
-//                gatt.requestMtu(BleConstant.REQUEST_MTU_SIZE)
+                gatt.requestMtu(BleConstant.REQUEST_MTU_SIZE)
             } else {
                 closeGattConnection()
             }
