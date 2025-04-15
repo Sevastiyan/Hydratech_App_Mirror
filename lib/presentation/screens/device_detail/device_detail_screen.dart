@@ -192,69 +192,87 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
   }
 
   Widget _buildMethod() {
+    final isCharger = _device.name?.contains('FEET-CHARGER') ?? false;
+
+    List<Widget> chargerButtons = [
+      FilledButtonApp(
+        label: AppStrings.getBatteryInfo,
+        onPressed: () => _bloc.getBatteryInfo(),
+      ),
+      const SizedBox(height: 16),
+      FilledButtonApp(
+        label: AppStrings.disconnect,
+        onPressed: _onPressDisconnect,
+      ),
+    ];
+
+    List<Widget> sensorButtons = [
+      FilledButtonApp(
+        label: AppStrings.getDeviceInfo,
+        onPressed: () => _bloc.getDeviceInfo(),
+      ),
+      const SizedBox(height: 16),
+      FilledButtonApp(
+        label: AppStrings.getTimeStamp,
+        onPressed: () => _bloc.getTimeStamp(),
+      ),
+      const SizedBox(height: 16),
+      FilledButtonApp(
+        label: AppStrings.setTimeStamp,
+        onPressed: () => _bloc.setTimeStamp(DateTime.now()),
+      ),
+      const SizedBox(height: 16),
+      FilledButtonApp(
+        label: AppStrings.getErrorCode,
+        onPressed: () => _bloc.getErrorCode(),
+      ),
+      const SizedBox(height: 16),
+      FilledButtonApp(
+        label: AppStrings.getBatteryInfo,
+        onPressed: () => _bloc.getBatteryInfo(),
+      ),
+      const SizedBox(height: 16),
+      FilledButtonApp(
+        label: AppStrings.liveAccelData,
+        onPressed: _onPressLiveAccelData,
+      ),
+      const SizedBox(height: 16),
+      FilledButtonApp(
+        label: AppStrings.liveGyrosData,
+        onPressed: _onPressLiveGyrosData,
+      ),
+      const SizedBox(height: 16),
+      FilledButtonApp(
+        label: AppStrings.liveRawPitchYawData,
+        onPressed: _onPressLiveRollPitchYawData,
+      ),
+      const SizedBox(height: 16),
+      FilledButtonApp(
+        label: AppStrings.liveMagneticData,
+        onPressed: _onPressLiveMagneticData,
+      ),
+      const SizedBox(height: 16),
+      FilledButtonApp(
+        label: AppStrings.livePressureData,
+        onPressed: _onPressLivePressureData,
+      ),
+      const SizedBox(height: 16),
+      _buildViewStoredImu(),
+      const SizedBox(height: 16),
+      _buildViewStoredMagnetic(),
+      const SizedBox(height: 16),
+      _buildViewStoredPressure(),
+      const SizedBox(height: 16),
+      FilledButtonApp(
+        label: AppStrings.disconnect,
+        onPressed: _onPressDisconnect,
+      ),
+    ];
+
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          FilledButtonApp(
-            label: AppStrings.getDeviceInfo,
-            onPressed: () => _bloc.getDeviceInfo(),
-          ),
-          const SizedBox(height: 16),
-          FilledButtonApp(
-            label: AppStrings.getTimeStamp,
-            onPressed: () => _bloc.getTimeStamp(),
-          ),
-          const SizedBox(height: 16),
-          FilledButtonApp(
-            label: AppStrings.setTimeStamp,
-            onPressed: () => _bloc.setTimeStamp(DateTime.now()),
-          ),
-          const SizedBox(height: 16),
-          FilledButtonApp(
-            label: AppStrings.getErrorCode,
-            onPressed: () => _bloc.getErrorCode(),
-          ),
-          const SizedBox(height: 16),
-          FilledButtonApp(
-            label: AppStrings.getBatteryInfo,
-            onPressed: () => _bloc.getBatteryInfo(),
-          ),
-          const SizedBox(height: 16),
-          FilledButtonApp(
-            label: AppStrings.liveAccelData,
-            onPressed: _onPressLiveAccelData,
-          ),
-          const SizedBox(height: 16),
-          FilledButtonApp(
-            label: AppStrings.liveGyrosData,
-            onPressed: _onPressLiveGyrosData,
-          ),
-          const SizedBox(height: 16),
-          FilledButtonApp(
-            label: AppStrings.liveRawPitchYawData,
-            onPressed: _onPressLiveRollPitchYawData,
-          ),
-          const SizedBox(height: 16),
-          FilledButtonApp(
-            label: AppStrings.liveMagneticData,
-            onPressed: _onPressLiveMagneticData,
-          ),
-          FilledButtonApp(
-            label: AppStrings.livePressureData,
-            onPressed: _onPressLivePressureData,
-          ),
-          const SizedBox(height: 16),
-          _buildViewStoredImu(),
-          const SizedBox(height: 16),
-          _buildViewStoredMagnetic(),
-          const SizedBox(height: 16),
-          _buildViewStoredPressure(),
-          FilledButtonApp(
-            label: AppStrings.disconnect,
-            onPressed: _onPressDisconnect,
-          ),
-        ],
+        children: isCharger ? chargerButtons : sensorButtons,
       ),
     );
   }
