@@ -104,7 +104,8 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
           message: '${AppStrings.imuSensor}: ${state.errorCode?.imuSensor ?? '-'}\n ' +
               '${AppStrings.magSensor}: ${state.errorCode?.magSensor ?? '-'}\n ' +
               '${AppStrings.batteryMonitor}: ${state.errorCode?.batteryMonitor ?? '-'}\n ' + 
-              '${AppStrings.pressureSensor}: ${state.errorCode?.pressureSensor ?? '-'}\n ',
+              '${AppStrings.pressureSensor}: ${state.errorCode?.pressureSensor ?? '-'}\n ' +
+              '${AppStrings.wrongSide}: ${state.errorCode?.wrongSide ?? '-'}\n ',
           positiveButtonText: AppStrings.ok,
           onPressPositiveButton: () {
             AppNavigation.pop(context);
