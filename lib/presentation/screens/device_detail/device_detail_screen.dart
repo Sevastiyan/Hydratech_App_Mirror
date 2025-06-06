@@ -116,23 +116,25 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
   }
 
   void _onBatteryInfoUpdated(BuildContext context, DeviceDetailState state) {
-    AppNavigation.popUntil(context, AppRoutes.deviceDetail);
-    showDialog(
-      context: context,
-      builder: (dialogContext) {
-        return CustomDialog(
-          imageHeight: SizeApp.s52,
-          title: AppStrings.batteryInfo,
-          message: '${AppStrings.isCharging}: ${state.batteryInfo?.isCharging ?? '-'}\n ' +
-              '${AppStrings.batteryLevel}: ${state.batteryInfo?.level ?? '-'}\n ' +
-              '${AppStrings.voltage}: ${state.batteryInfo?.voltage ?? '-'}\n ',
-          positiveButtonText: AppStrings.ok,
-          onPressPositiveButton: () {
-            AppNavigation.pop(context);
-          },
-        );
-      },
-    );
+    if (state.showBatteryInfoPopup) {
+      AppNavigation.popUntil(context, AppRoutes.deviceDetail);
+      showDialog(
+        context: context,
+        builder: (dialogContext) {
+          return CustomDialog(
+            imageHeight: SizeApp.s52,
+            title: AppStrings.batteryInfo,
+            message: '${AppStrings.isCharging}: ${state.batteryInfo?.isCharging ?? '-'}\n ' +
+                '${AppStrings.batteryLevel}: ${state.batteryInfo?.level ?? '-'}\n ' +
+                '${AppStrings.voltage}: ${state.batteryInfo?.voltage ?? '-'}\n ',
+            positiveButtonText: AppStrings.ok,
+            onPressPositiveButton: () {
+              AppNavigation.pop(context);
+            },
+          );
+        },
+      );
+    }
   }
 
   void _onDeviceDisconnected(BuildContext context, DeviceDetailState state) {

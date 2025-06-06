@@ -29,6 +29,7 @@ class DeviceDetailState {
   List<Magnetic> magneticList;
   List<double> pressureVoltagesList;
   DeviceDetailGettingLocalData gettingLocalData;
+  bool showBatteryInfoPopup;
 
   DeviceDetailState({
     this.device,
@@ -42,6 +43,7 @@ class DeviceDetailState {
     required this.magneticList,
     required this.pressureVoltagesList,
     this.gettingLocalData = DeviceDetailGettingLocalData.none,
+    this.showBatteryInfoPopup = false,
   });
 
   DeviceDetailState copyWith({
@@ -56,6 +58,7 @@ class DeviceDetailState {
     List<Magnetic>? magneticList,
     List<double>? pressureVoltagesList,
     DeviceDetailGettingLocalData? gettingLocalData,
+    bool? showBatteryInfoPopup,
   }) {
     return DeviceDetailState(
       device: device ?? this.device,
@@ -69,6 +72,7 @@ class DeviceDetailState {
       magneticList: magneticList ?? this.magneticList,
       pressureVoltagesList: pressureVoltagesList ?? this.pressureVoltagesList,
       gettingLocalData: gettingLocalData ?? this.gettingLocalData,
+      showBatteryInfoPopup: showBatteryInfoPopup ?? this.showBatteryInfoPopup,
     );
   }
 }

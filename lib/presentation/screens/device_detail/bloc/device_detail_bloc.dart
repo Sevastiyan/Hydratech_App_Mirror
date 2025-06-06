@@ -83,6 +83,7 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
   }
 
   void getBatteryInfo() {
+    emit(state.copyWith(showBatteryInfoPopup: true));
     DeviceCorePlugin.getBatteryInfo(address: state.device!.address);
   }
 
@@ -134,7 +135,7 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
   }
 
   void _updateBatteryInfo(DeviceEventTask task) {
-    emit(state.copyWith(batteryInfo: task.toBatteryInfo()));
+    emit(state.copyWith(batteryInfo: task.toBatteryInfo(), showBatteryInfoPopup: false));
   }
 
   void _updateImu(DeviceEventTask task) {
