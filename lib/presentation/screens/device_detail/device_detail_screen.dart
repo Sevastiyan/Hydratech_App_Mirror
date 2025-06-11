@@ -36,6 +36,8 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
   final _bloc = serviceLocator.get<DeviceDetailBloc>();
   var inited = false;
   late ConnectedDevice _device;
+  
+  bool _isStudyStarted = false;
 
   @override
   void didChangeDependencies() {
@@ -137,6 +139,9 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
 
   void _onDeviceDisconnected(BuildContext context, DeviceDetailState state) {
     AppNavigation.popUntil(context, AppRoutes.deviceDetail);
+    setState(() {
+      _isStudyStarted = false;
+    });
     showDialog(
       context: context,
       builder: (dialogContext) {
@@ -208,6 +213,17 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
     ];
 
     List<Widget> sensorButtons = [
+      FilledButtonApp(
+        label: AppStrings.setStartStopStudy,
+        color: _isStudyStarted ? Colors.red : Colors.green,
+        onPressed: () {
+          setState(() {
+            _isStudyStarted = !_isStudyStarted;
+          });
+          _bloc.setStartStopStudy(_isStudyStarted);
+        },
+      ),
+      const SizedBox(height: 16),
       FilledButtonApp(
         label: AppStrings.getDeviceInfo,
         onPressed: () => _bloc.getDeviceInfo(),
