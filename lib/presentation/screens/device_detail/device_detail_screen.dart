@@ -45,6 +45,12 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
       _device = ModalRoute.of(context)!.settings.arguments as ConnectedDevice;
       _bloc.initState(_device);
       inited = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        setState(() {
+          _isStudyStarted = true;
+        });
+        _bloc.setStartStopStudy(true);
+      });
     }
 
     super.didChangeDependencies();
@@ -420,7 +426,11 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
     );
   }
 
-  void _onPressDisconnect() {
+  void _onPressDisconnect() async {
+    await _bloc.setStartStopStudy(false);
+    setState(() {
+      _isStudyStarted = false;
+    });
     _bloc.disconnectDevice(_bloc.state.device!);
   }
 
