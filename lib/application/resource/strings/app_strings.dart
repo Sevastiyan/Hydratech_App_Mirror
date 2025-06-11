@@ -54,6 +54,7 @@ class AppStrings {
   static String get magSensor => getLocalization().magSensor;
   static String get batteryMonitor => getLocalization().batteryMonitor;
   static String get pressureSensor => getLocalization().pressureSensor;
+  static String get wrongSide => getLocalization().wrongSide;
   static String get timestamp => getLocalization().timestamp;
   static String get batteryInfo => getLocalization().batteryInfo;
   static String get isCharging => getLocalization().isCharging;

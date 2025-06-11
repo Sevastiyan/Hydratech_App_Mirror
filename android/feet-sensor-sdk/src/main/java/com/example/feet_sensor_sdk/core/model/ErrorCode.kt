@@ -5,4 +5,5 @@ data class ErrorCode(
     val magSensor: Int,
     val batteryMonitor: Int,
     val pressureSensor: Int,
+    val wrongSide: Int,
 )

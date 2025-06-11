@@ -19,12 +19,14 @@ object ErrorCodeRspHandler {
             val magSensor = data[1].toInt() and 0xFF
             val batteryMonitor = data[2].toInt() and 0xFF
             val pressureSensor = data[3].toInt() and 0xFF
+            val wrongSide = data[4].toInt() and 0xFF
 
             val errorCode = ErrorCode(
                 imuSensor,
                 magSensor,
                 batteryMonitor,
                 pressureSensor,
+                wrongSide,
             )
 
             handler.callBack.onErrorCodeRsp(errorCode, handler)
