@@ -29,6 +29,7 @@
   "deviceDetail": "Device detail",
   "deviceInfo": "Device info",
   "getDeviceInfo": "Get Device Info",
+  "setStartStopStudy": "Set Start Stop Study",
   "setTimeStamp": "Set Timestamp",
   "getTimeStamp": "Get Timestamp",
   "getErrorCode": "Get Error Code",

@@ -70,6 +70,10 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
     DeviceCorePlugin.getDeviceInfo(address: state.device!.address);
   }
 
+  void setStartStopStudy(bool startStop) {
+    DeviceCorePlugin.setStartStopStudy(address: state.device!.address, startStop: startStop);
+  }
+
   void getTimeStamp() {
     DeviceCorePlugin.getTimeStamp(address: state.device!.address);
   }

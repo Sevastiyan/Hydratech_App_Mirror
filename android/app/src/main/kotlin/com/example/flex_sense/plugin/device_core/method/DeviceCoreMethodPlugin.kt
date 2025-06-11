@@ -57,6 +57,10 @@ class DeviceCoreMethodPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                 DeviceCoreMethodHelper.getInstance(mContext).getDeviceInfo(args, result)
             }
 
+            DeviceCoreMethod.SET_START_STOP_STUDY.value -> {
+                DeviceCoreMethodHelper.getInstance(mContext).setStartStopStudy(args, result)
+            }
+
             DeviceCoreMethod.SET_TIME_STAMP.value -> {
                 DeviceCoreMethodHelper.getInstance(mContext).setTimeStamp(args, result)
             }

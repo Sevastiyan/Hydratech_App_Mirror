@@ -326,4 +326,8 @@ extension CommandExt on ConnectDeviceScreenBloc {
   void getDeviceInfo(FoundDevice device) {
     DeviceCorePlugin.getDeviceInfo(address: device.address);
   }
+
+  void setStartStopStudy(FoundDevice device, bool startStop) {
+    DeviceCorePlugin.setStartStopStudy(address: device.address, startStop: startStop);
+  }
 }
