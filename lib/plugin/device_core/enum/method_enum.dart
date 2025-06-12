@@ -16,6 +16,7 @@ enum MethodEnum {
 
   // Device commands
   getDeviceInfo('getDeviceInfo'),
+  setStartStopStudy('setStartStopStudy'),
   setTimeStamp('setTimeStamp'),
   getTimeStamp('getTimeStamp'),
   getErrorCode('getErrorCode'),

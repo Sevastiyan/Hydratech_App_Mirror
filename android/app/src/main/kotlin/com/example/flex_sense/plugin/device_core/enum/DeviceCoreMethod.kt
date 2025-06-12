@@ -17,6 +17,7 @@ enum class DeviceCoreMethod(val value: String) {
 
     // Device commands
     GET_DEVICE_INFO("getDeviceInfo"),
+    SET_START_STOP_STUDY("setStartStopStudy"),
     SET_TIME_STAMP("setTimeStamp"),
     GET_TIME_STAMP("getTimeStamp"),
     GET_ERROR_CODE("getErrorCode"),

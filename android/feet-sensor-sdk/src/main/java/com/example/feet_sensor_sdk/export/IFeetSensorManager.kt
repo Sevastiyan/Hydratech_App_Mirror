@@ -13,6 +13,8 @@ interface IFeetSensorManager {
 
     fun getDeviceInfo(address: String)
 
+    fun setStartStopStudy(address: String, startStop: Boolean)
+
     fun setTimeStamp(address: String, epoch: Long)
 
     fun getTimeStamp(address: String)

@@ -14,7 +14,8 @@ enum class CommandCode {
     BATTERY_INFO_RESP,
     IMU_DATA_NOTIFY,
     MAG_DATA_NOTIFY,
-    PRESSURE_NOTIFY;
+    PRESSURE_NOTIFY,
+    PACKET_CMD_START_STOP_STUDY;
 
     fun getValue(): Byte {
         return when (this) {
@@ -30,6 +31,7 @@ enum class CommandCode {
             IMU_DATA_NOTIFY -> 15
             MAG_DATA_NOTIFY -> 16
             PRESSURE_NOTIFY -> 17
+            PACKET_CMD_START_STOP_STUDY -> 21
         }
     }
 
@@ -50,6 +52,7 @@ enum class CommandCode {
                 15 -> IMU_DATA_NOTIFY
                 16 -> MAG_DATA_NOTIFY
                 17 -> PRESSURE_NOTIFY
+                21 -> PACKET_CMD_START_STOP_STUDY
 
                 else -> {
                     Log.e(TAG, "fromValue: Invalid Request code value: $value")

@@ -70,6 +70,9 @@ class DeviceCoreEventPlugin : FlutterPlugin,
     override fun onConnected(handler: DeviceHandler) {
         val device = DeviceCoreMethodHelper.getInstance(mContext).createDeviceMap(handler)
         eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_DEVICE_CONNECTED.value, device))
+        // Start study automatically when BLE is connected
+        val address = handler.getDevice().getAddress()
+        FeetSensorManager.getInstance(mContext).setStartStopStudy(address, true)
     }
 
     override fun onDisConnected(handler: DeviceHandler) {

@@ -8,6 +8,7 @@ import com.example.feet_sensor_sdk.core.command.GetDeviceInfoCmd
 import com.example.feet_sensor_sdk.core.command.GetErrorCodeCmd
 import com.example.feet_sensor_sdk.core.command.GetTimeStampCmd
 import com.example.feet_sensor_sdk.core.command.SetTimeStampCmd
+import com.example.feet_sensor_sdk.core.command.SetStartStopStudyCmd
 import com.example.feet_sensor_sdk.util.SingletonHolder
 
 class FeetSensorManager private constructor(private val context: Context) : IFeetSensorManager {
@@ -42,6 +43,14 @@ class FeetSensorManager private constructor(private val context: Context) : IFee
 
         handler?.let {
             GetDeviceInfoCmd.send(handler)
+        }
+    }
+
+    override fun setStartStopStudy(address: String, startStop: Boolean) {
+        val handler = CoreHandler.getInstance(context).getDevice(address)
+
+        handler?.let {
+            SetStartStopStudyCmd.send(startStop, handler)
         }
     }
 

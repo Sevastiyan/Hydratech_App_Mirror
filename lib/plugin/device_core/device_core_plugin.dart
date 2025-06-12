@@ -139,6 +139,18 @@ class DeviceCorePlugin {
     }
   }
 
+  static Future<bool> setStartStopStudy({
+    required String address,
+    required bool startStop,
+  }) async {
+    try {
+      final result = await _methodChannel.invokeMethod(MethodEnum.setStartStopStudy.value, [address, startStop]);
+      return Future.value(result);
+    } catch (error) {
+      return Future.value(false);
+    }
+  }
+
   static Future<bool> setTimeStamp({
     required String address,
     required DateTime timeStamp,

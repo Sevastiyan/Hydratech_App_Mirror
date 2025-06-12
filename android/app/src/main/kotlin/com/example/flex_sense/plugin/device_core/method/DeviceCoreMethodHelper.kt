@@ -107,6 +107,24 @@ class DeviceCoreMethodHelper private constructor(private val context: Context) {
         }
     }
 
+    fun setStartStopStudy(args: ArrayList<*>?, result: MethodChannel.Result) {
+        try {
+            if (args == null) {
+                result.success(false)
+                return
+            }
+
+            val address = args[0] as String
+            val startStop = args[1] as Boolean
+            FeetSensorManager.getInstance(context).setStartStopStudy(address, startStop)
+
+            result.success(true)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            result.success(false)
+        }
+    }
+
     fun setTimeStamp(args: ArrayList<*>?, result: MethodChannel.Result) {
         try {
             if (args == null) {

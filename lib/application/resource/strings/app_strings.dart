@@ -43,6 +43,7 @@ class AppStrings {
   static String get deviceDetail => getLocalization().deviceDetail;
   static String get deviceInfo => getLocalization().deviceInfo;
   static String get getDeviceInfo => getLocalization().getDeviceInfo;
+  static String get setStartStopStudy => getLocalization().setStartStopStudy;
   static String get setTimeStamp => getLocalization().setTimeStamp;
   static String get getTimeStamp => getLocalization().getTimeStamp;
   static String get getErrorCode => getLocalization().getErrorCode;

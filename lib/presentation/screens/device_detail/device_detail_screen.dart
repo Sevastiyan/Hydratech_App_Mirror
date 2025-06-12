@@ -36,6 +36,8 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
   final _bloc = serviceLocator.get<DeviceDetailBloc>();
   var inited = false;
   late ConnectedDevice _device;
+  
+  bool _isStudyStarted = false;
 
   @override
   void didChangeDependencies() {
@@ -43,6 +45,12 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
       _device = ModalRoute.of(context)!.settings.arguments as ConnectedDevice;
       _bloc.initState(_device);
       inited = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        setState(() {
+          _isStudyStarted = true;
+        });
+        _bloc.setStartStopStudy(true);
+      });
     }
 
     super.didChangeDependencies();
@@ -137,6 +145,9 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
 
   void _onDeviceDisconnected(BuildContext context, DeviceDetailState state) {
     AppNavigation.popUntil(context, AppRoutes.deviceDetail);
+    setState(() {
+      _isStudyStarted = false;
+    });
     showDialog(
       context: context,
       builder: (dialogContext) {
@@ -208,6 +219,17 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
     ];
 
     List<Widget> sensorButtons = [
+      FilledButtonApp(
+        label: AppStrings.setStartStopStudy,
+        color: _isStudyStarted ? Colors.red : Colors.green,
+        onPressed: () {
+          setState(() {
+            _isStudyStarted = !_isStudyStarted;
+          });
+          _bloc.setStartStopStudy(_isStudyStarted);
+        },
+      ),
+      const SizedBox(height: 16),
       FilledButtonApp(
         label: AppStrings.getDeviceInfo,
         onPressed: () => _bloc.getDeviceInfo(),
@@ -404,7 +426,11 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
     );
   }
 
-  void _onPressDisconnect() {
+  void _onPressDisconnect() async {
+    await _bloc.setStartStopStudy(false);
+    setState(() {
+      _isStudyStarted = false;
+    });
     _bloc.disconnectDevice(_bloc.state.device!);
   }
 
