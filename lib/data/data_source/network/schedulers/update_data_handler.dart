@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flex_sense/application/util/csv_utils.dart';
 import 'package:flex_sense/data/data_source/local/shared_prefs/shared_pref.dart';
@@ -7,6 +8,7 @@ import 'package:flex_sense/data/repository/imu_repo/imu_repo.dart';
 import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo.dart';
 import 'package:flex_sense/data/repository/pressure_repo/pressure_repo.dart';
 import 'package:flex_sense/domain/use_case/upload/upload_data.dart';
+import 'package:media_store_plus/media_store_plus.dart';
 
 class UpdateDataHandler {
   Timer? _timer;
@@ -41,6 +43,9 @@ class UpdateDataHandler {
         await serviceLocator.get<UploadData>().call(imuCsvFile);
         print('Uploaded imu data');
 
+        final saved = await saveCsvFileToDownloads(imuCsvFile);
+        print('Saved local copy → ${saved?.uri}');
+
         final lastSyncedDataTime = data.last.time;
         await serviceLocator.get<SharedPref>().setLastSyncedImuTime(lastSyncedDataTime);
       }
@@ -67,6 +72,9 @@ class UpdateDataHandler {
         final magneticCsvFile = await CsvUtils.convertMagneticToCsv(data);
         await serviceLocator.get<UploadData>().call(magneticCsvFile);
         print('Uploaded magnetic data');
+
+        final saved = await saveCsvFileToDownloads(magneticCsvFile);
+        print('Saved local copy → ${saved?.uri}');
 
         final lastSyncedDataTime = data.last.time;
         await serviceLocator.get<SharedPref>().setLastSyncedMagneticTime(lastSyncedDataTime);
@@ -95,11 +103,30 @@ class UpdateDataHandler {
         await serviceLocator.get<UploadData>().call(pressureCsvFile);
         print('Uploaded pressure data');
 
+        final saved = await saveCsvFileToDownloads(pressureCsvFile);
+        print('Saved local copy → ${saved?.uri}');
+
         final lastSyncedDataTime = data.last.time;
         await serviceLocator.get<SharedPref>().setLastSyncedPressureTime(lastSyncedDataTime);
       }
     } catch (e) {
       print('pressure: $e');
     }
+  }
+
+  /// Copies [csvFile] into /storage/emulated/0/Download/[…].
+  /// Returns the plugin’s `SaveInfo` (content-URI + absolute path).
+  Future<SaveInfo?> saveCsvFileToDownloads(
+    File csvFile, {
+    String subFolder = "FlexoSense", // e.g. 'FlexSense' → /Download/FlexSense
+  }) async {
+    final media = MediaStore();
+
+    return media.saveFile(
+      tempFilePath: csvFile.path, // plugin copies & then deletes temp file
+      dirType: DirType.download, // public/shared storage
+      dirName: DirName.download, // root “Download” collection
+      relativePath: subFolder, // null = root of Download
+    );
   }
 }
