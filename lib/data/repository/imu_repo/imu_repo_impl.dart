@@ -5,11 +5,11 @@ import 'package:flex_sense/data/repository/imu_repo/imu_repo.dart';
 
 class ImuRepoImpl extends ImuRepo {
   final AppDatabase appDatabase;
+  ImuRepoImpl(this.appDatabase);
 
-  ImuRepoImpl(
-    this.appDatabase,
-  );
-
+  // ─────────────────────────────────────────────────────────────────────────
+  // Query helpers
+  // ─────────────────────────────────────────────────────────────────────────
   @override
   MultiSelectable<ImuEntityData> get({
     String? deviceAddress,
@@ -19,20 +19,28 @@ class ImuRepoImpl extends ImuRepo {
     final query = appDatabase.select(appDatabase.imuEntity);
 
     if (deviceAddress != null) {
-      query.where((tbl) => tbl.deviceAddress.equals(deviceAddress));
+      query.where((t) => t.deviceAddress.equals(deviceAddress));
     }
-
     if (fromTime != null) {
-      query.where((tbl) => tbl.time.isBiggerThan(Variable(fromTime)));
+      query.where((t) => t.time.isBiggerThan(Variable(fromTime)));
     }
-
     if (toTime != null) {
-      query.where((tbl) => tbl.time.isSmallerOrEqualValue(toTime));
+      query.where((t) => t.time.isSmallerOrEqualValue(toTime));
     }
-
     return query;
   }
 
+  @override
+  MultiSelectable<ImuEntityData> getLatest({int limit = 1}) {
+    final q = appDatabase.select(appDatabase.imuEntity)
+      ..orderBy([(t) => OrderingTerm(expression: t.time, mode: OrderingMode.desc)])
+      ..limit(limit);
+    return q;
+  }
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // Inserts
+  // ─────────────────────────────────────────────────────────────────────────
   @override
   Future<void> insertImuData(ImuEntityData imuEntity) async {
     await appDatabase.into(appDatabase.imuEntity).insert(
@@ -42,33 +50,38 @@ class ImuRepoImpl extends ImuRepo {
   }
 
   @override
-  Future<void> insertImuDataList(List<ImuEntityData> imuEntityList) {
-    return appDatabase.batch((batch) {
-      for (final imuEntity in imuEntityList) {
-        insertImuData(imuEntity);
-      }
+  Future<void> insertImuDataList(List<ImuEntityData> list) async {
+    await appDatabase.batch((batch) {
+      batch.insertAll(
+        appDatabase.imuEntity,
+        list,
+        mode: InsertMode.insertOrReplace,
+      );
     });
   }
 
+  // ─────────────────────────────────────────────────────────────────────────
+  // Deletes
+  // ─────────────────────────────────────────────────────────────────────────
   @override
   Future<void> deleteAll() async {
     try {
       await appDatabase.delete(appDatabase.imuEntity).go();
-    } catch (error) {
-      Log.e("Error deleting IMU data: $error");
+    } catch (e) {
+      Log.e('Error deleting all IMU data: $e');
     }
   }
 
   @override
-  MultiSelectable<ImuEntityData> getLatest({int limit = 1}) {
-    final query = appDatabase.select(appDatabase.imuEntity);
-    query.orderBy([
-      (t) => OrderingTerm(
-            expression: t.time,
-            mode: OrderingMode.desc,
-          ),
-    ]);
-    query.limit(limit);
-    return query;
+  Future<int> deleteUpTo(DateTime cutOff) async {
+    try {
+      final deleted = await (appDatabase.delete(appDatabase.imuEntity)
+            ..where((t) => t.time.isSmallerOrEqualValue(cutOff)))
+          .go();
+      return deleted;
+    } catch (e) {
+      Log.e('Error deleting IMU data up to $cutOff: $e');
+      rethrow;
+    }
   }
 }

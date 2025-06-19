@@ -2,8 +2,8 @@ import 'package:drift/drift.dart';
 import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
 
 abstract class MagneticRepo {
-  Future<void> insertMagneticData(MagneticEntityData magneticEntity);
-  Future<void> insertMagneticDataList(List<MagneticEntityData> magneticEntityList);
+  Future<void> insertMagneticData(MagneticEntityData data);
+  Future<void> insertMagneticDataList(List<MagneticEntityData> list);
 
   MultiSelectable<MagneticEntityData> get({
     String? deviceAddress,
@@ -11,9 +11,10 @@ abstract class MagneticRepo {
     DateTime? toTime,
   });
 
+  MultiSelectable<MagneticEntityData> getLatest({int limit = 1});
+
   Future<void> deleteAll();
 
-  MultiSelectable<MagneticEntityData> getLatest({
-    int limit = 1,
-  });
+  /// Deletes rows whose `time` ≤ [cutOff]; returns rows removed.
+  Future<int> deleteUpTo(DateTime cutOff);
 }

@@ -47,6 +47,9 @@ class UpdateDataHandler {
         print('Saved local copy → ${saved?.uri}');
 
         final lastSyncedDataTime = data.last.time;
+
+        final rowsRemoved = await serviceLocator.get<ImuRepo>().deleteUpTo(lastSyncedDataTime);
+        print('Purged $rowsRemoved uploaded IMU rows');
         await serviceLocator.get<SharedPref>().setLastSyncedImuTime(lastSyncedDataTime);
       }
     } catch (e) {
@@ -77,6 +80,9 @@ class UpdateDataHandler {
         print('Saved local copy → ${saved?.uri}');
 
         final lastSyncedDataTime = data.last.time;
+
+        final rowsRemoved = await serviceLocator.get<MagneticRepo>().deleteUpTo(lastSyncedDataTime);
+        print('Purged $rowsRemoved uploaded Magnetic rows');
         await serviceLocator.get<SharedPref>().setLastSyncedMagneticTime(lastSyncedDataTime);
       }
     } catch (e) {
@@ -107,6 +113,9 @@ class UpdateDataHandler {
         print('Saved local copy → ${saved?.uri}');
 
         final lastSyncedDataTime = data.last.time;
+
+        final rowsRemoved = await serviceLocator.get<PressureRepo>().deleteUpTo(lastSyncedDataTime);
+        print('Purged $rowsRemoved uploaded Pressure rows');
         await serviceLocator.get<SharedPref>().setLastSyncedPressureTime(lastSyncedDataTime);
       }
     } catch (e) {
