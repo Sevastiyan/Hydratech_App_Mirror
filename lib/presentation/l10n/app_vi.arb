@@ -41,6 +41,7 @@
   "magSensor": "Mag sensor",
   "batteryMonitor": "Battery monitor",
   "pressureSensor": "Pressure sensor",
+  "wrongSide": "Wrong side",
   "timestamp": "Timestamp",
   "batteryInfo": "Battery Info",
   "isCharging": "Is charging",

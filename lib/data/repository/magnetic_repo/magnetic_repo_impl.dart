@@ -4,71 +4,59 @@ import 'package:flex_sense/data/data_source/local/drift/app_database.dart';
 import 'package:flex_sense/data/repository/magnetic_repo/magnetic_repo.dart';
 
 class MagneticRepoImpl extends MagneticRepo {
-  final AppDatabase appDatabase;
+  final AppDatabase db;
+  MagneticRepoImpl(this.db);
 
-  MagneticRepoImpl(
-    this.appDatabase,
-  );
-
+  // ── Queries ────────────────────────────────────────────────────────────
   @override
   MultiSelectable<MagneticEntityData> get({
     String? deviceAddress,
     DateTime? fromTime,
     DateTime? toTime,
   }) {
-    final query = appDatabase.select(appDatabase.magneticEntity);
-
-    if (deviceAddress != null) {
-      query.where((tbl) => tbl.deviceAddress.equals(deviceAddress));
-    }
-
-    if (fromTime != null) {
-      query.where((tbl) => tbl.time.isBiggerThan(Variable(fromTime)));
-    }
-
-    if (toTime != null) {
-      query.where((tbl) => tbl.time.isSmallerOrEqualValue(toTime));
-    }
-
-    return query;
+    final q = db.select(db.magneticEntity);
+    if (deviceAddress != null) q.where((t) => t.deviceAddress.equals(deviceAddress));
+    if (fromTime != null) q.where((t) => t.time.isBiggerThanValue(fromTime));
+    if (toTime != null) q.where((t) => t.time.isSmallerOrEqualValue(toTime));
+    return q;
   }
 
   @override
-  Future<void> insertMagneticData(MagneticEntityData magneticEntity) async {
-    await appDatabase.into(appDatabase.magneticEntity).insert(
-          magneticEntity,
-          mode: InsertMode.insertOrReplace,
-        );
-  }
+  MultiSelectable<MagneticEntityData> getLatest({int limit = 1}) => (db.select(db.magneticEntity)
+    ..orderBy([(t) => OrderingTerm(expression: t.time, mode: OrderingMode.desc)])
+    ..limit(limit));
+
+  // ── Inserts ────────────────────────────────────────────────────────────
+  @override
+  Future<void> insertMagneticData(MagneticEntityData data) async =>
+      db.into(db.magneticEntity).insert(data, mode: InsertMode.insertOrReplace);
 
   @override
-  Future<void> insertMagneticDataList(List<MagneticEntityData> magneticEntityList) {
-    return appDatabase.batch((batch) {
-      for (final magneticEntity in magneticEntityList) {
-        insertMagneticData(magneticEntity);
-      }
-    });
-  }
+  Future<void> insertMagneticDataList(List<MagneticEntityData> list) async =>
+      db.batch((b) => b.insertAll(
+            db.magneticEntity,
+            list,
+            mode: InsertMode.insertOrReplace,
+          ));
 
+  // ── Deletes ────────────────────────────────────────────────────────────
   @override
   Future<void> deleteAll() async {
     try {
-      await appDatabase.delete(appDatabase.magneticEntity).go();
-    } catch (error) {
-      Log.e("Error deleting Magnetic data: $error");
+      await db.delete(db.magneticEntity).go();
+    } catch (e) {
+      Log.e('magnetic deleteAll error: $e');
     }
   }
 
   @override
-  MultiSelectable<MagneticEntityData> getLatest({int limit = 1}) {
-    final query = appDatabase.select(appDatabase.magneticEntity);
-    query.orderBy([
-      (t) => OrderingTerm(
-            expression: t.time,
-            mode: OrderingMode.desc,
-          ),
-    ]);
-    query.limit(limit);
-    return query;
+  Future<int> deleteUpTo(DateTime cutOff) async {
+    try {
+      return (db.delete(db.magneticEntity)..where((t) => t.time.isSmallerOrEqualValue(cutOff)))
+          .go();
+    } catch (e) {
+      Log.e('magnetic deleteUpTo error: $e');
+      rethrow;
+    }
   }
 }

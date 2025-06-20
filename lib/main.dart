@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flex_sense/data/di/service_locator.dart';
 import 'package:flex_sense/presentation/globals/global_states/global/global_bloc.dart';
 import 'package:flex_sense/presentation/l10n/support_locales.dart';
@@ -9,6 +11,7 @@ import 'package:flex_sense/presentation/navigation/app_routes.dart';
 import 'package:flex_sense/presentation/navigation/observer/route_observer_manager.dart';
 import 'package:flex_sense/application/resource/styles/theme_manager.dart';
 import 'package:flutter/material.dart';
+import 'package:media_store_plus/media_store_plus.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,6 +23,11 @@ void main() async {
   BleStatePlugin.subscribeBluetoothStateEvents();
   DeviceCorePlugin.subscribeEvents();
   serviceLocator.get<GlobalBloc>().subscribeDeviceEventListener();
+
+  if (Platform.isAndroid) {
+    await MediaStore.ensureInitialized(); //  ← must be awaited
+    MediaStore.appFolder = 'FlexoSense'; // 👈 set once
+  }
 
   runApp(const MyApp());
 }
