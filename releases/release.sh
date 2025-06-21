@@ -1,4 +1,4 @@
-ANDROID_VERSION=v3.0.1
+ANDROID_VERSION=v3.0.2
 
 BUILD_PATH=../build/app/outputs/apk/release
 BUILD_FIRMWARE_PATH=$BUILD_PATH/app-release.apk
