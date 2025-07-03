@@ -22,7 +22,7 @@ class RollPitchYaw {
     for (var i = 0; i < map['roll'].length; i++) {
       final rollPitchYaw = RollPitchYaw(
         address: map['address'],
-        time: DateTime.now(),
+        time: map['epoch'],
         roll: map['roll'][i],
         pitch: map['pitch'][i],
         yaw: map['yaw'][i],

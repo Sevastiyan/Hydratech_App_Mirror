@@ -22,9 +22,10 @@ class Magnetic {
   static List<Magnetic> _generateMagneticList(dynamic map, DateTime initialTime, bool isView) {
     List<Magnetic> magneticList = [];
     DateTime? lastTime = isView ? _timeView : _timeSave;
+    DateTime epoch = DateTime.fromMillisecondsSinceEpoch(map['epoch']);
 
     for (var i = 0; i < map['x'].length; i++) {
-      lastTime = (lastTime ?? initialTime).add(const Duration(milliseconds: BleConstant.magneticSampleCycle));
+      lastTime = epoch.add(Duration(milliseconds: BleConstant.magneticSampleCycle * i));
       lastTime = DateTime(lastTime.year, lastTime.month, lastTime.day, lastTime.hour, lastTime.minute, lastTime.second, lastTime.millisecond);
 
       magneticList.add(Magnetic(

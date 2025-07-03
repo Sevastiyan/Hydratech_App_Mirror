@@ -25,10 +25,12 @@ class Imu {
   static List<Imu> _generateImuList(dynamic map, DateTime initialTime, bool isView) {
     List<Imu> imuList = [];
     DateTime? lastTime = isView ? _timeView : _timeSave;
+    DateTime epoch = DateTime.fromMillisecondsSinceEpoch(map['epoch']);
 
     for (var i = 0; i < map['accel']['x'].length; i++) {
-      lastTime = (lastTime ?? initialTime).add(const Duration(milliseconds: BleConstant.imuSampleCycle));
+      lastTime = epoch.add(Duration(milliseconds: BleConstant.imuSampleCycle * i));
       lastTime = DateTime(lastTime.year, lastTime.month, lastTime.day, lastTime.hour, lastTime.minute, lastTime.second, lastTime.millisecond);
+      print('lastTime: $lastTime');
 
       Imu imu = Imu(
         address: map['address'],
