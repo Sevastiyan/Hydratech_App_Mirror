@@ -30,6 +30,10 @@ object ImuNotifiedHandler {
             val buffer = ByteBuffer.wrap(data)
             buffer.order(ByteOrder.LITTLE_ENDIAN)
 
+            // Skip header (if any), then parse epoch_time (8 bytes)
+            // Assuming header is already handled or not present in this buffer
+            val epochTime = buffer.long
+
             // Parse IMU data (60 int16_t values)
             val rawImuData = ShortArray(NUM_IMU_VALUES)
             for (i in 0 until NUM_IMU_VALUES) {
@@ -76,7 +80,7 @@ object ImuNotifiedHandler {
             val accelData = AccelData(accelXs, accelYs, accelZs)
             val gyroData = GyroData(gyroXs, gyroYs, gyroZs)
             val rollPitchYaw = RollPitchYaw(rolls, pitches, yaws)
-            val imuData = ImuData(accelData, gyroData, rollPitchYaw)
+            val imuData = ImuData(accelData, gyroData, rollPitchYaw, epochTime)
 
             handler.callBack.onImuNotified(imuData, handler)
 

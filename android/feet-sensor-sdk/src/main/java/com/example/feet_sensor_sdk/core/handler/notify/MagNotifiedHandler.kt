@@ -21,6 +21,9 @@ object MagNotifiedHandler {
             val buffer = ByteBuffer.wrap(data)
             buffer.order(ByteOrder.LITTLE_ENDIAN) // Adjust if your data uses big-endian
 
+            // Parse epoch_time (8 bytes)
+            val epochTime = buffer.long
+
             // Constants
             val NUM_SAMPLES_MAG = 60   // Total number of int32_t values
             val NUM_MAG_COMPONENTS = 3 // Mag X, Mag Y, Mag Z
@@ -44,7 +47,7 @@ object MagNotifiedHandler {
                 magnetics.add(rawMagZ)
             }
 
-            val magneticData = MagneticData(magneticXs, magneticYs, magnetics)
+            val magneticData = MagneticData(magneticXs, magneticYs, magnetics, epochTime)
 
             handler.callBack.onMagNotified(magneticData, handler)
         }catch (e: Exception) {
