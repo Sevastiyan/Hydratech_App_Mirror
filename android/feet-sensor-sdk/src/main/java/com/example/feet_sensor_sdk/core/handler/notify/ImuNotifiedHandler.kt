@@ -8,9 +8,9 @@ import com.example.feet_sensor_sdk.core.model.RollPitchYaw
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
-const val NUM_IMU_VALUES = 60   // Total number of int16_t values
-const val NUM_ROLL_PITCH_YAW_VALUES = 30  // Total number of float values
-const val NUM_SAMPLES = 10
+const val NUM_IMU_VALUES = 54   // Total number of int16_t values
+const val NUM_ROLL_PITCH_YAW_VALUES = 27  // Total number of float values
+const val NUM_SAMPLES = 9
 
 object ImuNotifiedHandler {
     fun handle(data: ByteArray, handler: DeviceHandler) {
