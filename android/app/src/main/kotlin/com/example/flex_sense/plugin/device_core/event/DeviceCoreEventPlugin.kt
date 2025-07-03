@@ -146,6 +146,8 @@ class DeviceCoreEventPlugin : FlutterPlugin,
             "epoch" to imuData.epochTime,
         )
 
+        // println("${imuData.epochTime}")
+
         eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_IMU_NOTIFIED.value, map))
     }
 
@@ -157,6 +159,7 @@ class DeviceCoreEventPlugin : FlutterPlugin,
             "z" to magneticData.z,
             "epoch" to magneticData.epochTime,
         )
+        // println("${magneticData.epochTime}")
 
         eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_MAG_NOTIFIED.value, map))
     }
