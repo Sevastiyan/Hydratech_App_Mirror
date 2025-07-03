@@ -30,7 +30,6 @@ class Imu {
     for (var i = 0; i < map['accel']['x'].length; i++) {
       lastTime = epoch.add(Duration(milliseconds: BleConstant.imuSampleCycle * i));
       lastTime = DateTime(lastTime.year, lastTime.month, lastTime.day, lastTime.hour, lastTime.minute, lastTime.second, lastTime.millisecond);
-      print('lastTime: $lastTime');
 
       Imu imu = Imu(
         address: map['address'],

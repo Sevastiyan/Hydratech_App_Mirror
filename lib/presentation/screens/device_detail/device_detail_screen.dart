@@ -49,6 +49,7 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
         setState(() {
           _isStudyStarted = true;
         });
+        _bloc.setTimeStamp(DateTime.now());
         _bloc.setStartStopStudy(true);
       });
     }
