@@ -142,7 +142,7 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
   }
 
   void _updateImu(DeviceEventTask task) {
-    final newImuList = task.toImuListView(DateTime.now());
+    final newImuList = task.toImuListView(task.toTimeStamp().time);
 
     final newAccList = newImuList.map((e) => e.accel).toList();
     final newGyrosList = newImuList.map((e) => e.gyros).toList();
@@ -179,7 +179,7 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
   }
 
   void _updateMagnetic(DeviceEventTask task) {
-    final newMagneticList = task.toMagneticListView(DateTime.now());
+    final newMagneticList = task.toMagneticListView(task.toTimeStamp().time);
     final magneticList = [...state.magneticList, ...newMagneticList];
 
     // Ensure the list does not exceed the maximum size

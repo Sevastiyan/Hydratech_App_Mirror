@@ -143,7 +143,10 @@ class DeviceCoreEventPlugin : FlutterPlugin,
                 "pitch" to imuData.rollPitchYaw.pitch,
                 "yaw" to imuData.rollPitchYaw.yaw
             ),
+            "epoch" to imuData.epochTime,
         )
+
+        // println("${imuData.epochTime}")
 
         eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_IMU_NOTIFIED.value, map))
     }
@@ -153,8 +156,10 @@ class DeviceCoreEventPlugin : FlutterPlugin,
             "address" to handler.getDevice().getAddress(),
             "x" to magneticData.x,
             "y" to magneticData.y,
-            "z" to magneticData.z
+            "z" to magneticData.z,
+            "epoch" to magneticData.epochTime,
         )
+        // println("${magneticData.epochTime}")
 
         eventHandler.send(DeviceCoreEventTask(DeviceCoreEvent.ON_MAG_NOTIFIED.value, map))
     }

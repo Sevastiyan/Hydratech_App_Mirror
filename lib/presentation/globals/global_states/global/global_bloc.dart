@@ -58,14 +58,14 @@ class GlobalBloc extends BaseCubit<GlobalState> {
   }
 
   void _saveImu(DeviceEventTask task) {
-    final newImuList = task.toImuListSave(DateTime.now());
+    final newImuList = task.toImuListSave(task.toTimeStamp().time);
     final newImuEntities = newImuList.map((e) => e.toImuEntityData()).toList();
 
     serviceLocator.get<ImuRepo>().insertImuDataList(newImuEntities);
   }
 
   void _saveMagnetic(DeviceEventTask task) {
-    final newMagneticList = task.toMagneticListSave(DateTime.now());
+    final newMagneticList = task.toMagneticListSave(task.toTimeStamp().time);
 
     final newMagneticEntities = newMagneticList.map((e) => e.toMagneticEntityData()).toList();
     serviceLocator.get<MagneticRepo>().insertMagneticDataList(newMagneticEntities);

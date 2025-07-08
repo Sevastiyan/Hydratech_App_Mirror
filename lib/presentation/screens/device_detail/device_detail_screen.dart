@@ -45,10 +45,12 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
       _device = ModalRoute.of(context)!.settings.arguments as ConnectedDevice;
       _bloc.initState(_device);
       inited = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
         setState(() {
           _isStudyStarted = true;
         });
+        _bloc.setTimeStamp(DateTime.now());
+        await Future.delayed(const Duration(milliseconds: 100));
         _bloc.setStartStopStudy(true);
       });
     }

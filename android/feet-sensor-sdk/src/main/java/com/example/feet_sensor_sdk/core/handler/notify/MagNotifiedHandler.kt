@@ -12,17 +12,19 @@ object MagNotifiedHandler {
             val magneticYs : MutableList<Int> = mutableListOf()
             val magnetics : MutableList<Int> = mutableListOf()
 
-            val EXPECTED_SIZE = 240
+            val EXPECTED_SIZE = 236
             if (data.size != EXPECTED_SIZE) {
                 println("Invalid data size: expected $EXPECTED_SIZE bytes, but got ${data.size} bytes.")
-
             }
 
             val buffer = ByteBuffer.wrap(data)
             buffer.order(ByteOrder.LITTLE_ENDIAN) // Adjust if your data uses big-endian
 
+            // Parse epoch_time (8 bytes)
+            val epochTime = buffer.long
+
             // Constants
-            val NUM_SAMPLES_MAG = 60   // Total number of int32_t values
+            val NUM_SAMPLES_MAG = 57   // Total number of int32_t values
             val NUM_MAG_COMPONENTS = 3 // Mag X, Mag Y, Mag Z
             val NUM_SAMPLES = NUM_SAMPLES_MAG / NUM_MAG_COMPONENTS  // Number of samples
 
@@ -44,7 +46,7 @@ object MagNotifiedHandler {
                 magnetics.add(rawMagZ)
             }
 
-            val magneticData = MagneticData(magneticXs, magneticYs, magnetics)
+            val magneticData = MagneticData(magneticXs, magneticYs, magnetics, epochTime)
 
             handler.callBack.onMagNotified(magneticData, handler)
         }catch (e: Exception) {
