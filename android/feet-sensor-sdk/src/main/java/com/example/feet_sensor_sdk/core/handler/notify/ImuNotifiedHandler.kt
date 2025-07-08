@@ -7,8 +7,8 @@ import com.example.feet_sensor_sdk.core.model.ImuData
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
-const val NUM_IMU_VALUES = 54   // Total number of int16_t values
-const val NUM_SAMPLES = 9
+const val NUM_IMU_VALUES = 108   // Total number of int16_t values
+const val NUM_SAMPLES = 18
 
 object ImuNotifiedHandler {
     fun handle(data: ByteArray, handler: DeviceHandler) {
@@ -53,7 +53,6 @@ object ImuNotifiedHandler {
                 gyroXs.add(gyroX)
                 gyroYs.add(gyroY)
                 gyroZs.add(gyroZ)
-
             }
 
             val accelData = AccelData(accelXs, accelYs, accelZs)

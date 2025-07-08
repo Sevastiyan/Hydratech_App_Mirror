@@ -37,7 +37,23 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration {
+    return MigrationStrategy(
+      onCreate: (Migrator m) async {
+        await m.createAll();
+      },
+      onUpgrade: (Migrator m, int from, int to) async {
+        if (from < 2) {
+          // Drop the old table and recreate it without roll, pitch, yaw columns
+          await m.deleteTable('imu_entity');
+          await m.createTable(imuEntity);
+        }
+      },
+    );
+  }
 }
 
 DatabaseConnection createDriftIsolateAndConnect() {
