@@ -12,10 +12,6 @@ class ImuEntity extends Table {
   IntColumn get gyrosY => integer()();
   IntColumn get gyrosZ => integer()();
 
-  RealColumn get roll => real()();
-  RealColumn get pitch => real()();
-  RealColumn get yaw => real()();
-
   @override
   Set<Column> get primaryKey => {time};
 }

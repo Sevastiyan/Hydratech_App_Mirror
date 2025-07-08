@@ -267,10 +267,7 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
         onPressed: _onPressLiveGyrosData,
       ),
       const SizedBox(height: 16),
-      FilledButtonApp(
-        label: AppStrings.liveRawPitchYawData,
-        onPressed: _onPressLiveRollPitchYawData,
-      ),
+
       const SizedBox(height: 16),
       FilledButtonApp(
         label: AppStrings.liveMagneticData,
@@ -352,31 +349,7 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
     );
   }
 
-  void _onPressLiveRollPitchYawData() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(20),
-          topRight: Radius.circular(20),
-        ),
-      ),
-      builder: (_) => FractionallySizedBox(
-        heightFactor: 0.92,
-        child: BlocProvider.value(
-          value: _bloc,
-          child: DeviceDetailRollPitchYawSelector(
-            builder: (data) => LiveDataBottomSheet(
-              title: AppStrings.liveRawPitchYawData,
-              data: data,
-              isRollPitchYaw: true,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+
 
   void _onPressLiveMagneticData() {
     showModalBottomSheet(

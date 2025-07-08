@@ -19,7 +19,6 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
       : super(DeviceDetailState(
           accelList: [],
           gyrosList: [],
-          rollPitchYawList: [],
           magneticList: [],
           pressureVoltagesList: [],
         ));
@@ -146,11 +145,9 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
 
     final newAccList = newImuList.map((e) => e.accel).toList();
     final newGyrosList = newImuList.map((e) => e.gyros).toList();
-    final newRollPitchYawList = newImuList.map((e) => e.rollPitchYaw).toList();
 
     final accList = [...state.accelList, ...newAccList];
     final gyrosList = [...state.gyrosList, ...newGyrosList];
-    final rollPitchYawList = [...state.rollPitchYawList, ...newRollPitchYawList];
 
     // Ensure the list does not exceed the maximum size
     if (accList.length > _maxDataSize) {
@@ -165,16 +162,9 @@ class DeviceDetailBloc extends BaseCubit<DeviceDetailState> {
       gyrosList.removeRange(0, itemsToRemove);
     }
 
-    if (rollPitchYawList.length > _maxDataSize) {
-      // Remove elements from the beginning
-      int itemsToRemove = rollPitchYawList.length - _maxDataSize;
-      rollPitchYawList.removeRange(0, itemsToRemove);
-    }
-
     emit(state.copyWith(
       accelList: accList,
       gyrosList: gyrosList,
-      rollPitchYawList: rollPitchYawList,
     ));
   }
 

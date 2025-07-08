@@ -138,11 +138,6 @@ class DeviceCoreEventPlugin : FlutterPlugin,
                 "y" to imuData.gyroData.y,
                 "z" to imuData.gyroData.z
             ),
-            "rollPitchYaw" to mapOf(
-                "roll" to imuData.rollPitchYaw.roll,
-                "pitch" to imuData.rollPitchYaw.pitch,
-                "yaw" to imuData.rollPitchYaw.yaw
-            ),
             "epoch" to imuData.epochTime,
         )
 
