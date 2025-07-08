@@ -58,5 +58,6 @@
 
   "viewStoredMagnetic": "View stored Magnetic",
   "viewStoredPressure": "View stored Pressure",
-  "pair": "Pair"
+  "pair": "Pair",
+  "appVersion": "App version"
 }

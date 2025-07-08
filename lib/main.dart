@@ -10,6 +10,7 @@ import 'package:flex_sense/presentation/navigation/app_navigation.dart';
 import 'package:flex_sense/presentation/navigation/app_routes.dart';
 import 'package:flex_sense/presentation/navigation/observer/route_observer_manager.dart';
 import 'package:flex_sense/application/resource/styles/theme_manager.dart';
+import 'package:flex_sense/application/util/app_version_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:media_store_plus/media_store_plus.dart';
 
@@ -23,6 +24,9 @@ void main() async {
   BleStatePlugin.subscribeBluetoothStateEvents();
   DeviceCorePlugin.subscribeEvents();
   serviceLocator.get<GlobalBloc>().subscribeDeviceEventListener();
+
+  // Initialize app version
+  await AppVersionUtils.initialize();
 
   if (Platform.isAndroid) {
     await MediaStore.ensureInitialized(); //  ← must be awaited

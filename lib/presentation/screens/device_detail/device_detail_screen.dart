@@ -16,6 +16,7 @@ import 'package:flex_sense/application/resource/images/app_images.dart';
 import 'package:flex_sense/application/resource/strings/app_strings.dart';
 import 'package:flex_sense/application/resource/styles/app_text_style.dart';
 import 'package:flex_sense/application/resource/value_manager.dart';
+import 'package:flex_sense/application/util/app_version_utils.dart';
 import 'package:flex_sense/presentation/widgets/specifics/live_pressure_bottom_sheet.dart';
 import 'package:flex_sense/presentation/widgets/specifics/stored_data_bottom_sheet.dart';
 import 'package:flex_sense/presentation/widgets/specifics/stored_magnetic_bottom_sheet.dart';
@@ -184,7 +185,14 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
           body: Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: _buildMethod(),
+            child: Column(
+              children: [
+                _buildAppVersionLabel(),
+                Expanded(
+                  child: _buildMethod(),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -201,6 +209,40 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
         AppStrings.deviceDetail,
         style: AppTextStyles.semiBold(color: AppColors.blackSecondary, fontSize: AppFontSize.s20),
         textAlign: TextAlign.center,
+      ),
+    );
+  }
+
+  Widget _buildAppVersionLabel() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      margin: const EdgeInsets.only(bottom: 16),
+      decoration: BoxDecoration(
+        color: AppColors.semanticGreen.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: AppColors.semanticGreen.withValues(alpha: 0.3),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.info_outline,
+            color: AppColors.semanticGreen,
+            size: 16,
+          ),
+          const SizedBox(width: 8),
+          Text(
+            '${AppStrings.appVersion}: ${AppVersionUtils.getAppVersion()}',
+            style: AppTextStyles.medium(
+              color: AppColors.semanticGreen,
+              fontSize: AppFontSize.s14,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -428,7 +470,7 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
           if (isLoading)
             Positioned.fill(
               child: Container(
-                color: AppColors.black1.withOpacity(0.5),
+                color: AppColors.black1.withValues(alpha: 0.5),
                 child: const Center(
                   child: CircularProgressIndicator(),
                 ),
@@ -480,7 +522,7 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
           if (isLoading)
             Positioned.fill(
               child: Container(
-                color: AppColors.black1.withOpacity(0.5),
+                color: AppColors.black1.withValues(alpha: 0.5),
                 child: const Center(
                   child: CircularProgressIndicator(),
                 ),
@@ -532,7 +574,7 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
           if (isLoading)
             Positioned.fill(
               child: Container(
-                color: AppColors.black1.withOpacity(0.5),
+                color: AppColors.black1.withValues(alpha: 0.5),
                 child: const Center(
                   child: CircularProgressIndicator(),
                 ),

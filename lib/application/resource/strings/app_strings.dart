@@ -73,4 +73,5 @@ class AppStrings {
   static String get viewStoredMagnetic => getLocalization().viewStoredMagnetic;
   static String get viewStoredPressure => getLocalization().viewStoredPressure;
   static String get pair => getLocalization().pair;
+  static String get appVersion => getLocalization().appVersion;
 }
