@@ -12,6 +12,8 @@ class ImuEntity extends Table {
   IntColumn get gyrosY => integer()();
   IntColumn get gyrosZ => integer()();
 
+  IntColumn get msgIndex => integer()();
+
   @override
   Set<Column> get primaryKey => {time};
 }

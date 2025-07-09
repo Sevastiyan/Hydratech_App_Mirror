@@ -8,12 +8,14 @@ class Imu {
   final DateTime time;
   final Accel accel;
   final Gyros gyros;
+  final int msgIndex;
 
   Imu({
     required this.address,
     required this.time,
     required this.accel,
     required this.gyros,
+    required this.msgIndex,
   });
 
   static DateTime? _timeView;
@@ -23,6 +25,7 @@ class Imu {
     List<Imu> imuList = [];
     DateTime? lastTime = isView ? _timeView : _timeSave;
     DateTime epoch = DateTime.fromMillisecondsSinceEpoch(map['epoch']);
+    final int msgIndex = map['msgIndex'] ?? 0;
 
     for (var i = 0; i < map['accel']['x'].length; i++) {
       lastTime = epoch.add(Duration(milliseconds: BleConstant.imuSampleCycle * i));
@@ -45,6 +48,7 @@ class Imu {
           y: map['gyros']['y'][i],
           z: map['gyros']['z'][i],
         ),
+        msgIndex: msgIndex,
       );
 
       imuList.add(imu);
@@ -82,6 +86,7 @@ class Imu {
       gyrosX: gyros.x,
       gyrosY: gyros.y,
       gyrosZ: gyros.z,
+      msgIndex: msgIndex,
     );
   }
 }

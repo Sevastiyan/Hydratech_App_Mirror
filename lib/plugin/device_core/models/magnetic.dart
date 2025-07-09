@@ -7,6 +7,7 @@ class Magnetic {
   final int x;
   final int y;
   final int z;
+  final int msgIndex;
 
   Magnetic({
     required this.address,
@@ -14,6 +15,7 @@ class Magnetic {
     required this.x,
     required this.y,
     required this.z,
+    required this.msgIndex,
   });
 
   static DateTime? _timeView;
@@ -23,6 +25,7 @@ class Magnetic {
     List<Magnetic> magneticList = [];
     DateTime? lastTime = isView ? _timeView : _timeSave;
     DateTime epoch = DateTime.fromMillisecondsSinceEpoch(map['epoch']);
+    final int msgIndex = map['msgIndex'] ?? 0;
 
     for (var i = 0; i < map['x'].length; i++) {
       lastTime = epoch.add(Duration(milliseconds: BleConstant.magneticSampleCycle * i));
@@ -34,6 +37,7 @@ class Magnetic {
         x: map['x'][i],
         y: map['y'][i],
         z: map['z'][i],
+        msgIndex: msgIndex,
       ));
     }
 
@@ -66,6 +70,7 @@ class Magnetic {
       x: x,
       y: y,
       z: z,
+      msgIndex: msgIndex,
     );
   }
 }

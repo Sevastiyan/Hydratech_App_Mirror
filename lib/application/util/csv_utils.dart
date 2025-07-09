@@ -11,6 +11,7 @@ class CsvUtils {
     final headers = [
       'DeviceAddress',
       'Time',
+      'MsgIndex',
       'AccX',
       'AccY',
       'AccZ',
@@ -28,6 +29,7 @@ class CsvUtils {
       final list = [
         element.deviceAddress,
         element.time.toString(),
+        element.msgIndex.toString(),
         element.accX.toString(),
         element.accY.toString(),
         element.accZ.toString(),
@@ -56,6 +58,7 @@ class CsvUtils {
     final headers = [
       'DeviceAddress',
       'Time',
+      'MsgIndex',
       'MagneticX',
       'MagneticY',
       'MagneticZ',
@@ -70,6 +73,7 @@ class CsvUtils {
       final list = [
         element.deviceAddress,
         element.time.toString(),
+        element.msgIndex.toString(),
         element.x.toString(),
         element.y.toString(),
         element.z.toString(),

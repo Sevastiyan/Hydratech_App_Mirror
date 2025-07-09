@@ -11,7 +11,7 @@ const val NUM_IMU_VALUES = 108   // Total number of int16_t values
 const val NUM_SAMPLES = 18
 
 object ImuNotifiedHandler {
-    fun handle(data: ByteArray, handler: DeviceHandler) {
+    fun handle(data: ByteArray, handler: DeviceHandler, msgIndex: Int) {
         try {
             val accelXs : MutableList<Short> = mutableListOf()
             val accelYs : MutableList<Short> = mutableListOf()
@@ -57,7 +57,7 @@ object ImuNotifiedHandler {
 
             val accelData = AccelData(accelXs, accelYs, accelZs)
             val gyroData = GyroData(gyroXs, gyroYs, gyroZs)
-            val imuData = ImuData(accelData, gyroData, epochTime)
+            val imuData = ImuData(accelData, gyroData, epochTime, msgIndex)
 
             handler.callBack.onImuNotified(imuData, handler)
 

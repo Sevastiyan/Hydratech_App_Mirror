@@ -6,7 +6,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 object MagNotifiedHandler {
-    fun handle(data: ByteArray, handler: DeviceHandler) {
+    fun handle(data: ByteArray, handler: DeviceHandler, msgIndex: Int) {
         try {
             val magneticXs : MutableList<Int> = mutableListOf()
             val magneticYs : MutableList<Int> = mutableListOf()
@@ -46,7 +46,7 @@ object MagNotifiedHandler {
                 magnetics.add(rawMagZ)
             }
 
-            val magneticData = MagneticData(magneticXs, magneticYs, magnetics, epochTime)
+            val magneticData = MagneticData(magneticXs, magneticYs, magnetics, epochTime, msgIndex)
 
             handler.callBack.onMagNotified(magneticData, handler)
         }catch (e: Exception) {

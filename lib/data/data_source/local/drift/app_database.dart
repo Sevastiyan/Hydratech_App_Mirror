@@ -37,7 +37,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration {
@@ -50,6 +50,11 @@ class AppDatabase extends _$AppDatabase {
           // Drop the old table and recreate it without roll, pitch, yaw columns
           await m.deleteTable('imu_entity');
           await m.createTable(imuEntity);
+        }
+        if (from < 3) {
+          // Add msgIndex columns to imu_entity and magnetic_entity tables with default value
+          await m.database.executor.runCustom('ALTER TABLE imu_entity ADD COLUMN msg_index INTEGER NOT NULL DEFAULT 0');
+          await m.database.executor.runCustom('ALTER TABLE magnetic_entity ADD COLUMN msg_index INTEGER NOT NULL DEFAULT 0');
         }
       },
     );

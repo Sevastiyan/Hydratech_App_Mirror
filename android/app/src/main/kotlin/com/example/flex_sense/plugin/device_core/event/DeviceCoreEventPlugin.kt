@@ -139,6 +139,7 @@ class DeviceCoreEventPlugin : FlutterPlugin,
                 "z" to imuData.gyroData.z
             ),
             "epoch" to imuData.epochTime,
+            "msgIndex" to imuData.msgIndex,
         )
 
         // println("${imuData.epochTime}")
@@ -153,6 +154,7 @@ class DeviceCoreEventPlugin : FlutterPlugin,
             "y" to magneticData.y,
             "z" to magneticData.z,
             "epoch" to magneticData.epochTime,
+            "msgIndex" to magneticData.msgIndex,
         )
         // println("${magneticData.epochTime}")
 
