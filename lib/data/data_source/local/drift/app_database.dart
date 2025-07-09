@@ -53,8 +53,8 @@ class AppDatabase extends _$AppDatabase {
         }
         if (from < 3) {
           // Add msgIndex columns to imu_entity and magnetic_entity tables with default value
-          await m.database.executor.runCustom('ALTER TABLE imu_entity ADD COLUMN msg_index INTEGER NOT NULL DEFAULT 0');
-          await m.database.executor.runCustom('ALTER TABLE magnetic_entity ADD COLUMN msg_index INTEGER NOT NULL DEFAULT 0');
+          await m.database.executor.runCustom('ALTER TABLE imu_entity ADD COLUMN msgIndex INTEGER NOT NULL DEFAULT 0');
+          await m.database.executor.runCustom('ALTER TABLE magnetic_entity ADD COLUMN msgIndex INTEGER NOT NULL DEFAULT 0');
         }
       },
     );
