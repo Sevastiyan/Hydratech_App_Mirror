@@ -5,6 +5,8 @@ BUILD_FIRMWARE_PATH=$BUILD_PATH/app-release.apk
 
 FINAL_FIRMWARE_PATH=$ANDROID_VERSION/iot_feet_app_android_$ANDROID_VERSION.apk
 
+flutter pub get
+
 flutter build apk --release
 
 rm -R $ANDROID_VERSION
